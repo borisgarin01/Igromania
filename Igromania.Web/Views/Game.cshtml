@@ -1,0 +1,61 @@
+﻿@inherits UmbracoViewPage<Game>
+
+<div class="main-info">
+    <h1 class="title">@Model.Title</h1>
+    @if (Model.Image is not null)
+    {
+        <img class="image" src="@Model.Image" />
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <p class="description">@Model.Description</p>
+    }
+    @if (Model.Developers is not null && Model.Developers.Any())
+    {
+        <div class="info-section">
+            <h4>Разработчики</h4>
+            <div class="info-section-details-list">
+                @foreach (Developer developer in Model.Developers)
+                {
+                    <h3>@developer.Title</h3>
+                }
+            </div>
+        </div>
+    }
+    @if (Model.Publishers is not null && Model.Publishers.Any())
+    {
+        <div class="info-section">
+            <h4>Издатели</h4>
+            <div>
+                @foreach (Publisher publisher in Model.Publishers)
+                {
+                    <h3>@publisher.Title</h3>
+                }
+            </div>
+        </div>
+    }
+    @if (Model.Genres is not null && Model.Genres.Any())
+    {
+        <div class="info-section">
+            <h4>Жанры</h4>
+            <div>
+                @foreach (Genre genre in Model.Genres)
+                {
+                    <h3>@genre.Title</h3>
+                }
+            </div>
+        </div>
+    }
+    @if (Model.Platforms is not null && Model.Platforms.Any())
+    {
+        <div class="info-section">
+            <h4>Платформы</h4>
+            <div>
+                @foreach (Platform platform in Model.Platforms)
+                {
+                    <h3>@platform.Title</h3>
+                }
+            </div>
+        </div>
+    }
+</div>

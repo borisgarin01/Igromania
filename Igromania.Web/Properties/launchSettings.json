@@ -1,0 +1,18 @@
+{
+  "iisSettings": {
+    "iis": {
+      "applicationUrl": "https://igromania.local",
+      "sslPort": 0
+    }
+  },
+  "profiles": {
+    "IIS": {
+      "commandName": "IIS",
+      "launchBrowser": true,
+      "launchUrl": "https://igromania.local",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
