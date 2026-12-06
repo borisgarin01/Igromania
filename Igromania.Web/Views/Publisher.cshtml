@@ -1,0 +1,26 @@
+﻿@inherits UmbracoViewPage<Publisher>
+@using Umbraco.Extensions
+
+@{
+    IEnumerable<Game> games = Umbraco.ContentAtRoot().DescendantsOrSelf<Game>()
+            .Where(g => g.Publishers != null && g.Publishers
+                .OfType<Publisher>()
+                .Any(p => p.Id == Model.Id))
+            ?? Enumerable.Empty<Game>();
+}
+
+<div class="main-info">
+    <h1 class="title">@Model.Title</h1>
+
+    @if (games.Any())
+    {
+        <ul>
+            @foreach (Game game in games)
+            {
+                <li>
+                    <a href="@game.Url()">@game.Name</a>
+                </li>
+            }
+        </ul>
+    }
+</div>
