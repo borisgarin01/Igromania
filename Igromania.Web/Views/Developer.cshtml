@@ -2,7 +2,7 @@
 @using Umbraco.Extensions
 
 @{
-    var games = Umbraco.ContentAtRoot().DescendantsOrSelf<Game>()
+    IEnumerable<Game> games = Umbraco.ContentAtRoot().DescendantsOrSelf<Game>()
             .Where(g => g.Developers != null && g.Developers
                 .OfType<Developer>()
                 .Any(d => d.Id == Model.Id))
