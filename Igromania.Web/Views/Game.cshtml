@@ -1,4 +1,5 @@
 ﻿@inherits UmbracoViewPage<Game>
+@using Umbraco.Extensions
 
 <div class="main-info">
     <h1 class="title">@Model.Title</h1>
@@ -14,48 +15,56 @@
     {
         <div class="info-section">
             <h4>Разработчики</h4>
-            <div class="info-section-details-list">
+            <ul class="info-section-details-list">
                 @foreach (Developer developer in Model.Developers)
                 {
-                    <h3>@developer.Title</h3>
+                    <li>
+                        <a href="@developer.Url()">@developer.Title</a>
+                    </li>
                 }
-            </div>
+            </ul>
         </div>
     }
     @if (Model.Publishers is not null && Model.Publishers.Any())
     {
         <div class="info-section">
             <h4>Издатели</h4>
-            <div>
+            <ul class="info-section-details-list">
                 @foreach (Publisher publisher in Model.Publishers)
                 {
-                    <h3>@publisher.Title</h3>
+                    <li>
+                        <a href="@publisher.Url()">@publisher.Title</a>
+                    </li>
                 }
-            </div>
+            </ul>
         </div>
     }
     @if (Model.Genres is not null && Model.Genres.Any())
     {
         <div class="info-section">
             <h4>Жанры</h4>
-            <div>
+            <ul class="info-section-details-list">
                 @foreach (Genre genre in Model.Genres)
                 {
-                    <h3>@genre.Title</h3>
+                    <li>
+                        <a href="@genre.Url()">@genre.Title</a>
+                    </li>
                 }
-            </div>
+            </ul>
         </div>
     }
     @if (Model.Platforms is not null && Model.Platforms.Any())
     {
         <div class="info-section">
             <h4>Платформы</h4>
-            <div>
+            <ul class="info-section-details-list">
                 @foreach (Platform platform in Model.Platforms)
                 {
-                    <h3>@platform.Title</h3>
+                    <li>
+                        <a href="@platform.Url()">@platform.Title</a>
+                    </li>
                 }
-            </div>
+            </ul>
         </div>
     }
 </div>
