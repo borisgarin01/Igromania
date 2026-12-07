@@ -1,0 +1,26 @@
+@using Umbraco.Cms.Core.Security
+@using Umbraco.Extensions
+
+@inject IMemberManager MemberManager
+
+@{
+    MemberIdentityUser currentMember = await MemberManager.GetCurrentMemberAsync();
+}
+
+@if (currentMember is not null)
+{
+    <div class="account-status">
+        <span>@currentMember.Name</span>
+
+        <form method="post" action="/account/logout" asp-antiforgery="false">
+            @Html.AntiForgeryToken()
+            <button type="submit">Выйти</button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="account-status">
+        <a href="/account/login">Войти</a>
+    </div>
+}

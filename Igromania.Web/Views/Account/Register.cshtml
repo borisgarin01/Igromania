@@ -1,0 +1,34 @@
+@model RegisterModel
+@{
+    Layout = "~/Views/_AuthLayout.cshtml";
+}
+
+<div class="main-info">
+    <h1 class="title">Регистрация</h1>
+
+    <form method="post" class="account-form" asp-antiforgery="false">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <label asp-for="Name">Имя</label>
+        <input asp-for="Name" type="text" autocomplete="name" />
+        <span asp-validation-for="Name" class="field-validation"></span>
+
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" type="email" autocomplete="email" />
+        <span asp-validation-for="Email" class="field-validation"></span>
+
+        <label asp-for="Password">Пароль</label>
+        <input asp-for="Password" type="password" autocomplete="new-password" />
+        <span asp-validation-for="Password" class="field-validation"></span>
+
+        <label asp-for="ConfirmPassword">Повторите пароль</label>
+        <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" />
+        <span asp-validation-for="ConfirmPassword" class="field-validation"></span>
+
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <p>Уже есть аккаунт? <a href="/account/login">Войти</a></p>
+</div>

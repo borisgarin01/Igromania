@@ -1,0 +1,12 @@
+@inherits Microsoft.AspNetCore.Mvc.Razor.RazorPage<object>
+
+<!DOCTYPE html>
+<html>
+<head>
+    @await Html.PartialAsync("~/Views/_Head.cshtml")
+</head>
+<body>
+    @await Html.PartialAsync("~/Views/Partials/_LoginStatus.cshtml")
+    @RenderBody()
+</body>
+</html>

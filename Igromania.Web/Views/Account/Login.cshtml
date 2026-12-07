@@ -1,0 +1,32 @@
+@model LoginModel
+@{
+    Layout = "~/Views/_AuthLayout.cshtml";
+}
+
+<div class="main-info">
+    <h1 class="title">Вход</h1>
+
+    <form method="post" class="account-form" asp-antiforgery="false">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" type="email" autocomplete="username" />
+        <span asp-validation-for="Email" class="field-validation"></span>
+
+        <label asp-for="Password">Пароль</label>
+        <input asp-for="Password" type="password" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="field-validation"></span>
+
+        <label class="checkbox">
+            <input asp-for="RememberMe" />
+            Запомнить меня
+        </label>
+
+        <button type="submit">Войти</button>
+    </form>
+
+    <p>Нет аккаунта? <a href="/account/register">Зарегистрироваться</a></p>
+</div>

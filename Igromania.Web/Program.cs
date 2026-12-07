@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Builder;
 using System.Threading.Tasks;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Extensions;
@@ -33,6 +33,9 @@ public partial class Program
                 u.UseBackOfficeEndpoints();
                 u.UseWebsiteEndpoints();
             });
+
+        // Attribute-routed controllers, e.g. /account/login and /account/register.
+        app.MapControllers();
 
         await app.RunAsync();
     }
