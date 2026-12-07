@@ -1,4 +1,7 @@
-﻿@inherits UmbracoViewPage<Developer>
+﻿@{
+	Layout = "_layout.cshtml";
+}
+@inherits UmbracoViewPage<Developer>
 @using Umbraco.Extensions
 
 @{
@@ -7,6 +10,8 @@
                 .OfType<Developer>()
                 .Any(d => d.Id == Model.Id))
             ?? Enumerable.Empty<Game>();
+
+    Layout = "_Layout.cshtml";
 }
 
 <div class="main-info">

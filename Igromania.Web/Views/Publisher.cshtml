@@ -2,6 +2,9 @@
 @using Umbraco.Extensions
 
 @{
+    Layout = "_layout.cshtml";
+}
+@{
     IEnumerable<Game> games = Umbraco.ContentAtRoot().DescendantsOrSelf<Game>()
             .Where(g => g.Publishers != null && g.Publishers
                 .OfType<Publisher>()
