@@ -1,0 +1,252 @@
+﻿.TopPageBanner_dark__HG5Xz, .TopPageBanner_light__Kg16X {
+    --blue_1_global-theme: #0074D9;
+    --blue_1_global-theme-rgb: 0,115,217;
+    --white_1_global: #fff;
+    --white_1_global-rgb: 255,255,255;
+    --black_1_global-theme: #111112;
+    --black_2_global-theme: #131314;
+    --real_black_global-theme: #000000;
+    --black_4_global-theme: #29292B;
+    --black_1_global-theme-rgb: 17,17,18;
+    --gray_1-global: #7E7E80;
+    --gray_1-global-rgb: 126,126,128;
+    --red_1-global: #F01937;
+    --red_3-global: #E50000;
+    --black_3-theme-global: #1F1F21;
+    --red_1-global-rgb: 255,55,55;
+    --orange_1-global: #FFA000;
+    --orange_1-global-rgb: 17,17,18;
+    --green_10-global: #1BB35A;
+    --green_10-global-rgb: 27,179,90;
+    --purple_global: #9933FF;
+    --blue-neon_global: #4146FA;
+    --yellow_global: #FED400
+}
+
+.TopPageBanner_light__Kg16X {
+    --black_original-01-rgb: 0,0,0;
+    --black_1-theme: #111112;
+    --black_1-theme-rgb: 17,17,18;
+    --black_1-theme-01: #111112;
+    --black_1-theme-50: #111112;
+    --black_1-theme-08: #111112;
+    --black_1-theme-09: #111112;
+    --black_1-theme-07: #111112;
+    --black_3-theme: #1F1F21;
+    --black_5-theme: #303033;
+    --black_4-theme: #fff;
+    --black_5-theme-08: #303033;
+    --black_1-theme-10: rgba(17,17,18,0.10);
+    --black_1-white-08: #111112;
+    --black_1-theme-1010: rgba(17,17,18,0.10);
+    --black_1-theme-05: rgba(17,17,18,0.5);
+    --black_1-theme-05_05: rgba(17,17,18,0.5);
+    --black_1-theme-005_005: rgba(17,17,18,0.05);
+    --black_1-theme-15: rgba(17,17,18,0.10);
+    --black_1-theme-15_20: rgba(17,17,18,0.15);
+    --black_1-theme-005: rgba(17,17,18,0.05);
+    --black_15-theme: rgba(17,17,18,0.05);
+    --white_3-theme: #fff;
+    --gray_1-theme: #7E7E80;
+    --gray_1-white-theme: #7E7E80;
+    --gray_1-theme-07: #7E7E80;
+    --gray_2-theme: #BDBDBF;
+    --gray_2-theme-05: #BDBDBF;
+    --gray_3-theme-02: rgba(215,215,217,1);
+    --gray_3-theme-10: #D7D7D9;
+    --gray_3-theme-15: #D7D7D9;
+    --gray_4-theme: #DEDEE0;
+    --gray_4-theme-010: #DEDEE0;
+    --gray_4-theme-015: rgba(222,222,224,0.15);
+    --gray_4-theme-rgb: 222,222,224;
+    --gray_4-theme-to-main: #DEDEE0;
+    --gray_4-theme-005: #DEDEE0;
+    --gray_5-theme: #F0F0F2;
+    --gray_5-theme_black_1: #F0F0F2;
+    --gray_5-white-theme: #F0F0F2;
+    --gray_5-theme-01: #F0F0F2;
+    --gray_5-theme-05: #F0F0F2;
+    --gray_5-theme-005: #F0F0F2;
+    --green_10_theme-01: rgba(27,179,90,0.10);
+    --red_10_theme-01: rgba(255,55,55,0.10);
+    --btn-gray-color: #111112;
+    --btn-gray-bg: #111112;
+    --btn-gray-bg-rgb: 17,17,18;
+    --link-gray-color: #7E7E80;
+    --link-gray-color-hover: #111112;
+    --white-border-01: rgba(0,0,0,0.1);
+    --gray_5-border-005: #F0F0F2;
+    --white-005-gray-5: rgba(255,255,255,0.05);
+    --icon-gray_2: #BDBDBF;
+    --icon-gray_2-hover: #7E7E80;
+    --white-black_1: #fff;
+    --white-black_3: #fff;
+    --white-black_3-rgb: 255,255,255;
+    --white-black_5: #fff;
+    --white-white_08: #fff;
+    --white-white_09: #fff;
+    --white-white_01: #fff;
+    --white-white_015: #fff;
+    --white_010-white_015: rgba(255,255,255,0.1);
+    --white_015-white_020: rgba(255,255,255,0.15);
+    --white-white_005: #fff;
+    --white-08-black_1: rgba(255,255,255,0.8);
+    --white-07-black_1: rgba(255,255,255,0.7);
+    --white-05-gray_1: rgba(255,255,255,0.5);
+    --gray_1-05-white-05: rgba(126,126,128,0.5);
+    --white_010-gray_4: rgba(255,255,255,0.1);
+    --white_08-black_5: rgba(255,255,255,0.8);
+    --white-yellow_01: #fff;
+    --spb: #150D40
+}
+
+.TopPageBanner_dark__HG5Xz {
+    --black_original-01-rgb: 255,255,255;
+    --black_1-theme: #fff;
+    --black_1-theme-rgb: 255,255,255;
+    --black_1-theme-01: rgba(255,255,255,0.1);
+    --black_1-theme-50: rgba(255,255,255,0.5);
+    --black_1-theme-08: rgba(255,255,255,0.8);
+    --black_1-theme-07: rgba(255,255,255,0.7);
+    --black_1-theme-09: rgba(255,255,255,0.9);
+    --black_3-theme: #fff;
+    --black_4-theme: #29292B;
+    --black_5-theme: #fff;
+    --black_5-theme-08: rgba(255,255,255,0.8);
+    --black_1-theme-10: rgba(255,255,255,0.15);
+    --black_1-theme-1010: rgba(255,255,255,0.10);
+    --black_1-theme-05: rgba(255,255,255,0.1);
+    --black_1-theme-05_05: rgba(255,255,255,0.5);
+    --black_1-theme-005_005: rgba(255,255,255,0.05);
+    --black_1-theme-15: rgba(255,255,255,0.2);
+    --black_1-theme-15_20: rgba(255,255,255,0.2);
+    --black_1-theme-005: rgba(255,255,255,0.05);
+    --black_1-white-08: rgba(255,255,255,0.8);
+    --black_15-theme: rgba(255,255,255,0.1);
+    --white_3-theme: #1F1F21;
+    --gray_3-theme-02: rgba(255,255,255,0.2);
+    --gray_4-theme: rgba(255,255,255,0.15);
+    --gray_4-theme-rgb: 255,255,255;
+    --gray_4-theme-015: rgba(255,255,255,1);
+    --gray_4-theme-010: rgba(255,255,255,0.1);
+    --gray_4-theme-005: rgba(255,255,255,0.05);
+    --gray_4-theme-to-main: #F2193D;
+    --gray_1-theme: rgba(255,255,255,0.5);
+    --gray_1-theme-07: rgba(255,255,255,0.7);
+    --gray_1-white-theme: #fff;
+    --gray_2-theme: rgba(255,255,255,0.3);
+    --gray_2-theme-05: rgba(255,255,255,0.5);
+    --gray_3-theme-15: rgba(255,255,255,0.15);
+    --gray_3-theme-10: rgba(255,255,255,0.1);
+    --gray_5-theme: #303033;
+    --gray_5-theme_black_1: #111112;
+    --gray_5-white-theme: #fff;
+    --gray_5-theme-01: rgba(255,255,255,0.1);
+    --gray_5-theme-05: rgba(255,255,255,0.5);
+    --gray_5-theme-005: rgba(255,255,255,0.05);
+    --green_10_theme-01: rgba(27,179,90,0.10);
+    --red_10_theme-01: rgba(255,55,55,0.10);
+    --btn-gray-color: #fff;
+    --btn-gray-bg: #fff;
+    --btn-gray-bg-rgb: 255,255,255;
+    --link-gray-color: rgba(255,255,255,0.8);
+    --link-gray-color-hover: rgba(255,255,255,0.5);
+    --white-border-01: rgba(255,255,255,0.1);
+    --gray_5-border-005: rgba(255,255,255,0.05);
+    --white-005-gray-5: #F0F0F2;
+    --icon-gray_2: rgba(255,255,255,0.5);
+    --icon-gray_2-hover: rgba(255,255,255,0.7);
+    --white-black_1: #111112;
+    --white-black_3: #1F1F21;
+    --white-black_3-rgb: 31,31,33;
+    --white-black_5: #303033;
+    --white-white_08: rgba(255,255,255,0.8);
+    --white-white_09: rgba(255,255,255,0.9);
+    --white-white_01: rgba(255,255,255,0.1);
+    --white_010-white_015: rgba(255,255,255,0.15);
+    --white_015-white_020: rgba(255,255,255,0.2);
+    --white-white_015: rgba(255,255,255,0.15);
+    --white-white_005: rgba(255,255,255,0.05);
+    --white-08-black_1: #111112;
+    --white-07-black_1: #111112;
+    --white-05-gray_1: #7E7E80;
+    --gray_1-05-white-05: rgba(255,255,255,0.5);
+    --white_010-gray_4: #DEDEE0;
+    --white_08-black_5: #303033;
+    --white-yellow_01: rgba(255,212,0,0.1);
+    --spb: rgba(255,255,255,0.1)
+}
+
+.TopPageBanner_igromania__OBzRn, .TopPageBanner_kanobu___5FiE {
+    --main-app-color: #F2193D;
+    --main-app-color-2: #E50026;
+    --main-app-color-rgb: 242,25,61
+}
+
+.TopPageBanner_kanobu___5FiE {
+    --main-app-color-to-white: #F2193D;
+    --main-app-light-color: rgba(0,115,217,0.15);
+    --main-app-light-color-hover: rgba(0,115,217,0.1);
+    --main-app-color-08: rgba(0,136,255,0.8);
+    --main-app-color-2: #006DCC;
+    --main-black_3-app-color-theme: #1F1F21
+}
+
+    .TopPageBanner_kanobu___5FiE .TopPageBanner_dark__HG5Xz {
+        --main-app-color-to-white: #fff;
+        --main-app-light-color: rgba(255,255,255,0.05);
+        --main-app-light-color-hover: rgba(255,255,255,0.1);
+        --main-black_3-app-color-theme: rgba(0,115,217,0.2)
+    }
+
+    .TopPageBanner_kanobu___5FiE.TopPageBanner_dark__HG5Xz {
+        --main-app-color-to-white: #fff;
+        --main-black_3-app-color-theme: rgba(0,115,217,0.2)
+    }
+
+.TopPageBanner_igromania__OBzRn {
+    --main-app-color-to-white: #F01937;
+    --main-app-light-color: rgba(240,25,54,0.15);
+    --main-app-light-color-hover: rgba(240,25,54,0.1);
+    --main-app-color-08: rgba(240,25,54,0.8);
+    --main-app-color-2: #fa1e2d;
+    --main-black_3-app-color-theme: #1F1F21
+}
+
+    .TopPageBanner_igromania__OBzRn .TopPageBanner_dark__HG5Xz {
+        --main-app-color-to-white: #fff;
+        --main-app-light-color: rgba(255,255,255,0.05);
+        --main-app-light-color-hover: rgba(255,255,255,0.1);
+        --main-black_3-app-color-theme: rgba(242,25,61,0.15)
+    }
+
+    .TopPageBanner_igromania__OBzRn.TopPageBanner_dark__HG5Xz {
+        --main-app-color-to-white: #fff;
+        --main-black_3-app-color-theme: rgba(242,25,61,0.15)
+    }
+
+.TopPageBanner_wrap__Uulci {
+    background-color: var(--gray_4-theme-010);
+    padding: 0 10px;
+    position: relative;
+    z-index: 0;
+    max-height: 300px;
+    overflow: hidden;
+    height: 275px
+}
+
+@media screen and (min-width:768px) {
+    .TopPageBanner_wrap__Uulci {
+        padding: 20px
+    }
+}
+
+@media screen and (min-width:1240px) {
+    .TopPageBanner_wrap__Uulci {
+        height: 290px
+    }
+}
+
+.is-mobile .TopPageBanner_wrap__Uulci {
+    margin-bottom: 10px
+}
