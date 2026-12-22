@@ -5,8 +5,12 @@ using Igromania.Web.ViewModels.Home;
 using Igromania.Web.ViewModels.Review;
 using Igromania.Web.ViewModels.News;
 using Igromania.Web.ViewModels.Article;
+using Igromania.Web.Games;
+using Igromania.Web.Info;
+using Igromania.Web.Live;
 using Igromania.Web.News;
 using Igromania.Web.Reviews;
+using Igromania.Web.ViewModels.Live;
 using Igromania.Web.Comments;
 using Igromania.Web.Cms;
 using Umbraco.Cms.Core.DependencyInjection;
@@ -32,6 +36,11 @@ public partial class Program
         builder.Services.AddScoped<ArticleViewModelFactory>();
         builder.Services.AddScoped<IReviewContentService, ReviewContentService>();
         builder.Services.AddScoped<INewsContentService, NewsContentService>();
+        builder.Services.AddSingleton<GameCatalog>();
+        builder.Services.AddSingleton<InfoPageCatalog>();
+        builder.Services.AddMemoryCache();
+        builder.Services.AddSingleton<LiveContentClient>();
+        builder.Services.AddScoped<LiveMaterialViewModelFactory>();
         builder.Services.AddScoped<ICommentService, CommentService>();
         builder.Services.AddScoped<IMemberRoleService, MemberRoleService>();
 

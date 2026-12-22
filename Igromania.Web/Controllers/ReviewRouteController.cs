@@ -1,7 +1,10 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using Igromania.Web.Cms;
+using Igromania.Web.Live;
 using Igromania.Web.ViewModels.Review;
+using Igromania.Web.ViewModels.Live;
 using Microsoft.AspNetCore.Mvc;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Models.PublishedContent;
@@ -14,17 +17,23 @@ public class ReviewRouteController : Controller
 {
     private readonly IPublishedContentQuery _contentQuery;
     private readonly ReviewViewModelFactory _reviewViewModelFactory;
+    private readonly LiveContentClient _liveContentClient;
+    private readonly LiveMaterialViewModelFactory _liveMaterialViewModelFactory;
 
     public ReviewRouteController(
         IPublishedContentQuery contentQuery,
-        ReviewViewModelFactory reviewViewModelFactory)
+        ReviewViewModelFactory reviewViewModelFactory,
+        LiveContentClient liveContentClient,
+        LiveMaterialViewModelFactory liveMaterialViewModelFactory)
     {
         _contentQuery = contentQuery;
         _reviewViewModelFactory = reviewViewModelFactory;
+        _liveContentClient = liveContentClient;
+        _liveMaterialViewModelFactory = liveMaterialViewModelFactory;
     }
 
     [HttpGet("{materialId:int}/{slug?}")]
-    public IActionResult Index(int materialId, string slug = null)
+    public async Task<IActionResult> Index(int materialId, string slug = null)
     {
         IPublishedContent content = _contentQuery.ContentAtRoot()
             .SelectMany(root => root.DescendantsOrSelf())
@@ -36,7 +45,18 @@ public class ReviewRouteController : Controller
                     StringComparison.Ordinal));
         if (content is null)
         {
-            return NotFound();
+            LiveMaterial live = await _liveContentClient.GetMaterialAsync("review", materialId);
+            if (live is null)
+            {
+                return NotFound();
+            }
+
+            if (string.IsNullOrWhiteSpace(slug) || string.Equals(slug, live.Slug, StringComparison.OrdinalIgnoreCase) is false)
+            {
+                return RedirectPermanent($"/review/{materialId}/{live.Slug}/");
+            }
+
+            return View("~/Views/LiveMaterial.cshtml", _liveMaterialViewModelFactory.Create(live, "review"));
         }
 
         string canonicalSlug = ReviewUrlHelper.GetSlug(content);
