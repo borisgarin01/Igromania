@@ -1,0 +1,55 @@
+---
+app_dir: /opt/igromania
+app_data_dir: "{{ app_dir }}/data"
+mssql_data_dir: /srv/igromania/mssql
+
+domain: igromania.example.com
+site_url: "https://{{ domain }}"
+certbot_email: boris.garin01@mail.ru
+
+# ---------------------------------------------------------------------------
+# SQL Server
+# ---------------------------------------------------------------------------
+mssql_container: igromania-mssql
+db_host: "{{ mssql_container }}"
+db_port: 1433
+db_name: Igromania
+db_user: sa
+db_password: IgromaniaSql2026StrongPass
+
+# ---------------------------------------------------------------------------
+# Web application
+# ---------------------------------------------------------------------------
+app_host: igromania-web
+app_port: 8080
+
+# ---------------------------------------------------------------------------
+# VK ID
+# ---------------------------------------------------------------------------
+vk_client_id: "54582329"
+vk_client_secret: "4mGmwDjIpy2EXLHyb6T7"
+vk_callback_path: "/signin-vkid"
+
+# ---------------------------------------------------------------------------
+# Docker
+# ---------------------------------------------------------------------------
+docker_users:
+  - "{{ ansible_user }}"
+
+# ---------------------------------------------------------------------------
+# Certbot
+# ---------------------------------------------------------------------------
+certbot_install_method: snap
+certbot_auto_renew: true
+certbot_auto_renew_hour: "3"
+certbot_auto_renew_minute: "30"
+certbot_auto_renew_user: root
+certbot_auto_renew_options: '--quiet --pre-hook "docker stop nginx" --post-hook "docker start nginx"'
+certbot_create_standalone_stop_services: []
+certbot_create_if_missing: true
+certbot_create_method: standalone
+certbot_admin_email: "{{ certbot_email }}"
+certbot_certs:
+  - email: "{{ certbot_email }}"
+    domains:
+      - "{{ domain }}"

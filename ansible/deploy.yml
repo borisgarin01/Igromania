@@ -1,0 +1,230 @@
+---
+- name: Common bootstrap (apt + docker)
+  hosts: all
+  become: true
+
+  pre_tasks:
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Ensure cron is installed
+      ansible.builtin.apt:
+        name: cron
+        state: present
+
+    - name: Ensure cron service is running
+      ansible.builtin.service:
+        name: cron
+        state: started
+        enabled: true
+
+  roles:
+    - role: borisgarin01.docker
+      vars:
+        docker_users: "{{ docker_users }}"
+
+  post_tasks:
+    - name: Create igromania network
+      community.docker.docker_network:
+        name: igromania-net
+        state: present
+
+# SQL SERVER
+- name: Deploy SQL Server
+  hosts: db
+  become: true
+
+  tasks:
+    - name: Create SQL Server data directory
+      ansible.builtin.file:
+        path: "{{ mssql_data_dir }}"
+        state: directory
+        owner: "10001"
+        group: "0"
+        mode: "0755"
+
+    - name: Run SQL Server
+      community.docker.docker_container:
+        name: "{{ mssql_container }}"
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        state: started
+        restart_policy: unless-stopped
+        networks:
+          - name: igromania-net
+        ports:
+          - "127.0.0.1:{{ db_port }}:1433"
+        volumes:
+          - "{{ mssql_data_dir }}:/var/opt/mssql"
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: "Express"
+          MSSQL_SA_PASSWORD: "{{ db_password }}"
+        healthcheck:
+          test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" > /dev/null"]
+          interval: 10s
+          timeout: 5s
+          retries: 15
+
+    - name: Ensure database exists
+      ansible.builtin.command:
+        argv:
+          - docker
+          - exec
+          - "{{ mssql_container }}"
+          - /opt/mssql-tools18/bin/sqlcmd
+          - -S
+          - localhost
+          - -U
+          - "{{ db_user }}"
+          - -P
+          - "{{ db_password }}"
+          - -C
+          - -Q
+          - "IF DB_ID(N'{{ db_name }}') IS NULL CREATE DATABASE [{{ db_name }}];"
+      register: mssql_ready
+      until: mssql_ready.rc == 0
+      retries: 60
+      delay: 3
+      changed_when: false
+
+# WEB
+- name: Deploy web application
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Create application directories
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: directory
+        owner: "{{ item.owner }}"
+        group: "{{ item.group }}"
+        mode: "0755"
+      loop:
+        - { path: "{{ app_dir }}/src", owner: "0", group: "0" }
+        - { path: "{{ app_data_dir }}/umbraco", owner: "1654", group: "0" }
+        - { path: "{{ app_data_dir }}/media", owner: "1654", group: "0" }
+
+    - name: Ensure rsync is installed
+      ansible.builtin.apt:
+        name: rsync
+        state: present
+
+    - name: Copy source code
+      ansible.posix.synchronize:
+        src: "{{ playbook_dir }}/../"
+        dest: "{{ app_dir }}/src/"
+        delete: true
+        rsync_opts:
+          - "--exclude=.git"
+          - "--exclude=.vs"
+          - "--exclude=.vscode"
+          - "--exclude=.github"
+          - "--exclude=.tmp"
+          - "--exclude=bin"
+          - "--exclude=obj"
+          - "--exclude=*.user"
+          - "--exclude=.env"
+          - "--exclude=ansible"
+          - "--exclude=Igromania.Web/umbraco"
+          - "--exclude=Igromania.Web/wwwroot/media"
+
+    - name: Build web image
+      ansible.builtin.command:
+        cmd: docker build -t igromania-web:latest .
+        chdir: "{{ app_dir }}/src"
+      environment:
+        DOCKER_BUILDKIT: "1"
+      register: web_image
+      changed_when: "'writing image' in web_image.stderr or 'Successfully tagged' in web_image.stdout"
+
+    - name: Run web container
+      community.docker.docker_container:
+        name: "{{ app_host }}"
+        image: igromania-web:latest
+        state: started
+        restart_policy: unless-stopped
+        networks:
+          - name: igromania-net
+        ports:
+          - "127.0.0.1:{{ app_port }}:{{ app_port }}"
+        volumes:
+          - "{{ app_data_dir }}/umbraco:/app/umbraco"
+          - "{{ app_data_dir }}/media:/app/wwwroot/media"
+        env:
+          ASPNETCORE_ENVIRONMENT: Production
+          ASPNETCORE_URLS: "http://0.0.0.0:{{ app_port }}"
+          ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+          ConnectionStrings__umbracoDbDSN: "Server={{ db_host }},{{ db_port }};Database={{ db_name }};User Id={{ db_user }};Password={{ db_password }};TrustServerCertificate=true;"
+          ConnectionStrings__umbracoDbDSN_ProviderName: Microsoft.Data.SqlClient
+          VkId__ClientId: "{{ vk_client_id }}"
+          VkId__ClientSecret: "{{ vk_client_secret }}"
+          VkId__CallbackPath: "{{ vk_callback_path }}"
+
+    - name: Wait for web application to respond
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ app_port }}/"
+        status_code: 200
+      register: web_health
+      until: web_health.status == 200
+      retries: 60
+      delay: 5
+
+    - name: Remove dangling images
+      community.docker.docker_prune:
+        images: true
+        images_filters:
+          dangling: true
+
+# PROXY
+- name: Deploy Nginx PROXY
+  hosts: proxy
+  become: true
+
+  tasks:
+    - name: Check if certificate already exists
+      ansible.builtin.stat:
+        path: "/etc/letsencrypt/live/{{ domain }}/fullchain.pem"
+      register: cert_file
+
+    - name: Stop nginx before issuing certificate
+      community.docker.docker_container:
+        name: nginx
+        state: stopped
+      failed_when: false
+      when: not cert_file.stat.exists
+
+    - name: Install Certbot and generate Certificate
+      ansible.builtin.include_role:
+        name: borisgarin01.certbot
+
+    - name: Create nginx directory
+      ansible.builtin.file:
+        path: "{{ app_dir }}/nginx"
+        state: directory
+        mode: "0755"
+
+    - name: Generate nginx config
+      ansible.builtin.template:
+        src: templates/nginx.conf.j2
+        dest: "{{ app_dir }}/nginx/nginx.conf"
+        mode: "0644"
+      register: nginx_conf
+
+    - name: Run Nginx
+      community.docker.docker_container:
+        name: nginx
+        image: nginx:alpine
+        state: started
+        restart: "{{ nginx_conf.changed }}"
+        restart_policy: unless-stopped
+        networks:
+          - name: igromania-net
+        ports:
+          - "80:80"
+          - "443:443"
+        volumes:
+          - "{{ app_dir }}/nginx/nginx.conf:/etc/nginx/nginx.conf:ro"
+          - /etc/letsencrypt:/etc/letsencrypt:ro
