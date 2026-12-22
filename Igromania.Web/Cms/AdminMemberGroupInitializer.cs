@@ -38,15 +38,18 @@ public sealed class AdminMemberGroupInitializer : INotificationAsyncHandler<Umbr
             using IServiceScope scope = _scopeFactory.CreateScope();
             IMemberGroupService memberGroupService = scope.ServiceProvider.GetRequiredService<IMemberGroupService>();
 
-            if (await memberGroupService.GetByNameAsync(MemberRoles.Admin) is not null)
+            foreach (string groupName in new[] { MemberRoles.Admin, MemberRoles.Editor })
             {
-                return;
-            }
+                if (await memberGroupService.GetByNameAsync(groupName) is not null)
+                {
+                    continue;
+                }
 
-            var result = await memberGroupService.CreateAsync(new MemberGroup { Name = MemberRoles.Admin });
-            if (result.Success is false)
-            {
-                _logger.LogError("Could not create the member group '{Group}': {Status}", MemberRoles.Admin, result.Result);
+                var result = await memberGroupService.CreateAsync(new MemberGroup { Name = groupName });
+                if (result.Success is false)
+                {
+                    _logger.LogError("Could not create the member group '{Group}': {Status}", groupName, result.Result);
+                }
             }
         }
         catch (Exception exception)

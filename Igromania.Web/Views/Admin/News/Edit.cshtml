@@ -1,0 +1,16 @@
+@using Igromania.Web.ViewModels.News
+@model NewsFormViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Редактирование новости";
+}
+
+<h1 class="mb-4">Редактирование новости</h1>
+
+<form method="post" asp-controller="AdminNews" asp-action="Edit" asp-route-id="@Model.Id">
+    <partial name="~/Views/Admin/News/_NewsForm.cshtml" model="Model" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a class="btn btn-outline-secondary" asp-controller="AdminNews" asp-action="Index">Назад</a>
+    </div>
+</form>

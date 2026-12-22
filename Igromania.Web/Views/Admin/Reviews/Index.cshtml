@@ -1,0 +1,55 @@
+@using System.Collections.Generic
+@using Igromania.Web.ViewModels.Review
+@model IReadOnlyList<ReviewListItemViewModel>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Обзоры";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Обзоры</h1>
+    <a class="btn btn-primary" asp-controller="AdminReviews" asp-action="Create">Создать обзор</a>
+</div>
+
+@if (TempData["ReviewMessage"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Обзоров пока нет.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Заголовок</th>
+                    <th>Дата</th>
+                    <th>Автор</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ReviewListItemViewModel review in Model)
+                {
+                    <tr>
+                        <td>
+                            <a href="@review.Url">@review.Title</a>
+                        </td>
+                        <td>@review.ReviewDate</td>
+                        <td>@review.Author</td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" asp-controller="AdminReviews" asp-action="Edit" asp-route-id="@review.Id">Редактировать</a>
+                            <form method="post" asp-controller="AdminReviews" asp-action="Delete" asp-route-id="@review.Id" class="d-inline" onsubmit="return confirm('Удалить обзор?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

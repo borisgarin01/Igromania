@@ -1,0 +1,16 @@
+@using Igromania.Web.ViewModels.Review
+@model ReviewFormViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Редактирование обзора";
+}
+
+<h1 class="mb-4">Редактирование обзора</h1>
+
+<form method="post" asp-controller="AdminReviews" asp-action="Edit" asp-route-id="@Model.Id">
+    <partial name="~/Views/Admin/Reviews/_ReviewForm.cshtml" model="Model" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a class="btn btn-outline-secondary" asp-controller="AdminReviews" asp-action="Index">Назад</a>
+    </div>
+</form>

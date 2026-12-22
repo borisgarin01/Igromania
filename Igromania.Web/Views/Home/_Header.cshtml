@@ -2,6 +2,7 @@
 @model HeaderViewModel
 @using Umbraco.Cms.Core.Security
 @inject IMemberManager MemberManager
+@inject Igromania.Web.Cms.IMemberRoleService MemberRoleService
 <header class="venom-header">
     <div class="app-container venom-header_body HeaderPromo_headerBody__pPmro"><span class="SiteLogo_logo__T1sqB a " role="link"><img width="@Model.LogoWidth" height="@Model.LogoHeight" class="" src="@Model.LogoUrl" alt="@Model.LogoAlt" /></span>
         <div class="venom-header--user"><button class="NavigationItemLink_button__PN3la baseIcon venom-header--feed"><svg xmlns="http://www.w3.org/2000/svg" class="global-icon" style="display:inline-block;fill:currentColor;height:20px;line-height:1;vertical-align:middle;width:20px;opacity:1" viewBox="0 0 20 20" stroke="" aria-hidden="true">
@@ -15,6 +16,14 @@
                 </svg></button>
 @if (MemberManager.IsLoggedIn())
 {
+    @if (await MemberRoleService.CanWriteReviewsAsync())
+    {
+        <a class="NavigationItemLink_button__PN3la" asp-controller="AdminReviews" asp-action="Index">Обзоры</a>
+    }
+    @if (await MemberRoleService.CanWriteNewsAsync())
+    {
+        <a class="NavigationItemLink_button__PN3la" asp-controller="AdminNews" asp-action="Index">Новости</a>
+    }
     <form method="post" asp-controller="Account" asp-action="Logout" style="display:inline">
         <button type="submit" class="NavigationItemLink_button__PN3la">Выйти</button>
     </form>
