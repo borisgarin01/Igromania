@@ -1,4 +1,4 @@
-﻿.vs
+.vs
 Igromania.Web/bin
 Igromania.Web/obj
 Igromania.Web/umbraco
@@ -6,3 +6,4 @@ Igromania.Web/wwwroot/media
 Igromania.Web/Igromania.Web.csproj.user
 *.slnx
 .tmp
+.env
