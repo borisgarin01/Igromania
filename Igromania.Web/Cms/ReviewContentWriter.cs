@@ -19,6 +19,7 @@ public static class ReviewContentWriter
             Set(alias, string.Join("\n", values ?? Enumerable.Empty<string>()));
 
         Set(ReviewContentAliases.Title, title);
+        Set(ReviewContentAliases.Text, title);
         Set(ReviewContentAliases.MaterialId, input.MaterialId?.Trim());
         Set(ReviewContentAliases.ReviewSlug, input.ReviewSlug?.Trim());
         Set(ReviewContentAliases.ReviewDate, input.ReviewDate);

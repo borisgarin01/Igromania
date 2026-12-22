@@ -5,6 +5,7 @@ public static class ArticleContentAliases
     public const string ContentType = "article";
 
     public const string Title = "title";
+    public const string Text = "text";
     public const string MaterialId = "materialId";
     public const string ArticleSlug = "articleSlug";
     public const string ArticleDate = "articleDate";

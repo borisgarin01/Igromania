@@ -7,6 +7,7 @@ public static class ReviewContentAliases
     public const string MaterialId = "materialId";
     public const string ReviewSlug = "reviewSlug";
     public const string Title = "title";
+    public const string Text = "text";
     public const string ReviewDate = "reviewDate";
     public const string Author = "author";
     public const string AuthorUrl = "authorUrl";

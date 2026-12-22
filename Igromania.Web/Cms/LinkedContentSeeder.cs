@@ -163,6 +163,9 @@ public static class LinkedContentSeeder
     {
         content.Name = item.Title;
         content.SetValue(ArticleContentAliases.Title, item.Title);
+        content.SetValue(
+            ArticleContentAliases.Text,
+            string.IsNullOrWhiteSpace(item.Description) ? item.Title : item.Description);
         content.SetValue(ArticleContentAliases.MaterialId, item.MaterialId);
         content.SetValue(ArticleContentAliases.ArticleSlug, item.Slug);
         content.SetValue(ArticleContentAliases.ArticleDate, item.Date);
@@ -184,6 +187,7 @@ public static class LinkedContentSeeder
     {
         content.Name = item.Title;
         content.SetValue(ReviewContentAliases.Title, item.Title);
+        content.SetValue(ReviewContentAliases.Text, item.Title);
         content.SetValue(ReviewContentAliases.MaterialId, item.MaterialId);
         content.SetValue(ReviewContentAliases.ReviewSlug, item.Slug);
         content.SetValue(ReviewContentAliases.ReviewDate, item.Date);

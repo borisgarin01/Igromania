@@ -2,7 +2,7 @@
 @inherits UmbracoViewPage<ArticleViewModel>
 <!DOCTYPE html>
 <html lang="ru" data-scroll-behavior="smooth" class="igromania is-desktop dark" data-breakpoint="768" data-device-isPhone="false" data-device-isMobile="false" data-device-isTable="false">
-    @await Html.PartialAsync("~/Views/News/_Head.cshtml", Model.Head)
+    @await Html.PartialAsync("~/Views/Article/_Head.cshtml", Model.Head)
     <body>
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N7DXZCW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <noscript>
@@ -15,7 +15,7 @@
                     <div class="app-overlay"></div>
                     <div class="app-main">
                         @await Html.PartialAsync("~/Views/Home/_Sidebar.cshtml", Model.Sidebar)
-                        @await Html.PartialAsync("~/Views/News/_Main.cshtml", Model)
+                        @await Html.PartialAsync("~/Views/Article/_Main.cshtml", Model)
                         @await Html.PartialAsync("~/Views/Home/_Footer.cshtml", Model.Footer)
                     </div>
                 </div>

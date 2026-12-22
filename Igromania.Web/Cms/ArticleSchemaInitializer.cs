@@ -100,7 +100,19 @@ public sealed class ArticleSchemaInitializer : INotificationAsyncHandler<Umbraco
                 (ArticleContentAliases.RelatedLinks, "Related links (Title|URL per line)", textArea),
                 (ArticleContentAliases.RelatedAllUrl, "Related all URL", text));
 
-            if (addedProperties)
+            var requiresSchemaUpdate = addedProperties;
+            foreach (string legacyAlias in new[] { "image", "articleCategory" })
+            {
+                IPropertyType legacyProperty = articleType.PropertyTypes.FirstOrDefault(
+                    property => property.Alias == legacyAlias);
+                if (legacyProperty is not null && legacyProperty.Mandatory)
+                {
+                    legacyProperty.Mandatory = false;
+                    requiresSchemaUpdate = true;
+                }
+            }
+
+            if (requiresSchemaUpdate)
             {
                 var updateResult = await contentTypeService.UpdateAsync(articleType, Constants.Security.SuperUserKey);
                 if (updateResult.Success is false)

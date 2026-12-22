@@ -34,7 +34,7 @@
                                     <div class="TagsOfArticle_tags__ji_xZ">
                                         @foreach (string tag in Model.Tags)
                                         {
-                                            <a href="/tags/">#@tag</a>
+                                            <a href="/tags/@System.Uri.EscapeDataString(tag)/">#@tag</a>
                                         }
                                     </div>
                                 </div>
@@ -138,7 +138,7 @@
                                         <div class="TagsOfArticle_tags__ji_xZ">
                                             @foreach (string tag in Model.Tags)
                                             {
-                                                <a href="/tags/">#@tag</a>
+                                                <a href="/tags/@System.Uri.EscapeDataString(tag)/">#@tag</a>
                                             }
                                         </div>
                                     </div>
