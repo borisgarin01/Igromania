@@ -1,0 +1,69 @@
+@using System.Globalization
+@using Igromania.Web.ViewModels.Game
+@model GamePageViewModel
+<!DOCTYPE html>
+<html lang="ru" data-scroll-behavior="smooth" class="igromania is-desktop dark" data-breakpoint="768" data-device-isPhone="false" data-device-isMobile="false" data-device-isTable="false">
+    @await Html.PartialAsync("~/Views/Home/_Head.cshtml", Model.Head)
+    <body>
+        <div id="__next">
+            <div data-device-mobile="false" data-device-breakpoint="768" data-device-is-desktop-13="false">
+                @await Html.PartialAsync("~/Views/Home/_Header.cshtml", Model.Header)
+                <div class="app-wrapper">
+                    <div class="app-overlay"></div>
+                    <div class="app-main">
+                        @await Html.PartialAsync("~/Views/Home/_Sidebar.cshtml", Model.Sidebar)
+                        <main>
+                            <div class="app-container listing-page">
+                                <p><a href="/games/">← Все игры</a></p>
+                                <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;margin-top:20px">
+                                    @if (string.IsNullOrWhiteSpace(Model.Game.ImageUrl) is false)
+                                    {
+                                        <img src="@Model.Game.ImageUrl" alt="@Model.Game.Name" loading="lazy" style="width:280px;max-width:100%;height:auto;border-radius:8px" />
+                                    }
+                                    <div style="flex:1 1 420px;min-width:280px">
+                                        <h1 class="listing-page__title">@Model.Game.Name</h1>
+                                        <dl style="display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:16px 0">
+                                            @if (string.IsNullOrWhiteSpace(Model.Game.ReleaseDate) is false)
+                                            {
+                                                <dt>Дата выхода</dt><dd>@Model.Game.ReleaseDate</dd>
+                                            }
+                                            @if (Model.Game.Mark.HasValue)
+                                            {
+                                                <dt>Оценка «Игромании»</dt><dd>@Model.Game.Mark.Value.ToString("0.#", CultureInfo.InvariantCulture)</dd>
+                                            }
+                                            @if (Model.Game.Genres.Count > 0)
+                                            {
+                                                <dt>Жанры</dt><dd>@string.Join(", ", Model.Game.Genres)</dd>
+                                            }
+                                            @if (Model.Game.Platforms.Count > 0)
+                                            {
+                                                <dt>Платформы</dt><dd>@string.Join(", ", Model.Game.Platforms)</dd>
+                                            }
+                                            @if (Model.Game.Developers.Count > 0)
+                                            {
+                                                <dt>Разработчик</dt><dd>@string.Join(", ", Model.Game.Developers)</dd>
+                                            }
+                                            @if (Model.Game.Publishers.Count > 0)
+                                            {
+                                                <dt>Издатель</dt><dd>@string.Join(", ", Model.Game.Publishers)</dd>
+                                            }
+                                        </dl>
+                                        @if (string.IsNullOrWhiteSpace(Model.Game.Description) is false)
+                                        {
+                                            <p style="white-space:pre-line">@Model.Game.Description</p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                        @await Html.PartialAsync("~/Views/Home/_Footer.cshtml", Model.Footer)
+                    </div>
+                </div>
+                @await Html.PartialAsync("~/Views/Home/_MobileNavigation.cshtml", Model.MobileNavigation)
+            </div>
+        </div>
+        <footer>
+            <script src="/js/home.js"></script>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,31 @@
+@using Igromania.Web.ViewModels.Info
+@model InfoPageViewModel
+<!DOCTYPE html>
+<html lang="ru" data-scroll-behavior="smooth" class="igromania is-desktop dark" data-breakpoint="768" data-device-isPhone="false" data-device-isMobile="false" data-device-isTable="false">
+    @await Html.PartialAsync("~/Views/Home/_Head.cshtml", Model.Head)
+    <body>
+        <div id="__next">
+            <div data-device-mobile="false" data-device-breakpoint="768" data-device-is-desktop-13="false">
+                @await Html.PartialAsync("~/Views/Home/_Header.cshtml", Model.Header)
+                <div class="app-wrapper">
+                    <div class="app-overlay"></div>
+                    <div class="app-main">
+                        @await Html.PartialAsync("~/Views/Home/_Sidebar.cshtml", Model.Sidebar)
+                        <main>
+                            <div class="app-container listing-page">
+                                <article class="info-page">
+                                    @Html.Raw(Model.Page.Html)
+                                </article>
+                            </div>
+                        </main>
+                        @await Html.PartialAsync("~/Views/Home/_Footer.cshtml", Model.Footer)
+                    </div>
+                </div>
+                @await Html.PartialAsync("~/Views/Home/_MobileNavigation.cshtml", Model.MobileNavigation)
+            </div>
+        </div>
+        <footer>
+            <script src="/js/home.js"></script>
+        </footer>
+    </body>
+</html>

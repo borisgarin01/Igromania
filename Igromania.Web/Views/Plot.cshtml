@@ -1,0 +1,66 @@
+@using Igromania.Web.ViewModels.Info
+@model PlotPageViewModel
+<!DOCTYPE html>
+<html lang="ru" data-scroll-behavior="smooth" class="igromania is-desktop dark" data-breakpoint="768" data-device-isPhone="false" data-device-isMobile="false" data-device-isTable="false">
+    @await Html.PartialAsync("~/Views/Home/_Head.cshtml", Model.Head)
+    <body>
+        <div id="__next">
+            <div data-device-mobile="false" data-device-breakpoint="768" data-device-is-desktop-13="false">
+                @await Html.PartialAsync("~/Views/Home/_Header.cshtml", Model.Header)
+                <div class="app-wrapper">
+                    <div class="app-overlay"></div>
+                    <div class="app-main">
+                        @await Html.PartialAsync("~/Views/Home/_Sidebar.cshtml", Model.Sidebar)
+                        <main>
+                            <div class="app-container listing-page">
+                                <header class="plot-header">
+                                    @if (string.IsNullOrWhiteSpace(Model.Plot.PartnerName) is false)
+                                    {
+                                        <span class="listing-card__category">@Model.Plot.PartnerName</span>
+                                    }
+                                    <h1 class="listing-page__title">@Model.Plot.Title</h1>
+                                    @if (string.IsNullOrWhiteSpace(Model.Plot.Subtitle) is false)
+                                    {
+                                        <p>@Model.Plot.Subtitle</p>
+                                    }
+                                    @if (string.IsNullOrWhiteSpace(Model.Plot.Text) is false)
+                                    {
+                                        <p>@Model.Plot.Text</p>
+                                    }
+                                    @if (string.IsNullOrWhiteSpace(Model.Plot.ImageUrl) is false)
+                                    {
+                                        <img src="@Model.Plot.ImageUrl" alt="@Model.Plot.Title" loading="lazy" style="max-width:100%;height:auto" />
+                                    }
+                                </header>
+                                <div class="listing-grid">
+                                    @foreach (PlotMaterialEntry material in Model.Plot.Materials)
+                                    {
+                                        <a class="listing-card" href="@material.Url">
+                                            @if (string.IsNullOrWhiteSpace(material.ImageUrl) is false)
+                                            {
+                                                <img class="listing-card__image" src="@material.ImageUrl" alt="@material.Title" loading="lazy" />
+                                            }
+                                            <span class="listing-card__body">
+                                                <span class="listing-card__title">@material.Title</span>
+                                                @if (string.IsNullOrWhiteSpace(material.Description) is false)
+                                                {
+                                                    <span class="listing-card__meta">@material.Description</span>
+                                                }
+                                                <span class="listing-card__meta">@material.Date @material.Author</span>
+                                            </span>
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </main>
+                        @await Html.PartialAsync("~/Views/Home/_Footer.cshtml", Model.Footer)
+                    </div>
+                </div>
+                @await Html.PartialAsync("~/Views/Home/_MobileNavigation.cshtml", Model.MobileNavigation)
+            </div>
+        </div>
+        <footer>
+            <script src="/js/home.js"></script>
+        </footer>
+    </body>
+</html>
