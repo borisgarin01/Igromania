@@ -1,0 +1,64 @@
+@using Igromania.Web.ViewModels.Comments
+@model CommentsViewModel
+<section id="comments" class="comments">
+    <h2 class="comments__title">Комментарии (@Model.Comments.Count)</h2>
+
+    @if (TempData["CommentMessage"] is string success)
+    {
+        <div class="comments__notice comments__notice--success">@success</div>
+    }
+    @if (TempData["CommentError"] is string error)
+    {
+        <div class="comments__notice comments__notice--error">@error</div>
+    }
+
+    @if (Model.Comments.Count == 0)
+    {
+        <p class="comments__empty">Комментариев пока нет.</p>
+    }
+    else
+    {
+        <div class="comments__list">
+            @foreach (CommentViewModel comment in Model.Comments)
+            {
+                <article class="comment">
+                    <header class="comment__header">
+                        <div>
+                            <strong>@comment.AuthorName</strong>
+                            <time class="comment__date" datetime="@comment.CreatedAt.ToString("o")">@comment.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</time>
+                        </div>
+                        @if (Model.IsAdmin || comment.MemberId == Model.CurrentMemberId)
+                        {
+                            <form method="post" asp-controller="Comments" asp-action="Delete" class="comment__delete-form">
+                                <input type="hidden" name="Id" value="@comment.Id" />
+                                <input type="hidden" name="ReturnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                <button type="submit" class="comment__delete">Удалить</button>
+                            </form>
+                        }
+                    </header>
+                    <div class="comment__body">@comment.Body</div>
+                </article>
+            }
+        </div>
+    }
+
+    @if (Model.IsAuthenticated)
+    {
+        <form class="comment-form" method="post" asp-controller="Comments" asp-action="Add">
+            <input type="hidden" name="ContentId" value="@Model.ContentId" />
+            <input type="hidden" name="ReturnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+            <label class="comment-form__label" for="comment-body">Оставить комментарий</label>
+            <textarea class="comment-form__textarea" id="comment-body" name="Body" rows="3" maxlength="2000" required></textarea>
+            <button class="comment-form__submit" type="submit">Отправить</button>
+        </form>
+    }
+    else
+    {
+        <p class="comments__login">
+            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">Войдите</a>
+            или
+            <a asp-controller="Account" asp-action="Register">зарегистрируйтесь</a>,
+            чтобы оставить комментарий.
+        </p>
+    }
+</section>

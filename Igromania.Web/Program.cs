@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading.Tasks;
 using Igromania.Web.ViewModels.Home;
+using Igromania.Web.Comments;
+using Igromania.Web.Cms;
 using Umbraco.Cms.Core.DependencyInjection;
 
 namespace Igromania.Web;
@@ -20,6 +22,8 @@ public partial class Program
             .Build();
 
         builder.Services.AddScoped<HomeViewModelFactory>();
+        builder.Services.AddScoped<ICommentService, CommentService>();
+        builder.Services.AddScoped<IMemberRoleService, MemberRoleService>();
 
         WebApplication app = builder.Build();
 

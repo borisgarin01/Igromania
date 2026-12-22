@@ -14,4 +14,10 @@
         @await Html.PartialAsync("~/Views/Home/_Videos.cshtml", Model.Videos)
         @await Html.PartialAsync("~/Views/Home/_Tops.cshtml", Model.Tops)
     </div>
+    @if (Model.ContentId > 0)
+    {
+        <section class="comments-container">
+            @await Component.InvokeAsync("Comments", new { contentId = Model.ContentId })
+        </section>
+    }
 </main>
