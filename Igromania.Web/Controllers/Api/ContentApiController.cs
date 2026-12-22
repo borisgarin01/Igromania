@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PropertyEditors.ValueConverters;
+using Umbraco.Cms.Core.Strings;
 using Umbraco.Extensions;
 
 namespace Igromania.Web.Controllers.Api;
@@ -66,7 +67,7 @@ public sealed class ContentApiController : ControllerBase
         Name = content.Name,
         Title = content.Value<string>("title") ?? content.Name,
         ContentType = content.ContentType.Alias,
-        Url = content.Url()
+        Url = ContentUrlHelper.GetPath(content)
     };
 
     private static ContentItemDto ToDetail(IPublishedContent content) => content.ContentType.Alias switch
@@ -78,7 +79,7 @@ public sealed class ContentApiController : ControllerBase
             Name = content.Name,
             Title = content.Value<string>("title") ?? content.Name,
             ContentType = content.ContentType.Alias,
-            Url = content.Url(),
+            Url = ContentUrlHelper.GetPath(content),
             Text = content.Value<string>("text"),
             ImageUrl = content.Value<ImageCropperValue>("image")?.Src,
             Category = ToSummary(Single(content, "articleCategory"))
@@ -90,9 +91,22 @@ public sealed class ContentApiController : ControllerBase
             Name = content.Name,
             Title = content.Value<string>("title") ?? content.Name,
             ContentType = content.ContentType.Alias,
-            Url = content.Url(),
+            Url = ContentUrlHelper.GetPath(content),
+            MaterialId = content.Value<string>("materialId"),
+            NewsSlug = content.Value<string>("newsSlug"),
+            NewsDate = content.Value<string>("newsDate"),
+            Category = content.Value<string>("category"),
+            CategoryUrl = content.Value<string>("categoryUrl"),
+            Author = content.Value<string>("author"),
+            AuthorUrl = content.Value<string>("authorUrl"),
             Description = content.Value<string>("description"),
-            Tags = content.Value<IEnumerable<string>>("tags")?.ToList() ?? new List<string>()
+            Tags = content.Value<IEnumerable<string>>("tags")?.ToList() ?? new List<string>(),
+            CoverImageUrl = content.Value<string>("coverImageUrl"),
+            CoverImageAlt = content.Value<string>("coverImageAlt"),
+            CoverCaption = content.Value<string>("coverCaption"),
+            BodyHtml = content.Value<IHtmlEncodedString>("body")?.ToHtmlString() ?? content.Value<string>("body"),
+            RelatedLinks = ParseRelated(content.Value<string>("relatedLinks")),
+            RelatedAllUrl = content.Value<string>("relatedAllUrl")
         },
         "review" => new ReviewApiDto
         {
@@ -101,7 +115,7 @@ public sealed class ContentApiController : ControllerBase
             Name = content.Name,
             Title = content.Value<string>("title") ?? content.Name,
             ContentType = content.ContentType.Alias,
-            Url = content.Url(),
+            Url = ContentUrlHelper.GetPath(content),
             Text = content.Value<string>("text")
         },
         "video" => new VideoApiDto
@@ -111,7 +125,7 @@ public sealed class ContentApiController : ControllerBase
             Name = content.Name,
             Title = content.Value<string>("title") ?? content.Name,
             ContentType = content.ContentType.Alias,
-            Url = content.Url()
+            Url = ContentUrlHelper.GetPath(content)
         },
         "game" => new GameApiDto
         {
@@ -120,7 +134,7 @@ public sealed class ContentApiController : ControllerBase
             Name = content.Name,
             Title = content.Value<string>("title") ?? content.Name,
             ContentType = content.ContentType.Alias,
-            Url = content.Url(),
+            Url = ContentUrlHelper.GetPath(content),
             Description = content.Value<string>("description"),
             Localization = content.Value<string>("localization"),
             Genres = Many(content, "genres").Select(ToSummary).ToList(),
@@ -139,4 +153,22 @@ public sealed class ContentApiController : ControllerBase
 
     private static IEnumerable<IPublishedContent> Many(IPublishedContent content, string alias) =>
         content.Value<IEnumerable<IPublishedContent>>(alias) ?? Enumerable.Empty<IPublishedContent>();
+
+    private static IReadOnlyList<ContentLinkDto> ParseRelated(string value)
+    {
+        var result = new List<ContentLinkDto>();
+        foreach (string line in (value ?? string.Empty)
+                     .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                     .Select(item => item.Trim())
+                     .Where(item => item.Length > 0))
+        {
+            string[] parts = line.Split('|', 2, StringSplitOptions.TrimEntries);
+            if (parts.Length == 2 && parts[0].Length > 0 && parts[1].Length > 0)
+            {
+                result.Add(new ContentLinkDto { Title = parts[0], Url = parts[1] });
+            }
+        }
+
+        return result;
+    }
 }

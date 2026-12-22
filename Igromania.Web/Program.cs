@@ -2,6 +2,11 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading.Tasks;
 using Igromania.Web.ViewModels.Home;
+using Igromania.Web.ViewModels.Review;
+using Igromania.Web.ViewModels.News;
+using Igromania.Web.ViewModels.Article;
+using Igromania.Web.News;
+using Igromania.Web.Reviews;
 using Igromania.Web.Comments;
 using Igromania.Web.Cms;
 using Umbraco.Cms.Core.DependencyInjection;
@@ -22,6 +27,11 @@ public partial class Program
             .Build();
 
         builder.Services.AddScoped<HomeViewModelFactory>();
+        builder.Services.AddScoped<ReviewViewModelFactory>();
+        builder.Services.AddScoped<NewsViewModelFactory>();
+        builder.Services.AddScoped<ArticleViewModelFactory>();
+        builder.Services.AddScoped<IReviewContentService, ReviewContentService>();
+        builder.Services.AddScoped<INewsContentService, NewsContentService>();
         builder.Services.AddScoped<ICommentService, CommentService>();
         builder.Services.AddScoped<IMemberRoleService, MemberRoleService>();
 

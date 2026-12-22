@@ -1,0 +1,237 @@
+@using Igromania.Web.ViewModels.Review
+@model ReviewViewModel
+<main>
+    <div class="MaterialsManufacturerPage_infiniteWrap__gPE0J">
+        <div class="InfiniteScrollWrap_content__7x55W">
+            <div class="MaterialItemPage_isFirst__9qVEK MaterialItemPage_materialSection__Z82Fd material-item">
+                <div class="d-grid margin-h-20px gap-20 template-columns-4 w-auto row-2 q-max-desktop-16:template-columns-3 q-max-desktop-13:w-940px q-max-desktop-13:margin-h-auto q-max-tablet-large:d-block q-max-tablet-large:w-620px q-max-tablet:margin-h-10px q-max-tablet:w-auto MaterialItemPage_page__4ykx5">
+                    <div class="row-1 column-span-3 q-max-desktop-16:column-span-2 MaterialItemPage_wrapper__dqZ6z">
+                        <section class="HeaderOfArticle_head___F8SZ">
+                            <div class="HeaderOfArticle_head_wrapper__ugXjY">
+                                <div class="HeaderOfArticle_head_left__aBaHg">
+                                    <div class="HeaderOfArticle_head_top__M7K5c">
+                                        <div class="HeaderOfArticle_head_date__bqGMr">@Model.ReviewDate</div>
+                                    </div>
+                                    <h1>@Model.Title</h1>
+                                </div>
+                            </div>
+                            <div class="HeaderOfArticle_head_footer__3mJ4d">
+                                <div>
+                                    <div class="AuthorOfArticle_author__XR0db HeaderOfArticle_head_author__WIetJ AuthorOfArticle_isHaveNeighbors__y4Uwl" itemscope="" itemtype="https://schema.org/Person">
+                                        <span itemprop="author">
+                                            @if (string.IsNullOrWhiteSpace(Model.AuthorUrl) is false)
+                                            {
+                                                <a itemprop="url" href="@Model.AuthorUrl"><span itemprop="name">@Model.Author</span></a>
+                                            }
+                                            else
+                                            {
+                                                <span itemprop="name">@Model.Author</span>
+                                            }
+                                        </span>
+                                    </div>
+                                    <div class="TagsOfArticle_tags__ji_xZ">
+                                        @foreach (string tag in Model.Tags)
+                                        {
+                                            <a href="/tags/">#@tag</a>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="HeaderOfArticle_head_social__QtDVx">
+                                    <div class="ShareLinks_share____j5y">
+                                        <button class="ShareLinks_share_btn__58xgJ" type="button" aria-label="Поделиться">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="baseIcon" fill-opacity="1">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M9.29289 2.29289C9.68342 1.90237 10.3166 1.90237 10.7071 2.29289L14.2071 5.79289C14.5976 6.18342 14.5976 6.81658 14.2071 7.20711C13.8166 7.59763 13.1834 7.59763 12.7929 7.20711L11 5.41421V11C11 11.5523 10.5523 12 10 12C9.44772 12 9 11.5523 9 11V5.41421L7.20711 7.20711C6.81658 7.59763 6.18342 7.59763 5.79289 7.20711C5.40237 6.81658 5.40237 6.18342 5.79289 5.79289L9.29289 2.29289ZM3 12C3.55228 12 4 12.4477 4 13V16H16V13C16 12.4477 16.4477 12 17 12C17.5523 12 18 12.4477 18 13V17C18 17.5523 17.5523 18 17 18H3C2.44772 18 2 17.5523 2 17V13C2 12.4477 2.44772 12 3 12Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="style_favorite__UBI5p knb-card--favorite style_isFixed__572LT">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" fill-opacity="1" class="baseIcon">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M3 3C3 2.44772 3.44772 2 4 2H16C16.5523 2 17 2.44772 17 3V17C17 17.3466 16.8205 17.6684 16.5257 17.8507C16.2309 18.0329 15.8628 18.0494 15.5528 17.8944L10 15.118L4.44721 17.8944C4.13723 18.0494 3.76909 18.0329 3.47427 17.8507C3.17945 17.6684 3 17.3466 3 17V3ZM5 4V15.382L9.55279 13.1056C9.83431 12.9648 10.1657 12.9648 10.4472 13.1056L15 15.382V4H5Z"></path>
+                                        </svg>
+                                    </div>
+                                    <a class="baseIcon HeaderOfArticle_head_comment__ykU0x" href="#comments" aria-label="Комментарии">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" fill-opacity="1">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M18.5 3C18.5 2.44772 18.0523 2 17.5 2H2.5C1.94771 2 1.5 2.44772 1.5 3V14C1.5 14.5523 1.94771 15 2.5 15H11.2639L17.0528 17.8944C17.3628 18.0494 17.7309 18.0329 18.0257 17.8507C18.3205 17.6684 18.5 17.3466 18.5 17V3ZM16.5 4V15.382L11.9472 13.1056C11.8084 13.0361 11.6552 13 11.5 13H3.5V4H16.5Z"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="d-grid template-columns-5 gap-20 w-100">
+                            <div class="row-span-2 column-span-1 w-220px q-max-desktop-16:d-none">
+                                <partial name="~/Views/Review/_Scores.cshtml" model="Model" />
+                            </div>
+                            <div class="row-span-2 column-span-4 w-100 q-max-desktop-16:column-span-5">
+                                <div class="d-flex q-min-desktop-16:d-none">
+                                    <partial name="~/Views/Review/_Scores.cshtml" model="Model" />
+                                </div>
+
+                                @if (string.IsNullOrWhiteSpace(Model.CoverImageUrl) is false)
+                                {
+                                    <div class="Zoomable_container__yF7St">
+                                        <div class="Zoomable_content__D_3gt">
+                                            <div class="MaterialCommonImage_image__GyFHp material-common-image MaterialCommonImage_withCaption__wt5H2">
+                                                <div class="MaterialCommonImage_bg__ksmfi">
+                                                    <div class="MaterialCommonImage_wrap__WrrHJ">
+                                                        <img src="@Model.CoverImageUrl" alt="@Model.CoverImageAlt" class="MaterialCommonImage_picture__Z_3EU" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-fit:cover;" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @if (string.IsNullOrWhiteSpace(Model.CoverCaption) is false)
+                                    {
+                                        <div class="MaterialCommonImageCaption_caption__rQ1Kf">@Model.CoverCaption</div>
+                                    }
+                                }
+
+                                <div class="material-content_@Model.ContentId">
+                                    @Html.Raw(Model.BodyHtml)
+                                </div>
+
+                                @if (string.IsNullOrWhiteSpace(Model.Verdict) is false || Model.Pros.Count > 0 || Model.Cons.Count > 0 || Model.HowWePlayed.Count > 0 || string.IsNullOrWhiteSpace(Model.Localization) is false)
+                                {
+                                    <section class="TheResultOfTheReview_result__6YRsx">
+                                        <div class="TheResultOfTheReview_resultContainer__o_Xb6">
+                                            @if (string.IsNullOrWhiteSpace(Model.Verdict) is false)
+                                            {
+                                                <div class="Verdict_root__VEcso">
+                                                    <header class="Verdict_header__DevAs"><span>Вердикт</span></header>
+                                                    <div class="Verdict_body__g6i8D"><p>@Model.Verdict</p></div>
+                                                </div>
+                                            }
+                                            @if (Model.Pros.Count > 0 || Model.Cons.Count > 0)
+                                            {
+                                                <div class="AdvantagesDrawbacks_root__v_FIL">
+                                                    @if (Model.Pros.Count > 0)
+                                                    {
+                                                        <div class="AdvantagesDrawbacks_container__wwWJU">
+                                                            <header class="AdvantagesDrawbacks_header___iLvV"><span>Достоинства</span><div class="AdvantagesDrawbacks_headerBadge__aGYgY">👍</div></header>
+                                                            <div class="AdvantagesDrawbacks_body__1frVX">
+                                                                <ul class="AdvantagesDrawbacks_list__O176N">
+                                                                    @foreach (string item in Model.Pros)
+                                                                    {
+                                                                        <li>@item</li>
+                                                                    }
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    @if (Model.Cons.Count > 0)
+                                                    {
+                                                        <div class="AdvantagesDrawbacks_container__wwWJU">
+                                                            <header class="AdvantagesDrawbacks_header___iLvV"><span>Недостатки</span><div class="AdvantagesDrawbacks_headerBadge__aGYgY">👎</div></header>
+                                                            <div class="AdvantagesDrawbacks_body__1frVX">
+                                                                <ul class="AdvantagesDrawbacks_list__O176N">
+                                                                    @foreach (string item in Model.Cons)
+                                                                    {
+                                                                        <li>@item</li>
+                                                                    }
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            }
+                                            @if (Model.HowWePlayed.Count > 0)
+                                            {
+                                                <div class="HowWePlayed_root__xO96c">
+                                                    <header class="HowWePlayed_header__f_COj">Как мы играли</header>
+                                                    <div class="HowWePlayed_body__oxwwG">
+                                                        @foreach (string line in Model.HowWePlayed)
+                                                        {
+                                                            <p>@line</p>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            }
+                                            @if (string.IsNullOrWhiteSpace(Model.Localization) is false)
+                                            {
+                                                <div class="Localization_root__AA_yZ">
+                                                    <header class="Localization_header__mEHgc">Локализация</header>
+                                                    <div class="Localization_body__rRzEb">@Model.Localization</div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </section>
+                                }
+
+                                @if (Model.Related.Count > 0)
+                                {
+                                    <div class="PlotWithMaterials_plots__47e3z">
+                                        <div class="PlotWithMaterials_inner__IxdCY">
+                                            <div class="PlotWithMaterials_head__lCBSj">
+                                                <div class="PlotWithMaterials_head_left__Yq_FJ">
+                                                    <div class="PlotWithMaterials_tabs__E4iXj">
+                                                        <button class="PlotWithMaterials_active__gm_R7">Больше по теме</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="PlotWithMaterials_body__AnjTv">
+                                                @foreach (ReviewRelatedLinkViewModel link in Model.Related)
+                                                {
+                                                    <a class="PlotWithMaterials_item__hP2ex" href="@link.Url">@link.Title</a>
+                                                }
+                                            </div>
+                                            @if (string.IsNullOrWhiteSpace(Model.RelatedAllUrl) is false)
+                                            {
+                                                <div class="PlotWithMaterials_footer__33kmG"><a href="@Model.RelatedAllUrl">Читать ещё</a></div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+
+                                <aside class="FooterOfArticle_footer__MuZop">
+                                    <div class="FooterOfArticle_footer_left__UnplE">
+                                        <div class="AuthorOfArticle_author__XR0db FooterOfArticle_author__hJyj_ AuthorOfArticle_isHaveNeighbors__y4Uwl">
+                                            @if (string.IsNullOrWhiteSpace(Model.AuthorUrl) is false)
+                                            {
+                                                <a href="@Model.AuthorUrl">@Model.Author</a>
+                                            }
+                                            else
+                                            {
+                                                <span>@Model.Author</span>
+                                            }
+                                        </div>
+                                        <div class="TagsOfArticle_tags__ji_xZ">
+                                            @foreach (string tag in Model.Tags)
+                                            {
+                                                <a href="/tags/">#@tag</a>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="FooterOfArticle_footer_right__5yNVL">
+                                        <div class="ShareLinks_share____j5y">
+                                            <button class="ShareLinks_share_default__yfuIl" type="button">
+                                                <span class="FooterOfArticle_footer_btn__FNOVR">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" fill-opacity="1">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.29289 2.29289C9.68342 1.90237 10.3166 1.90237 10.7071 2.29289L14.2071 5.79289C14.5976 6.18342 14.5976 6.81658 14.2071 7.20711C13.8166 7.59763 13.1834 7.59763 12.7929 7.20711L11 5.41421V11C11 11.5523 10.5523 12 10 12C9.44772 12 9 11.5523 9 11V5.41421L7.20711 7.20711C6.81658 7.59763 6.18342 7.59763 5.79289 7.20711C5.40237 6.81658 5.40237 6.18342 5.79289 5.79289L9.29289 2.29289ZM3 12C3.55228 12 4 12.4477 4 13V16H16V13C16 12.4477 16.4477 12 17 12C17.5523 12 18 12.4477 18 13V17C18 17.5523 17.5523 18 17 18H3C2.44772 18 2 17.5523 2 17V13C2 12.4477 2.44772 12 3 12Z"></path>
+                                                    </svg>
+                                                    Поделиться
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </aside>
+
+                                <div class="MaterialItemPage_comments__wN9X6">
+                                    <div class="CommentsOfArticle_comments__eCH3b">
+                                        @await Component.InvokeAsync("Comments", new { contentId = Model.ContentId })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row-span-2 column-span-1 q-max-tablet:d-none">
+                        <div class="SideStickyWrapper_knbSideStickyWrapper__NwTdN SideStickyWrapper_wrapper__weFlz">
+                            <div class="AdFoxBannerFooter_footer__ae4m0 AdFoxBannerFooter_top__P1ElF">
+                                <a href="/">Разместить рекламу</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

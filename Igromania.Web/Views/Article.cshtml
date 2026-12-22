@@ -1,0 +1,35 @@
+@using Igromania.Web.ViewModels.Article
+@inherits UmbracoViewPage<ArticleViewModel>
+<!DOCTYPE html>
+<html lang="ru" data-scroll-behavior="smooth" class="igromania is-desktop dark" data-breakpoint="768" data-device-isPhone="false" data-device-isMobile="false" data-device-isTable="false">
+    @await Html.PartialAsync("~/Views/News/_Head.cshtml", Model.Head)
+    <body>
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N7DXZCW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <noscript>
+            <div><img src="https://mc.yandex.ru/watch/168805" style="position:absolute;left:-9999px" alt="" /></div>
+        </noscript>
+        <div id="__next">
+            <div data-device-mobile="false" data-device-breakpoint="768" data-device-is-desktop-13="false">
+                @await Html.PartialAsync("~/Views/Home/_Header.cshtml", Model.Header)
+                <div class="app-wrapper">
+                    <div class="app-overlay"></div>
+                    <div class="app-main">
+                        @await Html.PartialAsync("~/Views/Home/_Sidebar.cshtml", Model.Sidebar)
+                        @await Html.PartialAsync("~/Views/News/_Main.cshtml", Model)
+                        @await Html.PartialAsync("~/Views/Home/_Footer.cshtml", Model.Footer)
+                    </div>
+                </div>
+                @await Html.PartialAsync("~/Views/Home/_MobileNavigation.cshtml", Model.MobileNavigation)
+                <div class="knb-tooltip"></div>
+                <div></div>
+                <div></div>
+                <div class="Toastify"></div>
+            </div>
+        </div>
+        <div class="adsBanner" id="adsBlock"></div>
+        <footer>
+            <script src="/js/home.js"></script>
+            <script async="" src="https://cdn.viqeo.tv/js/vq_starter.js"></script>
+        </footer>
+    </body>
+</html>

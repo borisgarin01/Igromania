@@ -1,0 +1,16 @@
+@using Igromania.Web.ViewModels.Review
+@model ReviewViewModel
+<aside class="ReviewScores_game__EwKcA">
+    <figure class="ReviewScores_image__MnZeS">
+        <img src="@Model.GameCoverUrl" alt="@Model.GameCoverAlt" />
+    </figure>
+    <div class="ReviewScores_marks__QKAUz">
+        <div class="ReviewScores_rating__fqJz8">
+            <span style="background-color:@Model.RatingColor">@Model.Rating</span>Игромания
+        </div>
+        <div class="ReviewScores_rating__fqJz8">
+            <span style="background-color:@Model.UserRatingColor">@Model.UserRating</span>
+            <div>Оценка пользователей</div>
+        </div>
+    </div>
+</aside>
