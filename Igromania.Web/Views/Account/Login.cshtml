@@ -1,32 +1,38 @@
-@model LoginModel
+@model Igromania.Web.ViewModels.Account.LoginViewModel
 @{
-    Layout = "~/Views/_AuthLayout.cshtml";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="main-info">
-    <h1 class="title">Вход</h1>
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h1 class="mb-4">Вход</h1>
 
-    <form method="post" class="account-form" asp-antiforgery="false">
-        @Html.AntiForgeryToken()
-        <input type="hidden" asp-for="ReturnUrl" />
+        <form method="post" asp-controller="Account" asp-action="Login">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="ReturnUrl" />
 
-        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
 
-        <label asp-for="Email">Email</label>
-        <input asp-for="Email" type="email" autocomplete="username" />
-        <span asp-validation-for="Email" class="field-validation"></span>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
 
-        <label asp-for="Password">Пароль</label>
-        <input asp-for="Password" type="password" autocomplete="current-password" />
-        <span asp-validation-for="Password" class="field-validation"></span>
+            <div class="form-check mb-3">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
 
-        <label class="checkbox">
-            <input asp-for="RememberMe" />
-            Запомнить меня
-        </label>
+            <button type="submit" class="btn btn-primary w-100">Войти</button>
+        </form>
 
-        <button type="submit">Войти</button>
-    </form>
-
-    <p>Нет аккаунта? <a href="/account/register">Зарегистрироваться</a></p>
+        <p class="mt-3">
+            Нет аккаунта? <a asp-controller="Account" asp-action="Register">Зарегистрироваться</a>
+        </p>
+    </div>
 </div>

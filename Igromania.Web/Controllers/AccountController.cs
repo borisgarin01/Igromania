@@ -1,86 +1,90 @@
 using System.Threading.Tasks;
-using Igromania.Web.Auth;
+using Igromania.Web.ViewModels.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Umbraco.Cms.Core.Models;
+using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Security;
-using Umbraco.Cms.Core.Services;
 using Umbraco.Cms.Web.Common.Security;
 
 namespace Igromania.Web.Controllers;
 
-/// <summary>
-/// Front-end account pages: /account/login, /account/register, /account/logout.
-/// These are plain MVC actions, so they work without any content nodes in Umbraco.
-/// </summary>
 [Route("account")]
-public sealed class AccountController : Controller
+public class AccountController : Controller
 {
-    // Alias of the member type created in Settings -> Member Types (the default one is "Member").
-    private const string MemberTypeAlias = "Member";
-
     private readonly IMemberManager _memberManager;
     private readonly IMemberSignInManager _memberSignInManager;
-    private readonly IMemberService _memberService;
 
-    public AccountController(
-        IMemberManager memberManager,
-        IMemberSignInManager memberSignInManager,
-        IMemberService memberService)
+    public AccountController(IMemberManager memberManager, IMemberSignInManager memberSignInManager)
     {
         _memberManager = memberManager;
         _memberSignInManager = memberSignInManager;
-        _memberService = memberService;
     }
 
     [HttpGet("login")]
-    public IActionResult Login(string returnUrl)
-        => View(new LoginModel { ReturnUrl = returnUrl });
+    public IActionResult Login(string returnUrl = "/")
+    {
+        if (_memberManager.IsLoggedIn())
+        {
+            return Redirect("/");
+        }
+
+        return View(new LoginViewModel
+        {
+            ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : "/"
+        });
+    }
 
     [HttpPost("login")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Login(LoginModel model)
+    public async Task<IActionResult> Login(LoginViewModel model)
     {
         if (ModelState.IsValid is false)
         {
             return View(model);
         }
 
-        // Members are looked up by email, but the sign-in manager expects the username
-        // (which is not necessarily the email when the member was created in the back office).
-        MemberIdentityUser member = await _memberManager.FindByEmailAsync(model.Email);
-        if (member is null)
-        {
-            ModelState.AddModelError(string.Empty, "Неверный email или пароль.");
-            return View(model);
-        }
-
         Microsoft.AspNetCore.Identity.SignInResult result = await _memberSignInManager.PasswordSignInAsync(
-            member.UserName,
+            model.Email,
             model.Password,
             model.RememberMe,
             lockoutOnFailure: true);
 
         if (result.Succeeded)
         {
-            return RedirectToLocal(model.ReturnUrl);
+            string returnUrl = Url.IsLocalUrl(model.ReturnUrl) ? model.ReturnUrl : "/";
+            return Redirect(returnUrl);
         }
 
-        ModelState.AddModelError(
-            string.Empty,
-            result.IsLockedOut
-                ? "Аккаунт временно заблокирован, попробуйте позже."
-                : "Неверный email или пароль.");
+        if (result.IsLockedOut)
+        {
+            ModelState.AddModelError(string.Empty, "Учётная запись временно заблокирована. Попробуйте позже.");
+        }
+        else if (result.IsNotAllowed)
+        {
+            ModelState.AddModelError(string.Empty, "Вход запрещён: участник не активирован или email не подтверждён.");
+        }
+        else
+        {
+            ModelState.AddModelError(string.Empty, "Неверный email/логин или пароль.");
+        }
 
         return View(model);
     }
 
     [HttpGet("register")]
-    public IActionResult Register() => View(new RegisterModel());
+    public IActionResult Register()
+    {
+        if (_memberManager.IsLoggedIn())
+        {
+            return Redirect("/");
+        }
+
+        return View(new RegisterViewModel());
+    }
 
     [HttpPost("register")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Register(RegisterModel model)
+    public async Task<IActionResult> Register(RegisterViewModel model)
     {
         if (ModelState.IsValid is false)
         {
@@ -89,20 +93,19 @@ public sealed class AccountController : Controller
 
         if (await _memberManager.FindByEmailAsync(model.Email) is not null)
         {
-            ModelState.AddModelError(nameof(model.Email), "Этот email уже зарегистрирован.");
+            ModelState.AddModelError(nameof(model.Email), "Участник с таким email уже зарегистрирован.");
             return View(model);
         }
 
-        // Username and email are the same: members log in with their email address.
         MemberIdentityUser identityUser = MemberIdentityUser.CreateNew(
             model.Email,
             model.Email,
-            MemberTypeAlias,
+            Constants.Conventions.MemberTypes.DefaultAlias,
             isApproved: true,
-            model.Name);
+            name: model.Name);
+        identityUser.EmailConfirmed = true;
 
         IdentityResult result = await _memberManager.CreateAsync(identityUser, model.Password);
-
         if (result.Succeeded is false)
         {
             foreach (IdentityError error in result.Errors)
@@ -113,16 +116,18 @@ public sealed class AccountController : Controller
             return View(model);
         }
 
-        // The identity user is persisted, the IMember row is what the back office shows.
-        IMember member = _memberService.GetById(identityUser.Key);
-        if (member is not null)
+        Microsoft.AspNetCore.Identity.SignInResult signInResult = await _memberSignInManager.PasswordSignInAsync(
+            model.Email,
+            model.Password,
+            isPersistent: false,
+            lockoutOnFailure: false);
+
+        if (signInResult.Succeeded)
         {
-            // Custom member properties would be written here, e.g. member.Properties["firstName"]?.SetValue(model.Name);
-            _memberService.Save(member);
+            return Redirect("/");
         }
 
-        await _memberSignInManager.SignInAsync(identityUser, isPersistent: false);
-        return Redirect("/");
+        return RedirectToAction(nameof(Login));
     }
 
     [HttpPost("logout")]
@@ -132,7 +137,4 @@ public sealed class AccountController : Controller
         await _memberSignInManager.SignOutAsync();
         return Redirect("/");
     }
-
-    private IActionResult RedirectToLocal(string returnUrl)
-        => Redirect(Url.IsLocalUrl(returnUrl) ? returnUrl : "/");
 }
