@@ -1,0 +1,64 @@
+.listing-page {
+    padding: 32px 0 48px;
+}
+
+.listing-page__title {
+    margin: 0 0 24px;
+    color: #fff;
+    font-size: 2rem;
+}
+
+.listing-page__empty {
+    color: #b5b5b5;
+}
+
+.listing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.listing-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #1b1921;
+    color: #fff;
+    text-decoration: none;
+}
+
+.listing-card:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.listing-card__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.listing-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+}
+
+.listing-card__category {
+    color: #ff4d5a;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.listing-card__title {
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.listing-card__meta {
+    color: #999;
+    font-size: 0.8rem;
+}
