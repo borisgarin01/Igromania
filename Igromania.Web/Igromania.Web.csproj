@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AspNet.Security.OAuth.VkId" Version="11.0.1" />
     <PackageReference Include="Umbraco.Cms" Version="18.3.2" />
   </ItemGroup>
 

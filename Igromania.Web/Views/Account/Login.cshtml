@@ -9,6 +9,14 @@
 
         <form method="post" asp-controller="Account" asp-action="Login">
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            @if (TempData["AuthError"] is string authError)
+            {
+                <div class="alert alert-danger">@authError</div>
+            }
+            @if (Context.Request.Query["error"] == "vk")
+            {
+                <div class="alert alert-danger">Не удалось войти через VK ID.</div>
+            }
             <input type="hidden" asp-for="ReturnUrl" />
 
             <div class="mb-3">
@@ -29,6 +37,11 @@
             </div>
 
             <button type="submit" class="btn btn-primary w-100">Войти</button>
+        </form>
+
+        <form method="post" asp-controller="Account" asp-action="VkLogin" class="mt-3">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+            <button type="submit" class="btn btn-outline-primary w-100">Войти через VK ID</button>
         </form>
 
         <p class="mt-3">
