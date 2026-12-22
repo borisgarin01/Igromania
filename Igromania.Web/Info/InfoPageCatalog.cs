@@ -39,5 +39,9 @@ public sealed class InfoPageCatalog
     public PlotEntry FindPlot(string slug) =>
         _plots.TryGetValue(slug ?? string.Empty, out PlotEntry plot) ? plot : null;
 
+    public IReadOnlyList<InfoPageEntry> Pages => _pages.Values.OrderBy(page => page.Path).ToList();
+
+    public IReadOnlyList<PlotEntry> Plots => _plots.Values.OrderBy(plot => plot.Slug).ToList();
+
     private static string Normalize(string path) => (path ?? string.Empty).Trim('/').ToLowerInvariant();
 }

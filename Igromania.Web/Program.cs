@@ -6,6 +6,7 @@ using Igromania.Web.ViewModels.Review;
 using Igromania.Web.ViewModels.News;
 using Igromania.Web.ViewModels.Article;
 using Igromania.Web.Games;
+using Igromania.Web.Headless;
 using Igromania.Web.Info;
 using Igromania.Web.Live;
 using Igromania.Web.News;
@@ -41,6 +42,7 @@ public partial class Program
         builder.Services.AddMemoryCache();
         builder.Services.AddSingleton<LiveContentClient>();
         builder.Services.AddScoped<LiveMaterialViewModelFactory>();
+        builder.Services.AddScoped<HeadlessContentService>();
         builder.Services.AddScoped<ICommentService, CommentService>();
         builder.Services.AddScoped<IMemberRoleService, MemberRoleService>();
 

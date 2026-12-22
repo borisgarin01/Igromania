@@ -1,0 +1,114 @@
+# Headless API
+
+Публичный read-only API для получения структурированного JSON-контента сайта.
+
+- Базовый URL: `/api/headless/v1`
+- Формат: `application/json; charset=utf-8`, поля в `camelCase`
+- Аутентификация не требуется
+- Discovery: `GET /api/headless/v1`
+
+## Контент
+
+| Метод | Путь | Описание |
+| --- | --- | --- |
+| `GET` | `/api/headless/v1/{articles\|news\|reviews}` | Постраничный список материалов |
+| `GET` | `/api/headless/v1/{articles\|news\|reviews}/{materialId}` | Полный материал по `materialId` (или внутреннему id) |
+| `GET` | `/api/headless/v1/{articles\|news\|reviews}/slug/{slug}` | Полный материал по slug |
+
+Параметры списка:
+
+- `page` — страница, начиная с `1` (по умолчанию `1`)
+- `pageSize` — размер страницы, `1..100` (по умолчанию `20`)
+- `q` — поиск по заголовку, описанию, автору и тегам
+- `category` — название категории или её URL-slug (`igrovyie-novosti`, `/industriya/` и т.п.)
+- `tag` — название тега (без `#`)
+- `authorId` — числовой id автора из `authorUrl`
+- `sort` — `date_desc` (по умолчанию), `date_asc`, `title_asc`, `title_desc`
+
+Ответ списка:
+
+```json
+{
+  "items": [
+    {
+      "id": 1234,
+      "key": "00000000-0000-0000-0000-000000000000",
+      "contentType": "news",
+      "materialId": "170850",
+      "slug": "mobilnyij-shuter-destiny-rising-zakroyut-21-fevralya",
+      "title": "Мобильный шутер Destiny: Rising закроют 21 февраля",
+      "description": "...",
+      "url": "/news/170850/mobilnyij-shuter-destiny-rising-zakroyut-21-fevralya/",
+      "coverImageUrl": "https://...",
+      "coverImageAlt": "...",
+      "coverCaption": "...",
+      "category": "Игровые новости",
+      "categoryUrl": "/igrovyie-novosti/",
+      "date": "21 декабря 2026",
+      "author": "Николай Семак",
+      "authorUrl": "/authors/1080/",
+      "authorId": 1080,
+      "tags": ["Destiny: Rising", "игры"],
+      "updatedAt": "2026-12-22T00:00:00Z"
+    }
+  ],
+  "page": 1,
+  "pageSize": 20,
+  "totalItems": 66,
+  "totalPages": 4,
+  "hasNextPage": true,
+  "hasPreviousPage": false
+}
+```
+
+Заголовок `X-Total-Count` дублирует общее количество найденных элементов.
+
+Детальная карточка (`.../{materialId}` и `.../slug/{slug}`) содержит все поля списка, а также:
+
+- `bodyHtml` — HTML тела материала
+- `related` — массив `{ "title", "url" }`
+- `relatedAllUrl`
+- для обзоров: `rating`, `ratingColor`, `userRating`, `userRatingColor`, `gameTitle`, `gameCoverUrl`,
+  `gameCoverAlt`, `verdict`, `pros`, `cons`, `howWePlayed`, `localization`
+
+## Игры
+
+| Метод | Путь |
+| --- | --- |
+| `GET` | `/api/headless/v1/games` |
+| `GET` | `/api/headless/v1/games/{id}` |
+| `GET` | `/api/headless/v1/games/slug/{slug}` |
+
+Параметры списка: `page`, `pageSize`, `q`, `genre`, `platform`,
+`sort=name_asc|name_desc|rating_desc|rating_asc`.
+
+Поля: `id`, `slug`, `name`, `description`, `url`, `imageUrl`, `releaseDate`,
+`releaseYear`, `rating`, `genres`, `platforms`, `developers`, `publishers`.
+Детальная карточка дополнительно содержит `reviews` (id, title, slug, url, rating).
+
+## Страницы и спецпроекты
+
+| Метод | Путь | Описание |
+| --- | --- | --- |
+| `GET` | `/api/headless/v1/pages` | Список информационных страниц |
+| `GET` | `/api/headless/v1/pages/{path}` | HTML страницы (`privacy`, `agreement`, `ad`, `recommendations`, `technical-requirements/igromania`, `technical-requirements/igromania/en`) |
+| `GET` | `/api/headless/v1/plots` | Список спецпроектов |
+| `GET` | `/api/headless/v1/plots/{slug}` | Спецпроект с материалами |
+
+## Ответы об ошибках
+
+- `400` — неверные `page`, `pageSize` или `sort`: `{ "message": "..." }`
+- `404` — неизвестный тип контента, id, slug или путь
+
+## Примеры
+
+```bash
+curl "https://igromania.local/api/headless/v1"
+curl "https://igromania.local/api/headless/v1/news?page=1&pageSize=5&sort=date_desc"
+curl "https://igromania.local/api/headless/v1/news/170850"
+curl "https://igromania.local/api/headless/v1/reviews/slug/obzor-chained-beasts-svyazanyi-odnoj-tselyu"
+curl "https://igromania.local/api/headless/v1/games?genre=Экшен&platform=PC"
+curl "https://igromania.local/api/headless/v1/pages/privacy"
+```
+
+Старые эндпоинты `/api/content/...` и `/api/home` оставлены для обратной совместимости.
