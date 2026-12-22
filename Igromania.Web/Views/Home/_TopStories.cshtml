@@ -1,0 +1,86 @@
+@using Igromania.Web.ViewModels.Home
+@model TopStoriesViewModel
+<section class="knb-grid-layout knb-grid-layout--2 small style_section__yG4HU">
+    @foreach (TopStoryCellViewModel cell in Model.Cells)
+    {
+        if (cell.Kind == TopStoryCellKind.Hero)
+        {
+            <div class="style_card__mRsjZ knb-card knb-grid-cell cell--row-2 cell--col-2">
+                @await Html.PartialAsync("~/Views/Home/_CardImage.cshtml", new CardImageViewModel
+                {
+                    Url = cell.Url,
+                    ImageUrl = cell.Image.Url,
+                    Alt = cell.Image.Alt,
+                    LinkClass = "knb-card--image style_wrap___iepK style_isAbsolute__P_sj_",
+                    FigureClass = "knb-card--mask"
+                })
+                <div class="style_head__Wf__o"></div><a class="fabric_absolute_body__1Ixpx" target="_self" href="@cell.Url">
+                    <h3 class="knb-card--title no-gradient style_title__4h6AX">@cell.Title</h3>
+                </a>
+                <div class="knb-card--footer">
+                    <div class="knb-card--footer-left">@await Html.PartialAsync("~/Views/Home/_CategoryLabel.cshtml", cell.Category)</div>
+                    <div class="knb-card--footer-right">
+                        @await Html.PartialAsync("~/Views/Home/_FavoriteButton.cshtml", "style_favorite__UBI5p knb-card--favorite style_isFixed__572LT")
+                    </div>
+                </div>
+            </div>
+        }
+        else if (cell.Kind == TopStoryCellKind.ImageCard)
+        {
+            <div class="style_card__ZD6TK knb-card knb-grid-cell withShadow cell--row-2 cell--col-1">
+                @await Html.PartialAsync("~/Views/Home/_CardImage.cshtml", new CardImageViewModel
+                {
+                    Url = cell.Url,
+                    ImageUrl = cell.Image.Url,
+                    Alt = cell.Image.Alt,
+                    LinkClass = "knb-card--image style_wrap___iepK",
+                    LinkStyle = "max-height:160px",
+                    FigureClass = "knb-card--mask-tiny"
+                })
+                <div class="style_head__Yn4kf"></div><a class="style_body__ldkAO" target="_self" href="@cell.Url">
+                    <div style="-webkit-line-clamp:3" class="style_desc__9c7ec knb-card--title style_title__uxa72">
+                        <h3 class="knb-card--title">@cell.Title</h3>
+                    </div>
+                </a>
+                <div class="knb-card--footer">
+                    <div class="knb-card--footer-left">@await Html.PartialAsync("~/Views/Home/_CategoryLabel.cshtml", cell.Category)</div>
+                    <div class="knb-card--footer-right">
+                        @await Html.PartialAsync("~/Views/Home/_FavoriteButton.cshtml", "style_favorite__UBI5p knb-card--favorite style_isFixed__572LT")
+                    </div>
+                </div>
+            </div>
+        }
+        else if (cell.Kind == TopStoryCellKind.TextCard)
+        {
+            <div class="style_card__iYFwf knb-card knb-grid-cell withShadow cell--row-2 cell--col-1">
+                <div class="style_head__kACR1"></div><a class="style_body__UFvmv" target="_self" href="@cell.Url">
+                    <h3 class="knb-card--title">@cell.Title</h3>
+                    <div style="-webkit-line-clamp:5" class="style_desc__9c7ec style_default__Hfr27"><span>@cell.Excerpt</span>...</div>
+                </a>
+                <div class="fabric_relative_footer__94l_S knb-card--footer">
+                    <div class="knb-card--footer-left">@await Html.PartialAsync("~/Views/Home/_CategoryLabel.cshtml", cell.Category)</div>
+                    <div class="knb-card--footer-right">
+                        @await Html.PartialAsync("~/Views/Home/_FavoriteButton.cshtml", "style_favorite__UBI5p knb-card--favorite style_isFixed__572LT")
+                    </div>
+                </div>
+            </div>
+        }
+        else if (cell.Kind == TopStoryCellKind.MoreNews)
+        {
+            <aside class="style_area___xqa_ knb-grid-cell cell--row-4 cell--col-1">
+                <div class="style_body__jEPzm">
+                    <div class="style_bodyAge__b_Ip0">
+                        <div class="AgeLabel_label__MD9TA">@cell.AgeLabel</div>
+                    </div>
+                    <div class="style_btn__sNYzW"><a class="knb-link-component style_link__EYBRs style_colored__YCEq_" href="@cell.ActionUrl"><span class="style_link_body__Iqoko">@cell.ActionText</span></a></div>
+                </div>
+            </aside>
+        }
+        else if (cell.Kind == TopStoryCellKind.Advertise)
+        {
+            <div class="knb-grid-cell cell--row-4 cell--col-1 no-bg">
+                <div class="AdFoxBannerFooter_footer__ae4m0 AdFoxBannerFooter_top__P1ElF"><a href="@cell.ActionUrl">@cell.ActionText</a></div>
+            </div>
+        }
+    }
+</section>

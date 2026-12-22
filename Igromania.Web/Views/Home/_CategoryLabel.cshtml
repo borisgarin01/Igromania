@@ -1,0 +1,10 @@
+@using Igromania.Web.ViewModels.Home
+@model CategoryViewModel
+@if (string.IsNullOrEmpty(Model.Url))
+{
+    <span style="opacity:1" class="categoryLabel CategoryLabel_label__qk84X CategoryLabel_labelMode__N3j1j@(Model.IsMania ? " isMania" : string.Empty) CategoryLabel_default__UFIlM">@Model.Text</span>
+}
+else
+{
+    <a href="@Model.Url" style="opacity:1" class="categoryLabel CategoryLabel_label__qk84X CategoryLabel_labelMode__N3j1j@(Model.IsMania ? " isMania" : string.Empty) CategoryLabel_default__UFIlM">@Model.Text</a>
+}

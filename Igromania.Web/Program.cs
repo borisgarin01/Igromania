@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
 using System.Threading.Tasks;
+using Igromania.Web.ViewModels.Home;
 using Umbraco.Cms.Core.DependencyInjection;
-using Umbraco.Extensions;
 
 namespace Igromania.Web;
 
@@ -17,6 +18,8 @@ public partial class Program
             .AddDeliveryApi()
             .AddComposers()
             .Build();
+
+        builder.Services.AddScoped<HomeViewModelFactory>();
 
         WebApplication app = builder.Build();
 

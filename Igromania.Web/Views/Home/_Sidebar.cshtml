@@ -1,0 +1,16 @@
+@using Igromania.Web.ViewModels.Home
+@model SidebarViewModel
+<aside style="opacity:0" class="knb-sidebar Sidebar_sidebar__yv_JV@(Model.IsOpen ? " Sidebar_isOpen__SqpiJ" : string.Empty)">
+    <div class="knb-sidebar_top">
+        <aside class="AdButtons_wrapper__BINKd">
+            <div style="background-color:@Model.AdBackgroundColor" class="AdButtons_button__IcRC2"><a href="@Model.AdUrl" class="AdButtons_link__Mo5ei undefined" style="color:@Model.AdTextColor">@Model.AdText</a></div>
+        </aside>
+        <div></div>
+    </div>
+    <div class="Sidebar_wrap__eAX66">
+        <div class="InfiniteScrollWrap_content__7x55W">
+            <div class="Sidebar_sidebar_list__q7JSz"></div>
+        </div>
+        <div class="style_loading__E6Ulm"><i class="style_loading_circle__0dmuV"></i></div>
+    </div>
+</aside>

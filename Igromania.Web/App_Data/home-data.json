@@ -1,0 +1,1873 @@
+{
+  "head": {
+    "title": "Игромания — игровые новости, обзоры, релизы, киберспорт и косплей",
+    "description": "Игромания — честное и непредвзятое медиа-издание про игры, кино и технологии. Регулярно публикуем новости, обзоры и превью на игры, кино, киберспорт, косплей и многое другое.",
+    "ogTitle": "Игромания — игровые новости, обзоры, релизы, киберспорт и косплей",
+    "ogDescription": "Игромания — честное и непредвзятое медиа-издание про игры, кино и технологии. Регулярно публикуем новости, обзоры и превью на игры, кино, киберспорт, косплей и многое другое.",
+    "ogImage": "https://www.igromania.ru/share-placeholder.png",
+    "ogUrl": "https://www.igromania.ru/",
+    "ogLocale": "ru_RU",
+    "ogSiteName": "Igromania.ru",
+    "ogType": "website",
+    "canonicalUrl": "https://www.igromania.ru/",
+    "themeColor": "#ffffff",
+    "appleTitle": "Igromania",
+    "robots": "max-image-preview:large"
+  },
+  "header": {
+    "logoUrl": "/_next/static/images/igromania-logo-ec8fe15a3312b8c5abb6d136285bcaca.svg",
+    "logoWidth": 86,
+    "logoHeight": 28,
+    "logoAlt": ""
+  },
+  "sidebar": {
+    "isOpen": true,
+    "adUrl": "https://store.igromania.ru/shop/810159323903-zhurnal-igromaniya-noyabr-2026?from=button_waterfall",
+    "adText": "Журнал вернулся!",
+    "adTextColor": "#FFFFFF",
+    "adBackgroundColor": "#E50026"
+  },
+  "main": {
+    "topBanner": {
+      "minHeight": "200px"
+    },
+    "topStories": {
+      "cells": [
+        {
+          "kind": "hero",
+          "url": "/review/34498/obzor-path-of-exile-2-versii-10-vozvraschenie-v-oriat/",
+          "title": "Обзор Path of Exile 2 версии 1.0 — возвращение в Ориат",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          },
+          "image": {
+            "url": "https://newcdn.igromania.ru//r/c1970f174f5506ba5567d87371f427b0/800x-/newcdn.igromania.ru/featurer/90fbdb53-8770-4b71-aa56-966637d5ef18.jpg",
+            "alt": "Обзор Path of Exile 2 версии 1.0 — возвращение в Ориат - изображение 1"
+          }
+        },
+        {
+          "kind": "moreNews",
+          "ageLabel": "18+",
+          "actionText": "Больше новостей",
+          "actionUrl": "/news/"
+        },
+        {
+          "kind": "advertise",
+          "actionText": "Разместить рекламу",
+          "actionUrl": "/ad/"
+        },
+        {
+          "kind": "imageCard",
+          "url": "/news/170864/rolevoj-ekshen-mortal-shell-2-prodalsya-tirazhom-v-million-kopij-za-chetyire-mesyatsa/",
+          "title": "Ролевой экшен Mortal Shell 2 продался тиражом в миллион копий за четыре месяца",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "image": {
+            "url": "https://newcdn.igromania.ru//r/1acb3a3a60bbe4d6e03b623327b5144e/800x-/newcdn.igromania.ru/featurer/5bcb2335-04b3-4434-9837-d288129eb178.jpg",
+            "alt": "Ролевой экшен Mortal Shell 2 продался тиражом в миллион копий за четыре месяца - изображение 1"
+          }
+        },
+        {
+          "kind": "textCard",
+          "url": "/review/34477/obzor-guns-of-eschaton-dikij-zapad-v-stile-souls/",
+          "title": "Обзор Guns of Eschaton — Дикий Запад в стиле соулс",
+          "excerpt": "Сначала в левую ногу, потом в левую руку, под конец — в голову. Так проще всего расправиться с одним из противников Guns of Eschaton.",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "kind": "textCard",
+          "url": "/news/170863/v-divinity-original-sin-2-dobavili-krossgen-multipleer-na-playstation-i-nintendo-switch/",
+          "title": "В Divinity: Original Sin 2 добавили кроссген-мультиплеер на PlayStation и Nintendo Switch",
+          "excerpt": "В Divinity: Original Sin 2 добавили кроссген-мультиплеер между PlayStation 4 и PS5, а также Nintendo Switch и Switch 2. Соответствующее обновление уже доступно для загрузки.",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          }
+        },
+        {
+          "kind": "imageCard",
+          "url": "/news/170857/syuzhet-cyberpunk-night-city-stories-okazhetsya-prizemlyonnyim-na-fone-cyberpunk-edgerunners/",
+          "title": "Сюжет Cyberpunk: Night City Stories окажется «приземлённым» на фоне Cyberpunk: Edgerunners",
+          "category": {
+            "text": "Кино и сериалы",
+            "url": "/kino_i_serialy/",
+            "isMania": true
+          },
+          "image": {
+            "url": "https://newcdn.igromania.ru//r/ab9ea34c083eeb7425cf254ee19d73e1/800x-/newcdn.igromania.ru/featurer/d1a338b6-bfb6-4a87-8259-b58abc7dc73b.jpg",
+            "alt": "Сюжет Cyberpunk: Night City Stories окажется «приземлённым» на фоне Cyberpunk: Edgerunners - изображение 1"
+          }
+        },
+        {
+          "kind": "imageCard",
+          "url": "/news/169801/novyij-nomer-igromanii-postupil-v-prodazhu-cheloveku-nuzhen-chelovek/",
+          "title": "Новый номер «Игромании» поступил в продажу",
+          "category": {
+            "text": "Индустрия",
+            "url": "/industriya/",
+            "isMania": true
+          },
+          "image": {
+            "url": "https://newcdn.igromania.ru//r/4de532108d4140efd3b49f50e4658e2c/800x-/newcdn.igromania.ru/featurer/1c9ea3a7-964e-4aa9-9c77-189d63dcd60d.jpg",
+            "alt": "Новый номер «Игромании» поступил в продажу - изображение 1"
+          }
+        },
+        {
+          "kind": "hero",
+          "url": "/news/170850/mobilnyij-shuter-destiny-rising-zakroyut-21-fevralya/",
+          "title": "Мобильный шутер Destiny: Rising закроют 21 февраля",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "image": {
+            "url": "https://newcdn.igromania.ru//r/100e3828801178c8d015ed78d970290b/800x-/newcdn.igromania.ru/featurer/e977d82f-a264-4c29-bfd7-5bcd9c0fa221.jpg",
+            "alt": "Мобильный шутер Destiny: Rising закроют 21 февраля - изображение 1"
+          }
+        }
+      ]
+    },
+    "companyNews": {
+      "title": "Новости компаний",
+      "titleUrl": "/novosti-kompanij/",
+      "sectionCssClass": "style_widget__eOQIP knb-widget knb-widget--carousel mobile-transparent",
+      "hasNoTabsTitleClass": true,
+      "tabs": [],
+      "slides": [
+        {
+          "url": "/news/170856/danika-uzhe-dostupna-v-novom-bannere-v-genshin-impact/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/f8821c26bb0a257d6c063864d11ad52c/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/1327076c-e676-4f78-a5b8-c5e2c452c89b.jpg",
+            "alt": "Даника уже доступна в новом баннере в Genshin Impact! - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Даника уже доступна в новом баннере в Genshin Impact!",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170855/sesiliya-v-zenless-zone-zero-chto-izvestno-o-geroine-i-stoit-li-ee-krutit-v-buduschem-patche/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/8493ef1af44efc226d07c18006c319e6/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/ad630cd4-6bf2-4e21-aaee-d5675d1c160f.jpg",
+            "alt": "Сесилия в Zenless Zone Zero — что известно о героине и стоит ли ее крутить в будущем патче? - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Сесилия в Zenless Zone Zero — что известно о героине и стоит ли ее крутить в будущем патче?",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170792/dori-uzhe-dostupna-v-mobile-legends-bang-bang/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/8cb26e3cb2e2622eda4013aec503b077/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/17/0cb231bb-ad5d-4fe5-99a0-eb2f0afac9c5.jpg",
+            "alt": "Дори уже доступна в Mobile Legends: Bang Bang! - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Дори уже доступна в Mobile Legends: Bang Bang!",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170749/tsaritsa-uzhe-dostupna-v-genshin-impact/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/8f225596174a24fc1d5b31c8237e05ab/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/16/d215116e-94ce-4d89-84ab-13216290e206.jpg",
+            "alt": "Царица уже доступна в Genshin Impact! - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Царица уже доступна в Genshin Impact!",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170692/silver-palace-uzhe-dostupna-otpravlyaemsya-raskryivat-tajnyi-silvernii/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/c3920ecd23a0726adb9ee1d91ceac65d/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/14/4025963c-d39d-4527-9977-05502727e878.jpg",
+            "alt": "Silver Palace уже доступна — отправляемся раскрывать тайны Сильвернии! - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Silver Palace уже доступна — отправляемся раскрывать тайны Сильвернии!",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170657/v-wuthering-waves-dobavyat-russkij-yazyik-ofitsialnyij-anons-so-strima-razrabotchikov/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/105bf1496f3ed5df1d7c090bbb227141/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/12/a031361f-cabf-416e-a742-580c7c58eaf5.jpg",
+            "alt": "В Wuthering Waves добавят русский язык! Официальный анонс со стрима разработчиков - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "В Wuthering Waves добавят русский язык! Официальный анонс со стрима разработчиков",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170600/v-mobile-legends-prohodit-kollaboratsiya-s-avatarom-skin-aanga-mozhno-poluchit-besplatno/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/3eddc5272862bbc14532712d9f28aec0/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/10/5c026fd8-4d37-4b51-9989-9ffe1bd997d6.jpg",
+            "alt": "В Mobile Legends проходит коллаборация с «Аватаром» — скин Аанга можно получить бесплатно! - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "В Mobile Legends проходит коллаборация с «Аватаром» — скин Аанга можно получить бесплатно!",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170556/prajm-30-uzhe-v-valorant-chto-voshlo-v-novuyu-kollektsiyu/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/23b4fcfc7e7d7786d54ffa9524e9f6d8/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/9/9349b887-a3c1-4238-bc96-ad502294713d.jpg",
+            "alt": "«Прайм 3.0» уже в Valorant — что вошло в новую коллекцию? - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "«Прайм 3.0» уже в Valorant — что вошло в новую коллекцию?",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170526/mnogopolzovatelskaya-rolevaya-igra-allodyi-onlajn-poluchila-obnovlenie-tsena-svobodyi/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/6466dfd0c2b4e398334c129329df24e8/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/8/96d9cc04-5acd-4271-8fc3-6646d4192542.jpg",
+            "alt": "Многопользовательская ролевая игра «Аллоды Онлайн» получила обновление «Цена свободы» - изображение 1"
+          },
+          "companyName": "Astrum Entertainment",
+          "title": "Многопользовательская ролевая игра «Аллоды Онлайн» получила обновление «Цена свободы»",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170508/zimnij-erangel-v-pubg-mobile-chto-izmenilos-na-znakomoj-karte/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/0d42b5450b81731fdf532d3d4c27d095/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/8/314ed5e9-f139-47bd-8b5a-b10f8230ec31.jpg",
+            "alt": "Зимний Эрангель в PUBG Mobile — что изменилось на знакомой карте? - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Зимний Эрангель в PUBG Mobile — что изменилось на знакомой карте?",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170492/vstrechajte-ekze-novogo-personazha-v-neverness-to-everness/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/460913e5975d68cf50471e6bb19f8a53/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/7/fb744818-5e87-4746-9288-4f54d398609c.jpg",
+            "alt": "Встречайте Экзе — нового персонажа в Neverness to Everness! - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Встречайте Экзе — нового персонажа в Neverness to Everness!",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170442/petit-planet-uzhe-vyishla-chto-predlagaet-novaya-igra-ot-hoyoverse/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/c701821006d7b524019eae728ac4a282/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/4/c8080eaf-ad43-4e18-b8ea-12621ec52a4f.jpg",
+            "alt": "Petit Planet уже вышла — что предлагает новая игра от HoYoverse? - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Petit Planet уже вышла — что предлагает новая игра от HoYoverse?",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170407/v-warface-nachalsya-zimnij-sezon-ledyanoj-rubezh-s-novyim-kontentom/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/3021b2b6a1b864d2bbee0f81eb5f9dbd/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/3/ce08209b-4ca4-4301-87aa-b6460814050d.jpg",
+            "alt": "В Warface начался зимний сезон «Ледяной рубеж» с новым контентом - изображение 1"
+          },
+          "companyName": "Astrum Entertainment",
+          "title": "В Warface начался зимний сезон «Ледяной рубеж» с новым контентом",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170390/patch-17-uzhe-dostupen-v-arknights-endfield-chto-novogo-v-igre/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/62de2d64a8ef70f6457733cc34c4fa12/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/2/a42edeee-bb20-4df8-a4bf-8474b4ef6afe.jpg",
+            "alt": "Патч 1.7 уже доступен в Arknights: Endfield — что нового в игре? - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Патч 1.7 уже доступен в Arknights: Endfield — что нового в игре?",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170368/throne-and-liberty-poluchila-obnovlenie-burya-soliziuma-s-novyim-oruzhiem-domami-i-podzemelyami/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/80738fd9311491922ca4172b18b264f1/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/2/1eae7139-fa6a-4080-9eb7-a320a2f9a6a4.jpg",
+            "alt": "Throne and Liberty получила обновление «Буря Солизиума» с новым оружием, домами и подземельями - изображение 1"
+          },
+          "companyName": "Astrum Entertainment",
+          "title": "Throne and Liberty получила обновление «Буря Солизиума» с новым оружием, домами и подземельями",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170318/anonsirovana-kollaboratsiya-honkai-star-rail-i-zenless-zone-zero-chto-dobavyat-v-novyih-obnovleniyah/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/71603cb32e42052fa20efa72ab18797a/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/30/a65c4899-fd22-4515-8672-6cfe8ccda86f.jpg",
+            "alt": "Анонсирована коллаборация Honkai: Star Rail и Zenless Zone Zero — что добавят в новых обновлениях? - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Анонсирована коллаборация Honkai: Star Rail и Zenless Zone Zero — что добавят в новых обновлениях?",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170276/anons-versii-40-v-wuthering-waves-chto-dobavyat-v-igru/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/0466102da8ebecde735a737fef861f52/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/27/496ddd8d-8b49-4b6a-8d4a-60a2d3d514bc.jpg",
+            "alt": "Анонс версии 4.0 в Wuthering Waves — что добавят в игру? - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Анонс версии 4.0 в Wuthering Waves — что добавят в игру?",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170267/gospozha-rassvet-v-zzz-chem-interesen-novyij-agent/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/4e41a1cccbec16110e7a0212546bbf82/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/27/120210ad-bc51-488d-9762-39b2f71db5f8.jpg",
+            "alt": "Госпожа Рассвет в ZZZ: чем интересен новый агент? - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Госпожа Рассвет в ZZZ: чем интересен новый агент?",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170227/astrum-entertainment-obyavlyaet-o-sotrudnichestve-s-razrabotchikami-fantasticheskoj-rpg-saturn-nasledie/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/9684a645116756cb468d134f6b1034d3/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/25/012746be-3e62-410f-8885-944599f4daf9.jpg",
+            "alt": "Astrum Entertainment объявляет о сотрудничестве с разработчиками фантастической RPG «Сатурн. Наследие» - изображение 1"
+          },
+          "companyName": "Astrum Entertainment",
+          "title": "Astrum Entertainment объявляет о сотрудничестве с разработчиками фантастической RPG «Сатурн. Наследие»",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170194/reran-tszyi-baj-uzhe-dostupen-v-genshine-stoit-li-ee-krutit/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/4c8030eb8ee92e06a13048db7635735d/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/24/6142bfb9-9be6-4ce9-ba45-7957b8d1736e.jpg",
+            "alt": "Реран Цзы Бай уже доступен в Геншине, стоит ли ее крутить? - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Реран Цзы Бай уже доступен в Геншине, стоит ли ее крутить?",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        },
+        {
+          "url": "/news/170162/sozdavat-igryi-v-roblox-stanet-prosche-s-ii-instrumentami/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/6358d8f5c7d485371a833b7093338626/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/23/f88c80f6-e3bd-44f8-b853-3806f47f77bc.jpg",
+            "alt": "Создавать игры в Roblox станет проще с ИИ-инструментами - изображение 1"
+          },
+          "companyName": "HornyBox",
+          "title": "Создавать игры в Roblox станет проще с ИИ-инструментами",
+          "category": {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/",
+            "isMania": false
+          }
+        }
+      ]
+    },
+    "reviews": {
+      "title": "Рецензии",
+      "titleUrl": "/reviews/",
+      "sectionCssClass": "style_widget__eOQIP knb-widget knb-widget--carousel mobile-transparent",
+      "hasNoTabsTitleClass": false,
+      "tabs": [],
+      "slides": [
+        {
+          "url": "/review/34507/obzor-slay-the-goblinz-istreblenie-goblinov-v-promyishlennyih-masshtabah/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/72f3dfb9a7f0e1596bff10efc85d075f/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/0c122981-9ebd-49eb-a83d-7c36bb100492.jpg",
+            "alt": "Обзор Slay the GoblinZ — истребление гоблинов в промышленных масштабах - изображение 1"
+          },
+          "title": "Обзор Slay the GoblinZ — истребление гоблинов в промышленных масштабах",
+          "rating": "6.5",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34498/obzor-path-of-exile-2-versii-10-vozvraschenie-v-oriat/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/f59c26dee39fc7c7dee51441eae46674/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/19/091da5b6-5742-45a0-aa6e-201dda41358e.jpg",
+            "alt": "Обзор Path of Exile 2 версии 1.0 — возвращение в Ориат - изображение 1"
+          },
+          "title": "Обзор Path of Exile 2 версии 1.0 — возвращение в Ориат",
+          "rating": "9.0",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34482/obzor-warhammer-40000-rogue-trader-processional-of-the-damned-igrushka-v-rukah-imperatora/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/cc73ce4c2705dd4c201f0d7c64f1ede5/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/14/f92a65a9-9d20-4d0e-b82e-fb6e20bdfaab.jpg",
+            "alt": "Обзор Warhammer 40,000: Rogue Trader — Processional of the Damned — игрушка в руках Императора - изображение 1"
+          },
+          "title": "Обзор Warhammer 40,000: Rogue Trader — Processional of the Damned — игрушка в руках Императора",
+          "rating": "7.0",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34477/obzor-guns-of-eschaton-dikij-zapad-v-stile-souls/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/0f7b9cdb224a1e6181a7aa2303d87d7d/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/13/96864319-2b55-442c-b111-5162b2cd9a17.jpg",
+            "alt": "Обзор Guns of Eschaton — Дикий Запад в стиле соулс - изображение 1"
+          },
+          "title": "Обзор Guns of Eschaton — Дикий Запад в стиле соулс",
+          "rating": "7.0",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34476/obzor-barotrauma-home-and-harbor-svoj-ugolok-evropyi/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/3512e71977fca5cb803bc6e1e9bc8ba3/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/11/7f9d6d10-3418-481f-bbf3-16b24f214c26.jpg",
+            "alt": "Обзор Barotrauma: Home & Harbor — свой уголок Европы - изображение 1"
+          },
+          "title": "Обзор Barotrauma: Home & Harbor — свой уголок Европы",
+          "rating": "8.0",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34463/obzor-queens-domain-prints-v-poiskah-svoej-korolevyi/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/03fd92a1ef2306fb590fe1173b6975bc/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/9/1ee7d9fd-6e10-4ad4-a4ff-cd5fd3ea27cc.jpg",
+            "alt": "Обзор Queen’s Domain – принц в поисках своей королевы - изображение 1"
+          },
+          "title": "Обзор Queen’s Domain – принц в поисках своей королевы",
+          "rating": "9.0",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34451/obzor-cities-skylines-ii-park-adventures-gorod-nachinaetsya-s-parka/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/e091d3ea27affcd6534de1e35c838117/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/4/6fa83566-7e15-4a8a-b32e-1acd021f8f37.jpg",
+            "alt": "Обзор Cities: Skylines II — Park Adventures. Город начинается с парка - изображение 1"
+          },
+          "title": "Обзор Cities: Skylines II — Park Adventures. Город начинается с парка",
+          "rating": "8.0",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34443/obzor-going-my-way-chaj-bessonnitsa-i-podozritelnyie-poputchiki/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/0e27d973169a777c2bc0923c428b7453/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/3/481548dc-96ed-42c4-a5b4-55425977a007.jpg",
+            "alt": "Обзор Going my way? — чай, бессонница и подозрительные попутчики - изображение 1"
+          },
+          "title": "Обзор Going my way? — чай, бессонница и подозрительные попутчики",
+          "rating": "7.0",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34432/obzor-crimson-desert-charting-the-unknown-simulyator-menedzhera-magazina/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/158eff3a64ce22da45948cf647d7e483/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/30/c1f63c8b-4341-4bc6-8b6f-8dfca45d8412.jpg",
+            "alt": "Обзор Crimson Desert: Charting the Unknown – симулятор менеджера магазина - изображение 1"
+          },
+          "title": "Обзор Crimson Desert: Charting the Unknown – симулятор менеджера магазина",
+          "rating": "7.0",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34423/obzor-stellaris-willpower-patsifistyi-galakticheskogo-znacheniya/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/d583169855a680a14c94d61ce964dc00/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/26/cf2a8580-2791-488b-bfc0-dc93f6aa7d15.jpg",
+            "alt": "Обзор Stellaris: Willpower — пацифисты галактического значения - изображение 1"
+          },
+          "title": "Обзор Stellaris: Willpower — пацифисты галактического значения",
+          "rating": "8.0",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34417/obzor-shrek-2-remastered-artefakt-epohi-igr-po-litsenzii/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/db9b6ccf9d5252e7e6cd7bc5d3a317e9/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/24/e76dabe6-d72b-4d66-9114-d32d179355bf.jpg",
+            "alt": "Обзор Shrek 2 Remastered — артефакт эпохи игр по лицензии - изображение 1"
+          },
+          "title": "Обзор Shrek 2 Remastered — артефакт эпохи игр по лицензии",
+          "rating": "6.0",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34407/obzor-grand-theft-auto-vi-shedevr-lyubov-i-immersivnost-v-vajs-siti/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/585fff3142f14c77d1abc3c465c50e6e/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/20/6edf0610-e508-40f3-9d63-068063f7264a.jpg",
+            "alt": "Обзор Grand Theft Auto VI — шедевр, любовь и иммерсивность в Вайс-Сити - изображение 1"
+          },
+          "title": "Обзор Grand Theft Auto VI — шедевр, любовь и иммерсивность в Вайс-Сити",
+          "rating": "10",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34388/obzor-dominus-gladiatus-krov-i-avtobatler/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/e807a48b300479189296e43d7da3c521/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/16/e7145a9a-c5a3-490c-825f-2813b68238ee.jpg",
+            "alt": "Обзор Dominus Gladiatus — кровь и автобатлер - изображение 1"
+          },
+          "title": "Обзор Dominus Gladiatus — кровь и автобатлер",
+          "rating": "6.0",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34387/obzor-warhammer-survivors-teper-v-varhammere/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/1b8c2d89c97ae09892b3007d96d2f57d/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/16/36402d8a-32a5-4e4d-bade-0e53c9596358.jpg",
+            "alt": "Обзор Warhammer Survivors – теперь в «Вархаммере»! - изображение 1"
+          },
+          "title": "Обзор Warhammer Survivors – теперь в «Вархаммере»!",
+          "rating": "7.5",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34333/obzor-phantom-blade-zero-ne-git-gud-no-i-tak-horosho/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/d61bf49ec6afb521f3d88e8a4e9a94b9/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/9/4e7e8d0c-a7e2-4ad1-9508-22b5f1b0f4a2.jpg",
+            "alt": "Обзор Phantom Blade Zero — не git gud, но и так хорошо - изображение 1"
+          },
+          "title": "Обзор Phantom Blade Zero — не git gud, но и так хорошо",
+          "rating": "8.0",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34332/obzor-hoosegow-prison-survival-srok-za-dyirki-v-syire/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/69229d5bac3bfcc70fceff35587148b4/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/6/5c2b8df8-507d-4864-9f78-071137284cf0.jpg",
+            "alt": "Обзор Hoosegow: Prison Survival — срок за дырки в сыре - изображение 1"
+          },
+          "title": "Обзор Hoosegow: Prison Survival — срок за дырки в сыре",
+          "rating": "7.0",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34318/obzor-gennady-krepkij-muzhchina-krepkij-platformer/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/b0a8f38b568b67ddd9180f567b10cbb5/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/3/00e09d35-8445-4094-b7db-143cbc3e8c07.jpg",
+            "alt": "Обзор Gennady — крепкий мужчина, крепкий платформер - изображение 1"
+          },
+          "title": "Обзор Gennady — крепкий мужчина, крепкий платформер",
+          "rating": "8.0",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34316/obzor-aspis-mashine-tozhe-nuzhen-chelovek/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/1088e7ba072fb9252cc14e79d26f38bb/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/2/a1f03e81-64ff-44b1-81eb-ec32b5616718.jpg",
+            "alt": "Обзор «АСПИС» — машине тоже нужен человек - изображение 1"
+          },
+          "title": "Обзор «АСПИС» — машине тоже нужен человек",
+          "rating": "6.5",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34308/obzor-enshrouded-pochti-idealnyij-vyizhivach/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/46f5171cc1ff5597f829fcc3f018051d/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/10/30/ac1f2035-cf71-4781-ad3f-bb4f06ae0994.jpg",
+            "alt": "Обзор Enshrouded — почти идеальный выживач - изображение 1"
+          },
+          "title": "Обзор Enshrouded — почти идеальный выживач",
+          "rating": "9.0",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34303/obzor-europa-universalis-v-across-the-pillars-vojna-v-ispanii/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/5911207875dd9ab155797a7c9fe09e57/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/10/28/58e1ef3e-0586-4842-b313-0a0304960e15.jpg",
+            "alt": "Обзор Europa Universalis V: Across the Pillars — война в Испании - изображение 1"
+          },
+          "title": "Обзор Europa Universalis V: Across the Pillars — война в Испании",
+          "rating": "6.0",
+          "ratingBackgroundColor": "#ffa000",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/review/34300/obzor-chained-beasts-svyazanyi-odnoj-tselyu/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/50ee2043ec70fdfdb18b3053fdec25cd/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/10/28/1f86478f-7f4e-4ccf-8fdb-5e6db83bcd56.jpg",
+            "alt": "Обзор Chained Beasts — связаны одной целью - изображение 1"
+          },
+          "title": "Обзор Chained Beasts — связаны одной целью",
+          "rating": "8.0",
+          "ratingBackgroundColor": "#00B946",
+          "category": {
+            "text": "Рецензия",
+            "url": null,
+            "isMania": true
+          }
+        }
+      ]
+    },
+    "articles": {
+      "title": "Статьи",
+      "titleUrl": "/articles/",
+      "sectionCssClass": "style_widget__eOQIP knb-widget knb-widget--carousel mobile-transparent mobile-no-top-padding",
+      "hasNoTabsTitleClass": true,
+      "tabs": [],
+      "slides": [
+        {
+          "url": "/article/34505/gta-6-kak-podgotovitsya-ko-vsem-syuzhetnyim-tochkam-nevozvrata/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/08c94f316404287f53969cd963f8f42c/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/d4850ffa-b77a-4991-97f1-7deb35886b34.jpg",
+            "alt": "GTA 6 — как подготовиться ко всем сюжетным точкам невозврата - изображение 1"
+          },
+          "title": "GTA 6 — как подготовиться ко всем сюжетным точкам невозврата",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34504/gta-6-chto-stanovitsya-dostupno-posle-prohozhdeniya-syuzheta/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/a2d5622f2ac2682a256a1801f79acc85/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/95f2c49d-8e9c-4b56-bdc9-4698bb525e71.jpg",
+            "alt": "GTA 6 — что становится доступно после прохождения сюжета - изображение 1"
+          },
+          "title": "GTA 6 — что становится доступно после прохождения сюжета",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34503/gta-6-kak-poluchit-luchshuyu-i-hudshuyu-kontsovki-dlya-dzhejsona-i-lusii/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/1bf38a4217a9ff9f1024d6ea98b28de6/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/210b9939-0034-407b-8315-227364fd8804.jpg",
+            "alt": "GTA 6 — как получить лучшую и худшую концовки для Джейсона и Лусии - изображение 1"
+          },
+          "title": "GTA 6 — как получить лучшую и худшую концовки для Джейсона и Лусии",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34502/gta-6-kak-ispolzovat-navoz-dlya-ograblenij/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/f95f20729697c9ca6c21a9b7419cfd3f/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/31efaa82-287c-4e9f-994e-0efe80b2c80c.jpg",
+            "alt": "GTA 6 — как использовать навоз для ограблений - изображение 1"
+          },
+          "title": "GTA 6 — как использовать навоз для ограблений",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34501/gta-6-gde-ohotitsya-na-nutriyu/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/e3bb479b8b332f14812eb690ea27fe54/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/4f8e8775-f6ca-4cc8-a660-82e2a52a2f9a.jpg",
+            "alt": "GTA 6 — где охотиться на нутрию - изображение 1"
+          },
+          "title": "GTA 6 — где охотиться на нутрию",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34500/silver-palace-kodyi-ot-vseh-sejfov-v-igre/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/9869b0727e0dc295a36ba448e35a9197/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/6450a17f-a6ca-4e01-9b7a-a4761b462ea2.jpg",
+            "alt": "Silver Palace — коды от всех сейфов в игре - изображение 1"
+          },
+          "title": "Silver Palace — коды от всех сейфов в игре",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34499/gta-6-kak-zaregistrirovat-tank-lodku-i-voobsche-lyuboj-transport-na-sebya/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/8d752d52a988978f72177d599a88a92d/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/21/d0b07d82-2362-49e2-b89c-c62a23143de9.jpg",
+            "alt": "GTA 6 — как зарегистрировать танк, лодку и вообще любой транспорт на себя - изображение 1"
+          },
+          "title": "GTA 6 — как зарегистрировать танк, лодку и вообще любой транспорт на себя",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34489/kiberpank-sibir-i-devyat-krugov-ada-znakomimsya-s-zimnim-obnovleniem-warface/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/bd91456de8dcc699cb8faaff17e9aae7/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/17/d8e07c9c-91a0-459c-8a56-16c99af665de.jpg",
+            "alt": "Киберпанк, Сибирь и девять кругов ада — знакомимся с зимним обновлением Warface - изображение 1"
+          },
+          "title": "Киберпанк, Сибирь и девять кругов ада — знакомимся с зимним обновлением Warface",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Партнерский материал",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34497/kak-predstavit-igru-izdatelyu-pitching-fabriki-videoigr-iznutri/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/2a08ac1f614618c5fd640bb2a9decb03/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/19/07c079c5-c5fa-4b18-b2d7-04bf9ea1d38c.jpg",
+            "alt": "Как представить игру издателю — питчинг «Фабрики видеоигр» изнутри - изображение 1"
+          },
+          "title": "Как представить игру издателю — питчинг «Фабрики видеоигр» изнутри",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Индустрия",
+            "url": "/industriya/",
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34496/chto-zarubezhnyie-izdateli-ischut-v-rossijskih-igrah-i-kak-moskovskij-klaster-videoigr-pomogaet-studiyam-vyijti-na-mirovoj-ryinok/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/851fe1279fc8b7cd91030b6d1b2af5e8/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/19/b3b63ee8-877b-4bf1-8667-8328744836e7.jpg",
+            "alt": "Что зарубежные издатели ищут в российских играх и как Московский кластер видеоигр помогает студиям выйти на мировой рынок - изображение 1"
+          },
+          "title": "Что зарубежные издатели ищут в российских играх и как Московский кластер видеоигр помогает студиям выйти на мировой рынок",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Индустрия",
+            "url": "/industriya/",
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34494/v-moskovskom-klastere-videoigr-i-animatsii-predstavyat-multserialyi-sozdannyie-s-pomoschyu-ii/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/44a47b230d36362d82b363fc4af2c0a2/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/18/4b92771a-b6f2-43fa-8757-6f0c97a9fc19.jpg",
+            "alt": "В Московском кластере видеоигр и анимации представят мультсериалы, созданные с помощью ИИ - изображение 1"
+          },
+          "title": "В Московском кластере видеоигр и анимации представят мультсериалы, созданные с помощью ИИ",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Индустрия",
+            "url": "/industriya/",
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34495/kapitan-timlid-liderstvo-za-predelami-servera/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/ec97f62fddb3da65b491902257b76e83/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/18/8e10e961-c56c-489d-803c-b1c26228b7ab.jpg",
+            "alt": "Капитан — тимлид: лидерство за пределами сервера - изображение 1"
+          },
+          "title": "Капитан — тимлид: лидерство за пределами сервера",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Партнерский материал",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34493/kak-path-of-exile-iz-maloizvestnoj-rpg-prevratilas-v-glavnogo-konkurenta-diablo/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/eeeb2877988bbc83f9a254acdaca9a5f/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/17/00552afe-a681-40cc-9a7c-32de04bac134.jpg",
+            "alt": "Как Path of Exile из малоизвестной RPG превратилась в главного конкурента Diablo - изображение 1"
+          },
+          "title": "Как Path of Exile из малоизвестной RPG превратилась в главного конкурента Diablo",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Статьи",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34492/palworld-kak-poluchit-siyayuschee-mutirovavshee-yajtso/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/2ec9fd3b352689e1a3d6171d44e8f4c0/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/17/3182615d-d703-4554-af31-9e7e19bb38b4.jpg",
+            "alt": "Palworld — как получить сияющее мутировавшее яйцо - изображение 1"
+          },
+          "title": "Palworld — как получить сияющее мутировавшее яйцо",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34491/gta-6-gde-najti-populyarnyie-pryamougolnyie-ochki-dlya-lusii/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/94b370f80a3bf226c8b7f567f47a54a7/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/17/a5394c95-869d-4a16-a844-8c0c1f874787.jpg",
+            "alt": "GTA 6 — где найти популярные прямоугольные очки для Лусии - изображение 1"
+          },
+          "title": "GTA 6 — где найти популярные прямоугольные очки для Лусии",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34490/vo-chto-budem-igrat-proektyi-fabriki-videoigr/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/402fb377ba024bc87cf92a901673f6ba/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/17/868f8113-312f-4824-b2f3-6d6f3a27f7cb.jpg",
+            "alt": "Во что будем играть: проекты «Фабрики видеоигр» - изображение 1"
+          },
+          "title": "Во что будем играть: проекты «Фабрики видеоигр»",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Индустрия",
+            "url": "/industriya/",
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34488/promokodyi-dlya-silver-palace-na-dekabr-2026-goda-kak-aktivirovat-i-chto-mozhno-poluchit/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/7d29d1e48043ed73ba0c14eeb3273634/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/16/ebd7cb67-a866-49c5-94b2-ef16098452f1.jpg",
+            "alt": "Промокоды для Silver Palace на декабрь 2026 года — как активировать и что можно получить - изображение 1"
+          },
+          "title": "Промокоды для Silver Palace на декабрь 2026 года — как активировать и что можно получить",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34487/poigrat-ranshe-ostalnyih-otkryityie-plejtestyi-fabriki-videoigr/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/a7faf6879259c22f60ee46f802d3a270/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/15/16da4976-dabf-4065-a603-8e1f8f449951.jpg",
+            "alt": "Поиграть раньше остальных — открытые плейтесты «Фабрики видеоигр» - изображение 1"
+          },
+          "title": "Поиграть раньше остальных — открытые плейтесты «Фабрики видеоигр»",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Индустрия",
+            "url": "/industriya/",
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34486/spaslo-li-obnovlenie-symbiosis-marathon-chto-izmenilos-i-est-li-u-igryi-buduschee/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/9be4379ebf726f3647eb9763782e3c27/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/15/560285f4-1480-4acb-8dfe-cbb444af11b5.jpg",
+            "alt": "Спасло ли обновление Symbiosis Marathon — что изменилось и есть ли у игры будущее - изображение 1"
+          },
+          "title": "Спасло ли обновление Symbiosis Marathon — что изменилось и есть ли у игры будущее",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Статьи",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34485/kak-rerollit-v-silver-palace-vse-sposobyi/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/9df48f13323d8f0c26d333be1a0de322/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/15/c92c9edb-d544-48c1-9071-121b96684afd.jpg",
+            "alt": "Как рероллить в Silver Palace — все способы - изображение 1"
+          },
+          "title": "Как рероллить в Silver Palace — все способы",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        },
+        {
+          "url": "/article/34484/path-of-exile-2-kak-ispolzovat-mech-ryitsarya/",
+          "image": {
+            "url": "https://newcdn.igromania.ru//c/8309e591b0ecb4ef78e06fc11aedc1bb/270x200/newcdn.igromania.ru/articles/pics/tmp/images/2026/12/15/9c3d0459-7a61-485c-aa81-ba18a8e67de0.jpg",
+            "alt": "Path of Exile 2 — как использовать Меч Рыцаря - изображение 1"
+          },
+          "title": "Path of Exile 2 — как использовать Меч Рыцаря",
+          "rating": null,
+          "ratingBackgroundColor": null,
+          "category": {
+            "text": "Гайды",
+            "url": null,
+            "isMania": true
+          }
+        }
+      ]
+    },
+    "videos": {
+      "title": "Видео",
+      "titleUrl": "/tags/video/",
+      "sectionCssClass": "style_widget__eOQIP knb-widget knb-widget--carousel mobile-transparent",
+      "hasNoTabsTitleClass": false,
+      "tabs": [
+        {
+          "text": "Все",
+          "isActive": true
+        },
+        {
+          "text": "Трейлеры",
+          "isActive": false
+        },
+        {
+          "text": "Обзоры",
+          "isActive": false
+        }
+      ],
+      "slides": [
+        {
+          "url": "/news/170868/capcom-prevratila-dianu-iz-pragmata-v-lapu-byistrogo-prigotovleniya-novyie-obliki-uzhe-v-igre/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/22/13cdac4b-141a-4307-ad5c-b937c2798c16.jpg",
+            "alt": "Capcom превратила Диану из Pragmata в лапшу быстрого приготовления — новые облики уже в игре - изображение 1"
+          },
+          "title": "Capcom превратила Диану из Pragmata в лапшу быстрого приготовления — новые облики уже в игре",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170865/sozdateli-vedmaka-4-pogovorili-o-novoj-tsiri-vliyanii-cyberpunk-2077-mokape-i-ne-tolko/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/22/39080029-0abb-4e5d-8c70-61e12dd66ddb.jpg",
+            "alt": "Создатели «Ведьмака 4» поговорили о «новой» Цири, влиянии Cyberpunk 2077, мокапе и не только - изображение 1"
+          },
+          "title": "Создатели «Ведьмака 4» поговорили о «новой» Цири, влиянии Cyberpunk 2077, мокапе и не только",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170825/astartes-ii-vo-vselennoj-warhammer-40000-poradoval-fanatov-terminatorami-prodolzhenie-24-dekabrya/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/19/9942efef-57c7-4363-8a1e-b90e2551fec4.jpg",
+            "alt": "Astartes II во вселенной Warhammer 40000 порадовал фанатов терминаторами — продолжение 24 декабря - изображение 1"
+          },
+          "title": "Astartes II во вселенной Warhammer 40000 порадовал фанатов терминаторами — продолжение 24 декабря",
+          "category": {
+            "text": "Кино и сериалы",
+            "url": "/kino_i_serialy/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170802/netherrealm-vernyotsya-s-novostyami-o-supergerojskom-fajtinge-injustice-3-v-yanvare-zhdyom-gejmplej/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/18/4f8332bc-70be-48fc-be2e-c82d5d573137.jpg",
+            "alt": "​NetherRealm вернётся с новостями о супергеройском файтинге Injustice 3 в январе — ждём геймплей - изображение 1"
+          },
+          "title": "​NetherRealm вернётся с новостями о супергеройском файтинге Injustice 3 в январе — ждём геймплей",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170801/novyij-ekshen-stranger-than-heaven-sozdatelej-yakuza-poluchil-demoversiyu-na-ps5-i-xbox-series/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/18/e81a92bb-b2ef-48b3-8966-b73d23baf74e.jpg",
+            "alt": "Новый экшен Stranger Than Heaven создателей Yakuza получил демоверсию на PS5 и Xbox Series - изображение 1"
+          },
+          "title": "Новый экшен Stranger Than Heaven создателей Yakuza получил демоверсию на PS5 и Xbox Series",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170800/atomic-heart-the-cube-sravnili-s-destiny-i-pohvalili-za-yarkij-mir-i-solo-igru-v-prevyu/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/18/24454d30-fd6c-4363-a1d3-e5162733ccdd.jpg",
+            "alt": "Atomic Heart: The Cube сравнили с Destiny и похвалили за яркий мир и соло-игру в превью - изображение 1"
+          },
+          "title": "Atomic Heart: The Cube сравнили с Destiny и похвалили за яркий мир и соло-игру в превью",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170793/heroes-of-might-and-magic-olden-era-poluchila-krupnoe-finalnoe-obnovlenie-2026-goda/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/17/cc65517d-8292-4507-ab35-f7d90d055a67.jpg",
+            "alt": "Heroes of Might and Magic: Olden Era получила крупное финальное обновление 2026 года - изображение 1"
+          },
+          "title": "Heroes of Might and Magic: Olden Era получила крупное финальное обновление 2026 года",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170777/dlya-control-resonant-mogut-tizerit-dopolnitelnyij-kontent-s-namyokom-na-alan-wake/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/17/fefbf936-0faa-4a5e-8ddf-3201ccbe4fe5.jpg",
+            "alt": "Для Control Resonant﻿ могут тизерить дополнительный контент — с намёком на Alan Wake - изображение 1"
+          },
+          "title": "Для Control Resonant﻿ могут тизерить дополнительный контент — с намёком на Alan Wake",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170761/pokazali-pervyij-igrovoj-protsess-blackfrost-the-long-dark-2-sikvel-uslozhnit-vyizhivanie/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/17/91408e6e-759e-408a-acd9-b5ee519e2080.jpg",
+            "alt": "Показали первый игровой процесс Blackfrost: The Long Dark 2 — сиквел усложнит выживание - изображение 1"
+          },
+          "title": "Показали первый игровой процесс Blackfrost: The Long Dark 2 — сиквел усложнит выживание",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170743/slovno-vyi-igraete-s-chitami-sozdateli-total-war-warhammer-40000-pokazali-gejmplej-za-eldar/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/16/4dcf1c16-5d02-41ed-9bad-76db362f090f.jpg",
+            "alt": "«Словно вы играете с читами» — создатели Total War: Warhammer 40,000﻿ показали геймплей за Эльдар - изображение 1"
+          },
+          "title": "«Словно вы играете с читами» — создатели Total War: Warhammer 40,000﻿ показали геймплей за Эльдар",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170697/sozdateli-forza-horizon-6-pokazali-issledovanie-okinavyi-v-gejmplee-rasshireniya-racers-paradise/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/15/5295f0ce-6686-4eff-b5ce-99b993cdcc48.jpg",
+            "alt": "Создатели Forza Horizon 6 показали исследование Окинавы в геймплее расширения Racers Paradise - изображение 1"
+          },
+          "title": "Создатели Forza Horizon 6 показали исследование Окинавы в геймплее расширения Racers Paradise",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170696/ledi-gaga-rasskazala-o-rabote-nad-vedmakom-4-tvorcheskaya-svoboda-i-uvazhenie-k-fanatam-serii/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/15/44b3fc68-dc9c-4747-8bce-12ae7748b138.jpg",
+            "alt": "Леди Гага рассказала о работе над «Ведьмаком 4»: творческая свобода и уважение к фанатам серии - изображение 1"
+          },
+          "title": "Леди Гага рассказала о работе над «Ведьмаком 4»: творческая свобода и уважение к фанатам серии",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170653/pokazali-rasshirennyij-gejmplej-until-dawn-2-so-zvyozdami-baldurs-gate-3-i-ochen-strannyie-dela/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/12/3ceebf94-b605-42d4-8143-8d5b30e26036.jpg",
+            "alt": "Показали расширенный геймплей Until Dawn 2 со звёздами Baldurʼs Gate 3 и «Очень странные дела» - изображение 1"
+          },
+          "title": "Показали расширенный геймплей Until Dawn 2 со звёздами Baldurʼs Gate 3 и «Очень странные дела»",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170651/sozdateli-bioshock-memento-mori-smenili-nazvanie-i-obratilis-k-fanatam-serii-rasskazav-o-remejke/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/12/c5afa61e-7789-4ca0-8ed4-06ba91cf7cca.jpg",
+            "alt": "Создатели BioShock Memento Mori сменили название и обратились к фанатам серии, рассказав о ремейке - изображение 1"
+          },
+          "title": "Создатели BioShock Memento Mori сменили название и обратились к фанатам серии, рассказав о ремейке",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170498/v-ekshen-valor-mortis-sozdatelej-ghostrunner-dobavyat-novuyu-igru-v-obnovlenii-10-dekabrya/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/8/35c327b0-9fdb-4b0a-9801-29f238910a42.jpg",
+            "alt": "В экшен Valor Mortis создателей Ghostrunner добавят «Новую игру+» в обновлении 10 декабря - изображение 1"
+          },
+          "title": "В экшен Valor Mortis создателей Ghostrunner добавят «Новую игру+» в обновлении 10 декабря",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170460/sozateli-animatsionnogo-seriala-po-motivam-zajchika-pokazali-testovuyu-tizer-stsenu-i-sketchi-geroev/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/5/320702f1-3a15-4625-9e89-34ba607350b9.jpg",
+            "alt": "Созатели анимационного сериала по мотивам «Зайчика» показали тестовую тизер-сцену и скетчи героев - изображение 1"
+          },
+          "title": "Созатели анимационного сериала по мотивам «Зайчика» показали тестовую тизер-сцену и скетчи героев",
+          "category": {
+            "text": "Кино и сериалы",
+            "url": "/kino_i_serialy/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170458/atomic-heart-the-cube-poluchila-pyatyij-tizer-v-kotorom-zemlya-uhodit-iz-pod-nog/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/5/64a3ae13-21fe-4252-b496-94f8b6750741.jpg",
+            "alt": "Atomic Heart: The Cube получила пятый тизер, в котором земля уходит из-под ног - изображение 1"
+          },
+          "title": "Atomic Heart: The Cube получила пятый тизер, в котором земля уходит из-под ног",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170452/vtoroe-dlc-dlya-reanimal-sozdatelej-little-nightmares-poluchilo-trevozhnyij-tizer-reliz-15-dekabrya/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/5/f6ee8a91-9ce1-4903-9db8-5ee1c9d9a857.jpg",
+            "alt": "Второе DLC для Reanimal создателей Little Nightmares получило тревожный тизер — релиз 15 декабря - изображение 1"
+          },
+          "title": "Второе DLC для Reanimal создателей Little Nightmares получило тревожный тизер — релиз 15 декабря",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170448/novyij-multfilm-chelovek-pauk-o-majlze-moralese-poluchil-pervyij-tizer/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/5/48eba777-126a-4193-bf2c-a337bea6ad7f.jpg",
+            "alt": "Новый мультфильм «Человек-паук» о Майлзе Моралесе получил первый тизер - изображение 1"
+          },
+          "title": "Новый мультфильм «Человек-паук» о Майлзе Моралесе получил первый тизер",
+          "category": {
+            "text": "Кино и сериалы",
+            "url": "/kino_i_serialy/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170439/reper-drejk-vyistupit-s-kontsertom-v-fortnite-eto-ego-pervoe-shou-za-poslednie-3-goda/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/4/a926ac3d-ba05-4e5c-9dc7-d85da189ad53.jpg",
+            "alt": "Рэпер Дрейк выступит с концертом в Fortnite — это его первое шоу за последние 3 года - изображение 1"
+          },
+          "title": "Рэпер Дрейк выступит с концертом в Fortnite — это его первое шоу за последние 3 года",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        },
+        {
+          "url": "/news/170438/avtoryi-path-of-exile-2-pokazali-igru-s-aktivnoj-pauzoj-i-besshovnyim-pereklyucheniem-mezhdu-ustrojstvami/",
+          "image": {
+            "url": "https://newcdn.igromania.ru/articles/pics/tmp/images/2026/12/4/e673992e-30c2-4020-855b-3534f0725198.jpg",
+            "alt": "Авторы Path of Exile 2 показали игру с активной паузой и бесшовным переключением между устройствами - изображение 1"
+          },
+          "title": "Авторы Path of Exile 2 показали игру с активной паузой и бесшовным переключением между устройствами",
+          "category": {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/",
+            "isMania": true
+          },
+          "slideCssClass": "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
+        }
+      ]
+    },
+    "plots": {
+      "verticalLabel": "Отдельный взгляд",
+      "title": "Московский кластер видеоигр и анимации",
+      "image": {
+        "url": "https://newcdn.igromania.ru/materialgroups/pics/1e8a5e50-e82e-4034-bb99-a1c6db8239b6.png",
+        "alt": "Московский кластер видеоигр и анимации",
+        "title": "Московский кластер видеоигр и анимации"
+      },
+      "partner": {
+        "url": "https://createdin.moscow",
+        "logoUrl": "https://newcdn.igromania.ru/partners/logos/0eb24c4d-f4eb-4a4f-a6da-9964059aa862.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "links": [
+        {
+          "title": "Гюльнара Агамова: «Город создаёт среду, в которой студии быстрее доходят до релиза»",
+          "url": "/article/34345/gyulnara-agamova-gorod-sozdayot-sredu-v-kotoroj-studii-byistree-dohodyat-do-reliza/"
+        },
+        {
+          "title": "Фабрика полного цикла: как устроен Московский кластер видеоигр и анимации изнутри",
+          "url": "/article/34346/fabrika-polnogo-tsikla-kak-ustroen-moskovskij-klaster-videoigr-i-animatsii-iznutri/"
+        },
+        {
+          "title": "Российская игровая индустрия в цифрах – ключевые показатели отечественного геймдева",
+          "url": "/article/34375/rossijskaya-igrovaya-industriya-v-tsifrah-klyuchevyie-pokazateli-otechestvennogo-gejmdeva/"
+        },
+        {
+          "title": "Как «Киберсуббота» стала одним из заметных проектов российского киберспорта",
+          "url": "/article/34347/kak-kibersubbota-stala-odnim-iz-zametnyih-proektov-rossijskogo-kibersporta/"
+        }
+      ],
+      "footerText": "Все материалы",
+      "footerUrl": "/plots/moskovskii-klaster-videoigr-i-animatsii/"
+    },
+    "tops": {
+      "sections": [
+        {
+          "tag": "#фанаты",
+          "tagUrl": "/tags/fanatyi/",
+          "items": [
+            {
+              "title": "Фанаты Palworld хотят так много, что им нужна новая игра, заявили в Pocketpair",
+              "url": "/news/170871/fanatyi-palworld-hotyat-tak-mnogo-chto-im-nuzhna-novaya-igra-zayavili-v-pocketpair/"
+            },
+            {
+              "title": "Сюжет GTA 6 прошли лишь около 11% игроков на PS5 и Xbox Series за месяц с момента релиза",
+              "url": "/news/170861/syuzhet-gta-6-proshli-lish-okolo-11-igrokov-na-ps5-i-xbox-series-za-mesyats-s-momenta-reliza/"
+            },
+            {
+              "title": "Resident Evil Requiem и 007 First Light проходили чаще всех новинок — How Long To Beat",
+              "url": "/news/170860/resident-evil-requiem-i-007-first-light-prohodili-chasche-vseh-novinok-how-long-to-beat/"
+            },
+            {
+              "title": "Шутер Will Rock авторов Space Marine 2 получил фанатский редактор модов спустя 23 года",
+              "url": "/news/170858/shuter-will-rock-avtorov-space-marine-2-poluchil-fanatskij-redaktor-modov-spustya-23-goda/"
+            }
+          ],
+          "footerText": "Читать все материалы",
+          "footerUrl": "/tags/fanatyi/"
+        },
+        {
+          "tag": "#индустрия",
+          "tagUrl": "/tags/industriya/",
+          "items": [
+            {
+              "title": "Как представить игру издателю — питчинг «Фабрики видеоигр» изнутри",
+              "url": "/article/34497/kak-predstavit-igru-izdatelyu-pitching-fabriki-videoigr-iznutri/"
+            },
+            {
+              "title": "Что зарубежные издатели ищут в российских играх и как Московский кластер видеоигр помогает студиям выйти на мировой рынок",
+              "url": "/article/34496/chto-zarubezhnyie-izdateli-ischut-v-rossijskih-igrah-i-kak-moskovskij-klaster-videoigr-pomogaet-studiyam-vyijti-na-mirovoj-ryinok/"
+            },
+            {
+              "title": "В Московском кластере видеоигр и анимации представят мультсериалы, созданные с помощью ИИ",
+              "url": "/article/34494/v-moskovskom-klastere-videoigr-i-animatsii-predstavyat-multserialyi-sozdannyie-s-pomoschyu-ii/"
+            },
+            {
+              "title": "The Game Awards 2026 привлекла рекордное число зрителей — Джефф Кили поделился статистикой",
+              "url": "/news/170796/the-game-awards-2026-privlekla-rekordnoe-chislo-zritelej-dzheff-kili-podelilsya-statistikoj/"
+            }
+          ],
+          "footerText": "Читать все материалы",
+          "footerUrl": "/tags/industriya/"
+        },
+        {
+          "tag": "#игры",
+          "tagUrl": "/tags/igryi/",
+          "items": [
+            {
+              "title": "Фанаты Palworld хотят так много, что им нужна новая игра, заявили в Pocketpair",
+              "url": "/news/170871/fanatyi-palworld-hotyat-tak-mnogo-chto-im-nuzhna-novaya-igra-zayavili-v-pocketpair/"
+            },
+            {
+              "title": "Создатели Exodus раскрыли статистику игроков в демо: Джун-мужчина, благородство и не только",
+              "url": "/news/170870/sozdateli-exodus-raskryili-statistiku-igrokov-v-demo-dzhun-muzhchina-blagorodstvo-i-ne-tolko/"
+            },
+            {
+              "title": "Новая игра авторов Planet of Lana понравится фанатам Outer Wilds, Subnautica, Firewatch и Dredge",
+              "url": "/news/170869/novaya-igra-avtorov-planet-of-lana-ponravitsya-fanatam-outer-wilds-subnautica-firewatch-i-dredge/"
+            },
+            {
+              "title": "Capcom превратила Диану из Pragmata в лапшу быстрого приготовления — новые облики уже в игре",
+              "url": "/news/170868/capcom-prevratila-dianu-iz-pragmata-v-lapu-byistrogo-prigotovleniya-novyie-obliki-uzhe-v-igre/"
+            }
+          ],
+          "footerText": "Читать все материалы",
+          "footerUrl": "/tags/igryi/"
+        },
+        {
+          "tag": "#киберспорт",
+          "tagUrl": "/tags/kibersport/",
+          "items": [
+            {
+              "title": "Капитан — тимлид: лидерство за пределами сервера",
+              "url": "/article/34495/kapitan-timlid-liderstvo-za-predelami-servera/"
+            },
+            {
+              "title": "Dota 2 — краткий гайд по режиму «Балаган безумия»",
+              "url": "/article/34453/dota-2-kratkij-gajd-po-rezhimu-balagan-bezumiya/"
+            },
+            {
+              "title": "Корпоративный киберспорт: инженеры YADRO в лиге «Трудовые резервы»",
+              "url": "/article/34233/korporativnyij-kibersport-inzheneryi-yadro-v-lige-trudovyie-rezervyi/"
+            },
+            {
+              "title": "Анализ патча 7.42 в Dota 2 — Valve изменила экономику, предметы и переработала Meepo",
+              "url": "/article/34418/analiz-patcha-742-v-dota-2-valve-izmenila-ekonomiku-predmetyi-i-pererabotala-meepo/"
+            }
+          ],
+          "footerText": "Читать все материалы",
+          "footerUrl": "/tags/kibersport/"
+        },
+        {
+          "tag": "#железо",
+          "tagUrl": "/tags/zhelezo/",
+          "items": [
+            {
+              "title": "«Дела у PS5 идут очень хорошо» — президент Sony намекнул, что PlayStation 6 выйдет ещё не скоро",
+              "url": "/news/170809/dela-u-ps5-idut-ochen-horosho-prezident-sony-nameknul-chto-playstation-6-vyijdet-eschyo-ne-skoro/"
+            },
+            {
+              "title": "Консоли Xbox за год получили больше 50 улучшений, заявила Аша Шарма",
+              "url": "/news/170585/konsoli-xbox-za-god-poluchili-bolshe-50-uluchshenij-zayavila-asha-sharma/"
+            },
+            {
+              "title": "Valve вернулась с новой информацией о заказах Steam Machine в условиях глобального кризиса",
+              "url": "/news/170089/valve-vernulas-s-novoj-informatsiej-o-zakazah-steam-machine-v-usloviyah-globalnogo-krizisa/"
+            },
+            {
+              "title": "Sony придумала ошейник для глубокого погружения в VR-игры",
+              "url": "/news/170002/sony-pridumala-oshejnik-dlya-glubokogo-pogruzheniya-v-vr-igryi/"
+            }
+          ],
+          "footerText": "Читать все материалы",
+          "footerUrl": "/tags/zhelezo/"
+        },
+        {
+          "tag": "#кино",
+          "tagUrl": "/tags/kino/",
+          "items": [
+            {
+              "title": "Сюжет Cyberpunk: Night City Stories окажется «приземлённым» на фоне Cyberpunk: Edgerunners",
+              "url": "/news/170857/syuzhet-cyberpunk-night-city-stories-okazhetsya-prizemlyonnyim-na-fone-cyberpunk-edgerunners/"
+            },
+            {
+              "title": "Люциуса Малфоя впервые показали на новых кадрах сериала «Гарри Поттер»",
+              "url": "/news/170851/lyutsiusa-malfoya-vpervyie-pokazali-na-novyih-kadrah-seriala-garri-potter/"
+            },
+            {
+              "title": "Фильм «Мстители: Доктор Дум» заработал 975 млн долларов за первый уик‑энд",
+              "url": "/news/170845/film-mstiteli-doktor-dum-zarabotal-975-mln-dollarov-za-pervyij-uikend/"
+            },
+            {
+              "title": "Второй сезон «Человека‑бензопилы» выйдет летом 2027 года — смотрим трейлер",
+              "url": "/news/170840/vtoroj-sezon-chelovekabenzopilyi-vyijdet-letom-2027-goda-smotrim-trejler/"
+            }
+          ],
+          "footerText": "Читать все материалы",
+          "footerUrl": "/tags/kino/"
+        },
+        {
+          "tag": "#трейлер",
+          "tagUrl": "/tags/trejler/",
+          "items": [
+            {
+              "title": "В свежем тизере коллаборации Rainbow Six Siege с DOOM показали скин Палача Рока для Tachanka",
+              "url": "/news/170866/v-svezhem-tizere-kollaboratsii-rainbow-six-siege-s-doom-pokazali-skin-palacha-roka-dlya-tachanka/"
+            },
+            {
+              "title": "Упитанный Спайро за предзаказ — свежий ролик Spyro: A Realm Beyond посвятили облику Chonky Spyro",
+              "url": "/news/170822/upitannyij-spajro-za-predzakaz-svezhij-rolik-spyro-a-realm-beyond-posvyatili-obliku-chonky-spyro/"
+            },
+            {
+              "title": "Создавшая Vampire Survivors студия выпустила пати-игру, в которой надо кидаться камнями",
+              "url": "/news/170821/sozdavshaya-vampire-survivors-studiya-vyipustila-pati-igru-v-kotoroj-nado-kidatsya-kamnyami/"
+            },
+            {
+              "title": "Свежий трейлер Heroes of Might and Magic III Remake посвятили фракции «Башня»",
+              "url": "/news/170817/svezhij-trejler-heroes-of-might-and-magic-iii-remake-posvyatili-fraktsii-bashnya/"
+            }
+          ],
+          "footerText": "Читать все материалы",
+          "footerUrl": "/tags/trejler/"
+        },
+        {
+          "tag": "#видео",
+          "tagUrl": "/tags/video/",
+          "items": [
+            {
+              "title": "Capcom превратила Диану из Pragmata в лапшу быстрого приготовления — новые облики уже в игре",
+              "url": "/news/170868/capcom-prevratila-dianu-iz-pragmata-v-lapu-byistrogo-prigotovleniya-novyie-obliki-uzhe-v-igre/"
+            },
+            {
+              "title": "Создатели «Ведьмака 4» поговорили о «новой» Цири, влиянии Cyberpunk 2077, мокапе и не только",
+              "url": "/news/170865/sozdateli-vedmaka-4-pogovorili-o-novoj-tsiri-vliyanii-cyberpunk-2077-mokape-i-ne-tolko/"
+            },
+            {
+              "title": "Astartes II во вселенной Warhammer 40000 порадовал фанатов терминаторами — продолжение 24 декабря",
+              "url": "/news/170825/astartes-ii-vo-vselennoj-warhammer-40000-poradoval-fanatov-terminatorami-prodolzhenie-24-dekabrya/"
+            },
+            {
+              "title": "​NetherRealm вернётся с новостями о супергеройском файтинге Injustice 3 в январе — ждём геймплей",
+              "url": "/news/170802/netherrealm-vernyotsya-s-novostyami-o-supergerojskom-fajtinge-injustice-3-v-yanvare-zhdyom-gejmplej/"
+            }
+          ],
+          "footerText": "Читать все материалы",
+          "footerUrl": "/tags/video/"
+        }
+      ]
+    }
+  },
+  "footer": {
+    "groups": [
+      {
+        "cssClass": "knb-footer-links FeedBackLinks_item__5UP08",
+        "title": "Соцсети",
+        "titleStyle": null,
+        "links": [
+          {
+            "text": "VK igromania",
+            "url": "https://vk.com/igromania",
+            "target": "_blank",
+            "prefix": null,
+            "isDesktopHidden": false
+          },
+          {
+            "text": "VK igroman",
+            "url": "https://vk.com/igroman",
+            "target": "_blank",
+            "prefix": null,
+            "isDesktopHidden": false
+          },
+          {
+            "text": "VK igromania_kino",
+            "url": "https://vk.com/igromania_kino",
+            "target": "_blank",
+            "prefix": null,
+            "isDesktopHidden": false
+          },
+          {
+            "text": "Youtube igromaniaVideo",
+            "url": "https://www.youtube.com/user/IgromaniaVideo",
+            "target": "_blank",
+            "prefix": null,
+            "isDesktopHidden": false
+          },
+          {
+            "text": "Youtube igromaniaKino",
+            "url": "https://www.youtube.com/user/IgromaniaKino",
+            "target": "_blank",
+            "prefix": null,
+            "isDesktopHidden": false
+          },
+          {
+            "text": "Twitter",
+            "url": "https://twitter.com/igromania",
+            "target": "_blank",
+            "prefix": null,
+            "isDesktopHidden": true
+          },
+          {
+            "text": "Telegram",
+            "url": "https://t.me/igromania",
+            "target": "_blank",
+            "prefix": null,
+            "isDesktopHidden": true
+          }
+        ]
+      },
+      {
+        "cssClass": "knb-footer-links Footer_middle__IpLyq FeedBackLinks_item__5UP08",
+        "title": "Информация",
+        "titleStyle": "opacity:0",
+        "links": [
+          {
+            "text": "Twitter",
+            "url": "https://twitter.com/igromania",
+            "target": "_blank",
+            "prefix": null,
+            "isDesktopHidden": false
+          },
+          {
+            "text": "Telegram",
+            "url": "https://t.me/igromania",
+            "target": "_blank",
+            "prefix": null,
+            "isDesktopHidden": false
+          }
+        ]
+      },
+      {
+        "cssClass": "knb-footer-links Footer_last__R7tTW FeedBackLinks_item__5UP08",
+        "title": "Контакты",
+        "titleStyle": null,
+        "links": [
+          {
+            "text": "reklama@igromania.ru",
+            "url": "mailto:reklama@igromania.ru",
+            "target": null,
+            "prefix": "Реклама:",
+            "isDesktopHidden": false
+          },
+          {
+            "text": "editorsite@igromania.ru",
+            "url": "mailto:editorsite@igromania.ru",
+            "target": null,
+            "prefix": "Редакция:",
+            "isDesktopHidden": false
+          },
+          {
+            "text": "+7 (925) 147-42-54",
+            "url": "tel:+79251474254",
+            "target": null,
+            "prefix": "Телефон:",
+            "isDesktopHidden": false
+          }
+        ]
+      }
+    ],
+    "subscribeTitle": "Получай первым свежие новости и рассылки",
+    "emailPlaceholder": "Твоя почта",
+    "middleTextBlocks": [
+      "<div class=\"knb-footer_text\">\n            <p>Сетевое издание Игромания</p>\n            <p>Свидетельство о регистрации СМИ: Эл № ЭЛ № ФС77-83780 от 19 августа 2022 г. Выдано Федеральной службой по надзору в сфере связи, информационных технологий и массовых коммуникаций</p>\n            <p>Главный редактор: Волков В.В.</p>Учредитель ООО «ТМ-Медиа»\n        </div>",
+      "<div class=\"knb-footer_text\">\n            <p>При использовании материалов активная ссылка на<!-- --> <span class=\"a \" role=\"link\">igromania.ru</span> <!-- -->обязательна</p>\n            <p>На информационном ресурсе применяются<!-- --> <a class=\"\" href=\"/recommendations/\">рекомендательные технологии</a>, сайт использует IP адреса, cookie, данные геолокации Пользователей сайта, сервис Яндекс.Метрика и Google Tag Manager, условия использования содержатся в<!-- --> <a class=\"\" href=\"/privacy/\">Политике конфиденциальности</a> <!-- -->и<!-- --> <a class=\"\" href=\"/agreement/\">Пользовательском соглашении</a>.</p>Полное или частичное воспроизведение материалов сайта и журнала допускается только с согласия редакции. Мнение авторов и посетителей сайта может не совпадать с мнением редакции.\n        </div>"
+    ],
+    "copyrightStartYear": "2003",
+    "copyrightEndYear": "2026",
+    "copyrightOwner": "ТМ-Медиа",
+    "advertiseText": "Реклама на Игромании",
+    "advertiseUrl": "/ad/",
+    "ageLabel": "18+"
+  },
+  "mobileNavigation": {
+    "items": [
+      {
+        "text": "Рубрики",
+        "url": null,
+        "isActive": true,
+        "hasChevron": true,
+        "children": [
+          {
+            "text": "Игровые новости",
+            "url": "/igrovyie-novosti/"
+          },
+          {
+            "text": "Железные новости",
+            "url": "/zheleznyie-novosti/"
+          },
+          {
+            "text": "Киберспорт",
+            "url": "/kibersport/"
+          },
+          {
+            "text": "Кино и сериалы",
+            "url": "/kino_i_serialy/"
+          },
+          {
+            "text": "Индустрия",
+            "url": "/industriya/"
+          },
+          {
+            "text": "Игры в разработке",
+            "url": "/v-razrabotke/"
+          },
+          {
+            "text": "Особое мнение",
+            "url": "/osoboe-mnenie/"
+          },
+          {
+            "text": "Спец",
+            "url": "/spets/"
+          },
+          {
+            "text": "Железный цех",
+            "url": "/zheleznyij-tseh/"
+          },
+          {
+            "text": "Новости компаний",
+            "url": "/novosti-kompanij/"
+          },
+          {
+            "text": "Превью",
+            "url": "/prevyu/"
+          },
+          {
+            "text": "Компьютерные клубы",
+            "url": "/kompyuternye-kluby/"
+          },
+          {
+            "text": "Лучшие игры и итоги 2026",
+            "url": "/luchshie-igry-i-itogi-2026/"
+          }
+        ]
+      },
+      {
+        "text": "Новости",
+        "url": "/news/",
+        "isActive": false,
+        "hasChevron": false,
+        "children": []
+      },
+      {
+        "text": "Статьи",
+        "url": "/articles/",
+        "isActive": false,
+        "hasChevron": false,
+        "children": []
+      },
+      {
+        "text": "База игр",
+        "url": "/games/",
+        "isActive": false,
+        "hasChevron": false,
+        "children": []
+      },
+      {
+        "text": "Обзоры игр",
+        "url": "/reviews/",
+        "isActive": false,
+        "hasChevron": false,
+        "children": []
+      },
+      {
+        "text": "Гайды",
+        "url": "/rukovodstva/",
+        "isActive": false,
+        "hasChevron": false,
+        "children": []
+      },
+      {
+        "text": "Рекламодателям",
+        "url": "/ad/",
+        "isActive": false,
+        "hasChevron": false,
+        "children": []
+      },
+      {
+        "text": "Соцсети",
+        "url": null,
+        "isActive": false,
+        "hasChevron": true,
+        "children": []
+      }
+    ]
+  }
+}

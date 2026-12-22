@@ -1,0 +1,22 @@
+@using Igromania.Web.ViewModels.Home
+@model VideoSlideViewModel
+<div class="style_card__m9261 knb-card knb-grid-cell">
+    @await Html.PartialAsync("~/Views/Home/_CardImage.cshtml", new CardImageViewModel
+    {
+        Url = Model.Url,
+        ImageUrl = Model.Image.Url,
+        Alt = Model.Image.Alt,
+        LinkClass = "knb-card--image style_wrap___iepK style_isAbsolute__P_sj_",
+        FigureClass = "knb-card--mask"
+    })
+    <a class="fabric_absolute_body__1Ixpx" href="@Model.Url"><span class="knb-card--title knb-card--title-large no-gradient style_title__CLCVf">@Model.Title</span></a>
+    <div class="knb-card--footer">
+        <div class="knb-card--footer-left"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20">
+                <path fill="#8E8C8A" fill-opacity="1" d="M8.777 13.482l4.599-3.066c.297-.198.297-.634 0-.832L8.777 6.518C8.445 6.297 8 6.535 8 6.934v6.132c0 .4.445.637.777.416z"></path>
+                <path fill="#8E8C8A" fill-opacity="1" fill-rule="evenodd" d="M20 10c0 5.523-4.477 10-10 10S0 15.523 0 10 4.477 0 10 0s10 4.477 10 10zm-2 0c0 4.418-3.582 8-8 8s-8-3.582-8-8 3.582-8 8-8 8 3.582 8 8z" clip-rule="evenodd"></path>
+            </svg>@await Html.PartialAsync("~/Views/Home/_CategoryLabel.cshtml", Model.Category)</div>
+        <div class="knb-card--footer-right">
+            @await Html.PartialAsync("~/Views/Home/_FavoriteButton.cshtml", "style_favorite__UBI5p knb-card--favorite style_isWhite__dfuSQ style_isFixed__572LT")
+        </div>
+    </div>
+</div>

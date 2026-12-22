@@ -1,0 +1,29 @@
+@using Igromania.Web.ViewModels.Home
+@model NewsCardSlideViewModel
+<div class="style_card__ZD6TK knb-card withShadow">
+    @await Html.PartialAsync("~/Views/Home/_CardImage.cshtml", new CardImageViewModel
+    {
+        Url = Model.Url,
+        ImageUrl = Model.Image.Url,
+        Alt = Model.Image.Alt,
+        LinkClass = "knb-card--image style_wrap___iepK",
+        LinkStyle = "max-height:160px",
+        FigureClass = "knb-card--mask-tiny"
+    })
+    <div class="style_head__Yn4kf">
+        @if (!string.IsNullOrEmpty(Model.Rating))
+        {
+            <div style="background-color:@Model.RatingBackgroundColor" class="CardLabel_label__JCFKT">@Model.Rating</div>
+        }
+    </div><a class="style_body__ldkAO" target="_self" href="@Model.Url">
+        <div style="-webkit-line-clamp:3" class="style_desc__9c7ec knb-card--title style_title__uxa72">
+            <h3 class="knb-card--title">@Model.Title</h3>
+        </div>
+    </a>
+    <div class="knb-card--footer">
+        <div class="knb-card--footer-left">@await Html.PartialAsync("~/Views/Home/_CategoryLabel.cshtml", Model.Category)</div>
+        <div class="knb-card--footer-right">
+            @await Html.PartialAsync("~/Views/Home/_FavoriteButton.cshtml", "style_favorite__UBI5p knb-card--favorite style_isFixed__572LT")
+        </div>
+    </div>
+</div>

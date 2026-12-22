@@ -1,0 +1,44 @@
+@using Igromania.Web.ViewModels.Home
+@model FooterViewModel
+<div class="knb-footer content-visibility">
+    <div class="knb-footer_top">
+        @foreach (FooterLinkGroupViewModel group in Model.Groups)
+        {
+            <div class="@group.CssClass">
+                <div class="FeedBackLinks_title___jbZC" style="@group.TitleStyle">@group.Title</div>
+                <div class="FeedBackLinks_links__xA_6g">
+                    @foreach (FooterLinkViewModel link in group.Links)
+                    {
+                        <div class="@(link.IsDesktopHidden ? "Footer_desktopHide___EzQV" : null)">
+                            @if (!string.IsNullOrEmpty(link.Prefix))
+                            {
+                                <span>@link.Prefix</span>
+                            }
+                            <a href="@link.Url" target="@link.Target">@link.Text</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        <aside class="SubscribeForm_subscribe__KARcG Footer_footer_form__XESaf">
+            <div class="SubscribeForm_subscribe_title__dXSFn">@Model.SubscribeTitle</div>
+            <form class="SubscribeForm_form__ts_RC">
+                <div class="knb-input-field FormInput_field__gwB9r FormInput_dark__q6x2V FormInput_isSubmit__X7CSV FormInput_noMarginTop__stxiY SubscribeForm_subscribe_input__gIaUY"><label><input type="email" name="email" placeholder="@Model.EmailPlaceholder" value="" /><span class="FormInput_field_placeholder__UFUue FormInput_field_placeholder--hide__a3zJn">@Model.EmailPlaceholder</span></label><button class="FormInput_field_submit__l9Rm0"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20">
+                            <path fill="currentColor" fill-opacity="1" d="M13.207 4.793c-.39-.39-1.024-.39-1.414 0-.39.39-.39 1.024 0 1.414L14.586 9H4c-.552 0-1 .448-1 1s.448 1 1 1h10.586l-2.793 2.793c-.39.39-.39 1.024 0 1.414.39.39 1.024.39 1.414 0l4.5-4.5c.39-.39.39-1.024 0-1.414l-4.5-4.5z"></path>
+                        </svg></button></div>
+            </form>
+        </aside>
+    </div>
+    <div class="knb-footer_middle">
+        @foreach (string block in Model.MiddleTextBlocks)
+        {
+            @Html.Raw(block)
+        }
+    </div>
+    <div class="Copyright_copyright__pditE knb-footer-copyright"><span class="Copyright_copyright_year__jo_Vh">&copy; @Model.CopyrightStartYear—@Model.CopyrightEndYear @Model.CopyrightOwner</span>
+        <div class="Copyright_social__HD90D"><a class="Copyright_user_agreement__O_Y17" href="@Model.AdvertiseUrl">@Model.AdvertiseText</a></div>
+        <div class="Copyright_age__RHfvg dark">
+            <div class="AgeLabel_label__MD9TA">@Model.AgeLabel</div>
+        </div>
+    </div>
+</div>

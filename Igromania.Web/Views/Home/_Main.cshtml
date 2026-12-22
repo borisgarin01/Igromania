@@ -1,0 +1,17 @@
+@using Igromania.Web.ViewModels.Home
+@model MainViewModel
+<main>
+    @await Html.PartialAsync("~/Views/Home/_TopBanner.cshtml", Model.TopBanner)
+    <div class="app-container">
+        @await Html.PartialAsync("~/Views/Home/_TopStories.cshtml", Model.TopStories)
+        @await Html.PartialAsync("~/Views/Home/_CompanyNews.cshtml", Model.CompanyNews)
+        @await Html.PartialAsync("~/Views/Home/_Plots.cshtml", Model.Plots)
+        @await Html.PartialAsync("~/Views/Home/_Reviews.cshtml", Model.Reviews)
+        <section class="">
+            <div class="knb-grid-cell KnbCardPlaceholder_placeholder___2yR4 sections_placeholder__R7A0u"></div>
+        </section>
+        @await Html.PartialAsync("~/Views/Home/_Articles.cshtml", Model.Articles)
+        @await Html.PartialAsync("~/Views/Home/_Videos.cshtml", Model.Videos)
+        @await Html.PartialAsync("~/Views/Home/_Tops.cshtml", Model.Tops)
+    </div>
+</main>

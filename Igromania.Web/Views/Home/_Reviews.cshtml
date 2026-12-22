@@ -1,0 +1,19 @@
+@using Igromania.Web.ViewModels.Home
+@model ReviewsViewModel
+<section class="@Model.SectionCssClass">
+    @await Html.PartialAsync("~/Views/Home/_CarouselHeader.cshtml", Model)
+    <div class="knb-widget--rotate style_rotateView__OyYou">
+        <div class="swiper-container">
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-wrapper">
+                @foreach (NewsCardSlideViewModel slide in Model.Slides)
+                {
+                    <div class="swiper-slide knb-widget--rotate-item HomePageSections_review__9Tsot">
+                        @await Html.PartialAsync("~/Views/Home/_NewsCard.cshtml", slide)
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

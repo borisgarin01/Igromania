@@ -1,0 +1,29 @@
+@using Igromania.Web.ViewModels.Home
+@model CarouselViewModel
+<div class="knb-widget--carousel-head">
+    <div class="knb-widget--carousel-head--left"><a class="knb-link WidgetTitle_title__e2yq_@(Model.HasNoTabsTitleClass ? " style_noTabsTitle__gCecd" : string.Empty) style_title__rxf94" href="@Model.TitleUrl">
+            <h2 class="knb-link WidgetTitle_title__e2yq_">@Model.Title</h2><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20" opacity="1">
+                <path fill="currentColor" fill-rule="evenodd" d="M7.043 4.793c.39-.39 1.024-.39 1.414 0l4.5 4.5c.39.39.39 1.024 0 1.414l-4.5 4.5c-.39.39-1.024.39-1.414 0-.39-.39-.39-1.024 0-1.414L10.836 10 7.043 6.207c-.39-.39-.39-1.024 0-1.414z" clip-rule="evenodd"></path>
+            </svg>
+        </a>
+        @if (Model.Tabs.Count > 0)
+        {
+            <div class="tabsPaginationHoc_tabsWrapper__wXUk8 style_headerTabs__I0fkc">
+                <div class="tabsPaginationHoc_shadow__qC_H8 tabsPaginationHoc_shadowRight__pmW8r"></div>
+                <div class="tabsPaginationHoc_shadowBlock__DLFjW tabsPaginationHoc_shadowBlockRight__V7Xb6 tabs-arrow isNext"></div>
+                <div class="swiper-container Tabs_tabs__ZmnMk Tabs_isBeginning__w9wM6 className">
+                    <div class="swiper-scrollbar"></div>
+                    <div class="swiper-wrapper">
+                        @foreach (CarouselTabViewModel tab in Model.Tabs)
+                        {
+                            <div class="swiper-slide Tabs_tabWrapper__QWCok"><button class="Tabs_tab__TTb_Z@(tab.IsActive ? " Tabs_isActive__wlu3q " : string.Empty)">@tab.Text</button></div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="knb-widget--carousel-head--right">
+        <div class="knb-widget--carousel-pagination"></div>
+    </div>
+</div>

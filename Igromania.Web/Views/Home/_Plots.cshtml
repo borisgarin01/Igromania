@@ -1,0 +1,18 @@
+@using Igromania.Web.ViewModels.Home
+@model PlotsViewModel
+<section class="PlotsForHomePage_view__pvjhi">
+    <figure class="PlotsForHomePage_image__q10pG">@await Html.PartialAsync("~/Views/Home/_FillImage.cshtml", Model.Image)</figure>
+    <div class="PlotsForHomePage_content__7vEfP">
+        <div class="PlotsForHomePage_content_head__3dbUh">
+            <div class="PlotsForHomePage_head__wt3Xz"><span class="PlotsForHomePage_vertical__tiurm">@Model.VerticalLabel</span>
+                @if (Model.Partner != null)
+                {
+                    <div style="background-color:@Model.Partner.BackgroundColor" class="PlotPartnerStamp_partner__B4qPz"><a href="@Model.Partner.Url" target="_blank" rel="nofollow noopener noreferrer"><img src="@Model.Partner.LogoUrl" alt="" title="" /></a></div>
+                }
+            </div>
+            <div class="PlotsForHomePage_title__g9cSP">@Model.Title</div>
+        </div>
+        <div class="PlotsForHomePage_list__hvMLS">@foreach (PlotLinkViewModel link in Model.Links) {<a class="PlotPreviewItem_item__AZzeA" href="@link.Url">@link.Title</a>}</div>
+        <div class="PlotsForHomePage_footer__MuUd6"><a class="knb-link-component style_link__EYBRs PlotsForHomePage_btn__oCsBG style_colored__YCEq_" href="@Model.FooterUrl"><span class="style_link_body__Iqoko">@Model.FooterText</span></a></div>
+    </div>
+</section>

@@ -1,0 +1,14 @@
+.no-styles {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.content-visibility {
+    content-visibility: auto;
+}
+
+.adsBanner {
+    background-color: transparent;
+    height: 1px;
+    width: 1px;
+}

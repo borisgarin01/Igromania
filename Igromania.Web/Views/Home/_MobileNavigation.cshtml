@@ -1,0 +1,32 @@
+@using Igromania.Web.ViewModels.Home
+@model MobileNavigationViewModel
+<aside class="MobileNavigation_nav___gCI_ MobileNavigation_isHide__5Si7v" style="opacity:0;top:0;height:calc(100% - 4px)">
+    <div class="MobileNavigation_nav_body__h4B1c">
+        <div class="MobileMenu_menu__OcvfO">
+            <ul>
+                @foreach (MobileNavigationItemViewModel item in Model.Items)
+                {
+                    <li class="MobileMenuItem_item___Kf0K@(item.IsActive ? " MobileMenuItem_active__01CsU" : string.Empty)">
+                        @if (!string.IsNullOrEmpty(item.Url))
+                        {
+                            <a class="MobileMenuItem_title__Ubudz" href="@item.Url">@item.Text</a>
+                        }
+                        else
+                        {
+                            <span class="MobileMenuItem_title__Ubudz">@item.Text@if (item.HasChevron)
+                                {
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20">
+                                        <path fill="currentColor" opacity="1" fill-rule="evenodd" d="M15.207 7.043c.39.39.39 1.024 0 1.414l-4.5 4.5c-.39.39-1.024.39-1.414 0l-4.5-4.5c-.39-.39-.39-1.024 0-1.414.39-.39 1.024-.39 1.414 0L10 10.836l3.793-3.793c.39-.39 1.024-.39 1.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                }</span>
+                            @if (item.Children.Count > 0)
+                            {
+                                <nav>@foreach (MobileNavigationChildViewModel child in item.Children) {<a class="" href="@child.Url">@child.Text</a>}</nav>
+                            }
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</aside>

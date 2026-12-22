@@ -1,0 +1,24 @@
+@using Igromania.Web.ViewModels.Home
+@model CompanyNewsSlideViewModel
+<div class="CompanyImageCard_card__b1xh1 knb-card withShadow">
+    @await Html.PartialAsync("~/Views/Home/_CardImage.cshtml", new CardImageViewModel
+    {
+        Url = Model.Url,
+        ImageUrl = Model.Image.Url,
+        Alt = Model.Image.Alt,
+        LinkClass = "knb-card--image style_wrap___iepK",
+        LinkStyle = "max-height:160px",
+        FigureClass = "knb-card--mask-tiny"
+    })
+    <div class="CompanyImageCard_body__4Q89u">
+        <div class="CompanyImageCard_company__S6Y3Z">@Model.CompanyName</div><a class="" target="_self" href="@Model.Url">
+            <div class="CompanyImageCard_title__9CKcO">@Model.Title</div>
+        </a>
+    </div>
+    <div class="knb-card--footer">
+        <div class="knb-card--footer-left">@await Html.PartialAsync("~/Views/Home/_CategoryLabel.cshtml", Model.Category)</div>
+        <div class="knb-card--footer-right">
+            @await Html.PartialAsync("~/Views/Home/_FavoriteButton.cshtml", "style_favorite__J9X5C knb-card--favorite style_isFixed__xRz0G")
+        </div>
+    </div>
+</div>
