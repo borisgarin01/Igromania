@@ -5,6 +5,7 @@ Usage (local IIS certificate is self-signed):
     python scripts/smoke_test.py --base-url https://igromania.local --insecure --crawl
 """
 import argparse
+import json
 import re
 import ssl
 import sys
@@ -20,9 +21,12 @@ class Checks:
         self.failures = []
         self.count = 0
 
-    def get(self, path_or_url, timeout=60):
+    def get(self, path_or_url, timeout=60, method=None, headers=None):
         url = path_or_url if path_or_url.startswith("http") else self.base + path_or_url
-        request = urllib.request.Request(url, headers={"User-Agent": "igromania-smoke/1.0"})
+        all_headers = {"User-Agent": "igromania-smoke/1.0"}
+        if headers:
+            all_headers.update(headers)
+        request = urllib.request.Request(url, headers=all_headers, method=method)
         try:
             with urllib.request.urlopen(request, timeout=timeout, context=self.context) as response:
                 return response.status, response.headers, response.read()
@@ -101,13 +105,71 @@ def main():
     checks.check("/reviews/?rating=high")
     checks.check("/search/?q=GTA")
     checks.check("/search/")
-    checks.check("/api/headless/v1")
+    _, discovery_body = checks.check("/api/headless/v1")
     checks.check("/api/headless/v1/news?page=1&pageSize=5")
     checks.check("/api/headless/v1/news?page=0", expected=400)
     checks.check("/api/headless/v1/news/1", expected=404)
     checks.check_contains("/robots.txt", "Sitemap:")
     checks.check_contains("/rss/yandex.rss", "<rss")
     checks.check_contains("/sitemap.xml", "<sitemapindex")
+
+    checks.count += 1
+    discovery = json.loads(discovery_body.decode("utf-8"))
+    if discovery.get("openApi") != "/api/headless/v1/openapi.json":
+        checks.failures.append("discovery: missing openApi link")
+        print("FAIL discovery: missing openApi link")
+
+    status, spec_body = checks.check("/api/headless/v1/openapi.json")
+    checks.count += 1
+    try:
+        spec = json.loads(spec_body.decode("utf-8"))
+        ok = status == 200 and spec.get("openapi") == "3.0.3" and len(spec.get("paths", {})) >= 18
+    except json.JSONDecodeError:
+        ok = False
+    print(("PASS" if ok else "FAIL"), "OpenAPI 3.0.3 with paths")
+    if not ok:
+        checks.failures.append("OpenAPI spec is missing or invalid")
+
+    origin = "https://example.org"
+    checks.count += 1
+    status, cors_headers, _ = checks.get(
+        "/api/headless/v1/news?pageSize=1",
+        headers={"Origin": origin},
+    )
+    ok = (
+        status == 200
+        and cors_headers.get("Access-Control-Allow-Origin") == "*"
+        and "X-Total-Count" in (cors_headers.get("Access-Control-Expose-Headers") or "")
+    )
+    print(("PASS" if ok else "FAIL"), "CORS GET", origin)
+    if not ok:
+        checks.failures.append("CORS GET headers are missing")
+
+    checks.count += 1
+    status, preflight_headers, _ = checks.get(
+        "/api/headless/v1/news",
+        method="OPTIONS",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "GET",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    ok = (
+        status == 204
+        and preflight_headers.get("Access-Control-Allow-Origin") == "*"
+        and "GET" in (preflight_headers.get("Access-Control-Allow-Methods") or "")
+    )
+    print(("PASS" if ok else "FAIL"), "CORS OPTIONS", origin)
+    if not ok:
+        checks.failures.append("CORS preflight failed")
+
+    checks.count += 1
+    status, home_headers, _ = checks.get("/", headers={"Origin": origin})
+    ok = status == 200 and home_headers.get("Access-Control-Allow-Origin") is None
+    print(("PASS" if ok else "FAIL"), "CORS disabled for non-API routes")
+    if not ok:
+        checks.failures.append("CORS headers leaked to non-API route")
 
     for kind, expected_type in (("news", "NewsArticle"), ("articles", "Article"), ("reviews", "Review")):
         status, sitemap_body = checks.check(f"/sitemap-{kind}.xml")
