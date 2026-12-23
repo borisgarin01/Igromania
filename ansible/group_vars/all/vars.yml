@@ -3,7 +3,7 @@ app_dir: /opt/igromania
 app_data_dir: "{{ app_dir }}/data"
 mssql_data_dir: /srv/igromania/mssql
 
-domain: igromania.example.com
+domain: rankings-meta.ru
 site_url: "https://{{ domain }}"
 certbot_email: boris.garin01@mail.ru
 
