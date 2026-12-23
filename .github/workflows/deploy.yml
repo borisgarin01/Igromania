@@ -59,6 +59,7 @@ jobs:
           IGROMANIA_DB_PASSWORD: ${{ secrets.IGROMANIA_DB_PASSWORD }}
           IGROMANIA_VK_CLIENT_SECRET: ${{ secrets.IGROMANIA_VK_CLIENT_SECRET }}
           IGROMANIA_UMBRACO_HMAC_SECRET_KEY: ${{ secrets.IGROMANIA_UMBRACO_HMAC_SECRET_KEY }}
+          IGROMANIA_UMBRACO_ADMIN_PASSWORD: ${{ secrets.IGROMANIA_UMBRACO_ADMIN_PASSWORD }}
         run: |
           ansible-playbook ansible/deploy.yml \
             -i ansible/inventory.ini \

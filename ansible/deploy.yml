@@ -161,6 +161,12 @@
           VkId__ClientSecret: "{{ vk_client_secret }}"
           VkId__CallbackPath: "{{ vk_callback_path }}"
           Umbraco__CMS__Imaging__HMACSecretKey: "{{ umbraco_hmac_secret_key }}"
+          Umbraco__CMS__Unattended__InstallUnattended: "true"
+          Umbraco__CMS__Unattended__UpgradeUnattended: "true"
+          Umbraco__CMS__Unattended__UnattendedUserName: "admin"
+          Umbraco__CMS__Unattended__UnattendedUserEmail: "{{ certbot_email }}"
+          Umbraco__CMS__Unattended__UnattendedUserPassword: "{{ umbraco_admin_password }}"
+          Umbraco__CMS__Unattended__UnattendedTelemetryLevel: "Minimal"
 
     - name: Wait for web application to respond
       ansible.builtin.uri:
