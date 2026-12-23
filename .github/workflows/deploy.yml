@@ -56,6 +56,9 @@ jobs:
       - name: Run deploy playbook
         env:
           LIMIT: ${{ github.event.inputs.limit }}
+          IGROMANIA_DB_PASSWORD: ${{ secrets.IGROMANIA_DB_PASSWORD }}
+          IGROMANIA_VK_CLIENT_SECRET: ${{ secrets.IGROMANIA_VK_CLIENT_SECRET }}
+          IGROMANIA_UMBRACO_HMAC_SECRET_KEY: ${{ secrets.IGROMANIA_UMBRACO_HMAC_SECRET_KEY }}
         run: |
           ansible-playbook ansible/deploy.yml \
             -i ansible/inventory.ini \

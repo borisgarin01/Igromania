@@ -7,3 +7,5 @@ Igromania.Web/Igromania.Web.csproj.user
 *.slnx
 .tmp
 .env
+# Machine-local values (DB/VK/HMAC). Copy appsettings.Development.example.json.
+Igromania.Web/appsettings.Development.json

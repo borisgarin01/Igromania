@@ -162,6 +162,7 @@
           VkId__ClientId: "{{ vk_client_id }}"
           VkId__ClientSecret: "{{ vk_client_secret }}"
           VkId__CallbackPath: "{{ vk_callback_path }}"
+          Umbraco__CMS__Imaging__HMACSecretKey: "{{ umbraco_hmac_secret_key }}"
 
     - name: Wait for web application to respond
       ansible.builtin.uri:

@@ -15,7 +15,7 @@ db_host: "{{ mssql_container }}"
 db_port: 1433
 db_name: Igromania
 db_user: sa
-db_password: IgromaniaSql2026StrongPass
+db_password: "{{ lookup('env', 'IGROMANIA_DB_PASSWORD') }}"
 
 # ---------------------------------------------------------------------------
 # Web application
@@ -27,8 +27,9 @@ app_port: 8080
 # VK ID
 # ---------------------------------------------------------------------------
 vk_client_id: "54582329"
-vk_client_secret: "4mGmwDjIpy2EXLHyb6T7"
+vk_client_secret: "{{ lookup('env', 'IGROMANIA_VK_CLIENT_SECRET') }}"
 vk_callback_path: "/signin-vkid"
+umbraco_hmac_secret_key: "{{ lookup('env', 'IGROMANIA_UMBRACO_HMAC_SECRET_KEY') }}"
 
 # ---------------------------------------------------------------------------
 # Docker
