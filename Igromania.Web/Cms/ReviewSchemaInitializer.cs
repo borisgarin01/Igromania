@@ -41,12 +41,16 @@ public sealed class ReviewSchemaInitializer : INotificationAsyncHandler<UmbracoA
             IShortStringHelper shortStringHelper = services.GetRequiredService<IShortStringHelper>();
             IContentService contentService = services.GetRequiredService<IContentService>();
             IWebHostEnvironment environment = services.GetRequiredService<IWebHostEnvironment>();
+            ITemplateService templateService = services.GetRequiredService<ITemplateService>();
 
-            IContentType reviewType = contentTypeService.Get(ReviewContentAliases.ContentType);
-            if (reviewType is null)
-            {
-                throw new InvalidOperationException($"Content type '{ReviewContentAliases.ContentType}' was not found.");
-            }
+            IContentType reviewType = await BaseContentTypeSeeder.EnsureAsync(
+                contentTypeService,
+                templateService,
+                shortStringHelper,
+                ReviewContentAliases.ContentType,
+                "Review",
+                "Review",
+                "review");
 
             IDataType text = await GetDataTypeAsync(dataTypeService, "Textstring", Constants.PropertyEditors.Aliases.TextBox);
             IDataType textArea = await GetDataTypeAsync(dataTypeService, "Textarea", Constants.PropertyEditors.Aliases.TextArea);
@@ -82,6 +86,8 @@ public sealed class ReviewSchemaInitializer : INotificationAsyncHandler<UmbracoA
             }
 
             AddProperties(
+                (ReviewContentAliases.Title, "Title", text),
+                (ReviewContentAliases.Text, "Text", textArea),
                 (ReviewContentAliases.MaterialId, "Material ID", text),
                 (ReviewContentAliases.ReviewSlug, "Review URL slug", text),
                 (ReviewContentAliases.ReviewDate, "Review date", text),

@@ -39,9 +39,16 @@ public sealed class ArticleSchemaInitializer : INotificationAsyncHandler<Umbraco
             IShortStringHelper shortStringHelper = services.GetRequiredService<IShortStringHelper>();
             IContentService contentService = services.GetRequiredService<IContentService>();
             IWebHostEnvironment environment = services.GetRequiredService<IWebHostEnvironment>();
+            ITemplateService templateService = services.GetRequiredService<ITemplateService>();
 
-            IContentType articleType = contentTypeService.Get(ArticleContentAliases.ContentType)
-                ?? throw new InvalidOperationException($"Content type '{ArticleContentAliases.ContentType}' was not found.");
+            IContentType articleType = await BaseContentTypeSeeder.EnsureAsync(
+                contentTypeService,
+                templateService,
+                shortStringHelper,
+                ArticleContentAliases.ContentType,
+                "Article",
+                "Article",
+                "article");
 
             IDataType text = await GetDataTypeAsync(dataTypeService, "Textstring", Constants.PropertyEditors.Aliases.TextBox);
             IDataType textArea = await GetDataTypeAsync(dataTypeService, "Textarea", Constants.PropertyEditors.Aliases.TextArea);
@@ -76,6 +83,8 @@ public sealed class ArticleSchemaInitializer : INotificationAsyncHandler<Umbraco
             }
 
             AddProperties(
+                (ArticleContentAliases.Title, "Title", text),
+                (ArticleContentAliases.Text, "Text", textArea),
                 (ArticleContentAliases.MaterialId, "Material ID", text),
                 (ArticleContentAliases.ArticleSlug, "Article URL slug", text),
                 (ArticleContentAliases.ArticleDate, "Article date", text),

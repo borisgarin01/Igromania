@@ -40,12 +40,25 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             using IServiceScope scope = _scopeFactory.CreateScope();
             IServiceProvider services = scope.ServiceProvider;
 
+            IContentTypeService contentTypeService = services.GetRequiredService<IContentTypeService>();
+            ITemplateService templateService = services.GetRequiredService<ITemplateService>();
+            IShortStringHelper shortStringHelper = services.GetRequiredService<IShortStringHelper>();
+
+            await BaseContentTypeSeeder.EnsureAsync(
+                contentTypeService,
+                templateService,
+                shortStringHelper,
+                HomeContentAliases.HomePageContentType,
+                "Home page",
+                "Home",
+                "home");
+
             var context = new SchemaContext(
-                services.GetRequiredService<IContentTypeService>(),
+                contentTypeService,
                 services.GetRequiredService<IDataTypeService>(),
                 services.GetRequiredService<PropertyEditorCollection>(),
                 services.GetRequiredService<IConfigurationEditorJsonSerializer>(),
-                services.GetRequiredService<IShortStringHelper>());
+                shortStringHelper);
 
             await EnsureSchemaAsync(context);
             await SeedAsync(services, context);
@@ -461,7 +474,20 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
 
         IContent home = contentService.GetRootContent()
             .FirstOrDefault(content => content.ContentType.Alias == HomeContentAliases.HomePageContentType);
-        if (home is null || home.GetValue<string>(HomeContentAliases.ComponentsInitialized) == "1")
+        if (home is null)
+        {
+            IContentType homeType = context.ContentTypeService.Get(HomeContentAliases.HomePageContentType)
+                ?? throw new InvalidOperationException(
+                    $"Content type '{HomeContentAliases.HomePageContentType}' was not found.");
+
+#pragma warning disable CS0618 // SuperUserId is obsolete in favor of SuperUserKey, but IContentService.Create accepts an int user id.
+            home = contentService.Create("Home", Constants.System.Root, homeType, Constants.Security.SuperUserId);
+#pragma warning restore CS0618
+            home.TemplateId = homeType.DefaultTemplateId;
+            contentService.Save(home);
+        }
+
+        if (home.GetValue<string>(HomeContentAliases.ComponentsInitialized) == "1")
         {
             return;
         }

@@ -42,16 +42,21 @@ public sealed class NewsSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             IShortStringHelper shortStringHelper = services.GetRequiredService<IShortStringHelper>();
             IContentService contentService = services.GetRequiredService<IContentService>();
             IWebHostEnvironment environment = services.GetRequiredService<IWebHostEnvironment>();
+            ITemplateService templateService = services.GetRequiredService<ITemplateService>();
 
-            IContentType newsType = contentTypeService.Get(NewsContentAliases.ContentType);
-            if (newsType is null)
-            {
-                throw new InvalidOperationException($"Content type '{NewsContentAliases.ContentType}' was not found.");
-            }
+            IContentType newsType = await BaseContentTypeSeeder.EnsureAsync(
+                contentTypeService,
+                templateService,
+                shortStringHelper,
+                NewsContentAliases.ContentType,
+                "News",
+                "New",
+                "new");
 
             IDataType text = await GetDataTypeAsync(dataTypeService, "Textstring", Constants.PropertyEditors.Aliases.TextBox);
             IDataType textArea = await GetDataTypeAsync(dataTypeService, "Textarea", Constants.PropertyEditors.Aliases.TextArea);
             IDataType richText = await GetDataTypeAsync(dataTypeService, "Richtext editor", Constants.PropertyEditors.Aliases.RichText);
+            IDataType tags = await GetDataTypeAsync(dataTypeService, "Tags", "Umbraco.Tags");
 
             var addedProperties = false;
             void AddProperties(params (string Alias, string Name, IDataType DataType)[] properties)
@@ -82,6 +87,9 @@ public sealed class NewsSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             }
 
             AddProperties(
+                (NewsContentAliases.Title, "Title", text),
+                (NewsContentAliases.Description, "Description", textArea),
+                (NewsContentAliases.Tags, "Tags", tags),
                 (NewsContentAliases.MaterialId, "Material ID", text),
                 (NewsContentAliases.NewsSlug, "News URL slug", text),
                 (NewsContentAliases.NewsDate, "News date", text),

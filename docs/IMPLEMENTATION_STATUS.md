@@ -61,7 +61,7 @@
 - VK ClientSecret, пароль SQL и HMAC-ключ изображений убраны из отслеживаемых `appsettings.json`, `docker-compose.yml`, `.env.example` и Ansible vars.
 - Для локального запуска добавлен шаблон `appsettings.Development.example.json`; реальный файл `appsettings.Development.json` внесён в `.gitignore`.
 - Docker Compose требует значения из `.env`; Ansible получает `IGROMANIA_DB_PASSWORD`, `IGROMANIA_VK_CLIENT_SECRET`, `IGROMANIA_UMBRACO_HMAC_SECRET_KEY`, `IGROMANIA_UMBRACO_ADMIN_PASSWORD` из окружения, GitHub Actions передаёт их из secrets среды `production`.
-- Деплой выполнен на [rankings-meta.ru](https://rankings-meta.ru): workflow зелёный, production smoke — 47 проверок / 455 URL, 0 ошибок. Для чистой БД настроен Unattended Install; рабочая БД перенесена из локальной копии, поскольку базовые content types и контент в коде не создаются с нуля.
+- Деплой выполнен на [rankings-meta.ru](https://rankings-meta.ru): workflow зелёный, production smoke — 47 проверок / 455 URL, 0 ошибок. Для чистой БД настроен Unattended Install; при старте код сам создаёт отсутствующие базовые content types/шаблоны (`homePageModel`, `new`, `review`, `article`) и импортирует контент из `App_Data`, поэтому рабочая БД перенесена из локальной копии только ради уже накопленных данных. Для главной страницы на новом хосте нужно назначить домен.
 - Добавлен [README](../README.md).
 - Добавлена подборка [видео, документации и текстовых уроков](../LEARNING_RESOURCES.md) по технологиям проекта; ссылки проверены на HTTP 200.
 - Код разложен по правилу «один C#-тип — один файл»: 193 типа в 193 файлах с совпадающими именами; вложенные helper-типы (`SchemaContext`, `CommentRow`, `SitemapEntry`, `ContentKind`, Home*-aliases) вынесены в отдельные файлы.
