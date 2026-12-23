@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading.Tasks;
 using Igromania.Web.ViewModels.Home;
@@ -40,6 +41,15 @@ public partial class Program
         builder.Services.AddSingleton<GameCatalog>();
         builder.Services.AddSingleton<InfoPageCatalog>();
         builder.Services.AddMemoryCache();
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("PublicHeadlessApi", policy =>
+                policy
+                    .AllowAnyOrigin()
+                    .AllowAnyHeader()
+                    .WithMethods("GET", "OPTIONS")
+                    .WithExposedHeaders("X-Total-Count"));
+        });
         builder.Services.AddSingleton<LiveContentClient>();
         builder.Services.AddScoped<LiveMaterialViewModelFactory>();
         builder.Services.AddScoped<HeadlessContentService>();
@@ -49,6 +59,12 @@ public partial class Program
         WebApplication app = builder.Build();
 
         await app.BootUmbracoAsync();
+
+        // The public read API may be consumed from browser applications on other origins.
+        // Applying the policy through UseWhen avoids opening CORS for admin/account endpoints.
+        app.UseWhen(
+            context => context.Request.Path.StartsWithSegments("/api/headless/v1"),
+            branch => branch.UseCors("PublicHeadlessApi"));
 
         app.UseUmbraco()
             .WithMiddleware(u =>
