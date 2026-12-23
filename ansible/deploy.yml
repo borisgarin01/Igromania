@@ -161,6 +161,7 @@
           VkId__ClientSecret: "{{ vk_client_secret }}"
           VkId__CallbackPath: "{{ vk_callback_path }}"
           Umbraco__CMS__Imaging__HMACSecretKey: "{{ umbraco_hmac_secret_key }}"
+          Site__Domains__0: "{{ domain }}"
           Umbraco__CMS__Unattended__InstallUnattended: "true"
           Umbraco__CMS__Unattended__UpgradeUnattended: "true"
           Umbraco__CMS__Unattended__UnattendedUserName: "admin"

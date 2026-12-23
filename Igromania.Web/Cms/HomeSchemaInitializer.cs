@@ -61,7 +61,7 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
                 shortStringHelper);
 
             await EnsureSchemaAsync(context);
-            await SeedAsync(services, context);
+            await SeedAsync(services, context, _logger);
         }
         catch (Exception exception)
         {
@@ -466,7 +466,7 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
         return result.Result;
     }
 
-    private static async Task SeedAsync(IServiceProvider services, SchemaContext context)
+    private static async Task SeedAsync(IServiceProvider services, SchemaContext context, ILogger logger)
     {
         IContentService contentService = services.GetRequiredService<IContentService>();
         IJsonSerializer jsonSerializer = services.GetRequiredService<IJsonSerializer>();
@@ -486,6 +486,8 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             home.TemplateId = homeType.DefaultTemplateId;
             contentService.Save(home);
         }
+
+        await SiteDomainSeeder.EnsureAsync(services, home, logger);
 
         if (home.GetValue<string>(HomeContentAliases.ComponentsInitialized) == "1")
         {

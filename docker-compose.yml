@@ -17,6 +17,7 @@ services:
       VkId__ClientSecret: "${VK_CLIENT_SECRET:?Set VK_CLIENT_SECRET in .env}"
       VkId__CallbackPath: "${VK_CALLBACK_PATH:-/signin-vkid}"
       Umbraco__CMS__Imaging__HMACSecretKey: "${UMBRACO_HMAC_SECRET_KEY:?Set UMBRACO_HMAC_SECRET_KEY in .env}"
+      Site__Domains__0: "${DOMAIN:-localhost}"
     ports:
       - "8080:8080"
     volumes:
