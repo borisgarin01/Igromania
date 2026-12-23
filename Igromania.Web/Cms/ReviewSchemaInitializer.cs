@@ -18,14 +18,6 @@ using Umbraco.Extensions;
 
 namespace Igromania.Web.Cms;
 
-public sealed class ReviewSchemaComposer : IComposer
-{
-    public void Compose(IUmbracoBuilder builder)
-    {
-        builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, ReviewSchemaInitializer>();
-    }
-}
-
 public sealed class ReviewSchemaInitializer : INotificationAsyncHandler<UmbracoApplicationStartedNotification>
 {
     private readonly IServiceScopeFactory _scopeFactory;
@@ -128,7 +120,7 @@ public sealed class ReviewSchemaInitializer : INotificationAsyncHandler<UmbracoA
                 contentService,
                 contentTypeService,
                 environment,
-                LinkedContentSeeder.ContentKind.Review,
+                ContentKind.Review,
                 _logger);
         }
         catch (Exception exception)

@@ -13,12 +13,6 @@ namespace Igromania.Web.Cms;
 
 public static class LinkedContentSeeder
 {
-    public enum ContentKind
-    {
-        News,
-        Review,
-        Article
-    }
 
     public static void Seed(
         IContentService contentService,

@@ -31,40 +31,40 @@ public static class HomeContentWriter
         BlockListValue Blocks(IEnumerable<(string ElementAlias, IEnumerable<(string Alias, string Value)> Values)> blocks) =>
             CreateBlockList(contentTypeService, blocks);
 
-        Set(HomeContentAliases.Home.PageTitle, snapshot.Head.Title);
-        Set(HomeContentAliases.Home.MetaDescription, snapshot.Head.Description);
-        Set(HomeContentAliases.Home.OgTitle, snapshot.Head.OgTitle);
-        Set(HomeContentAliases.Home.OgDescription, snapshot.Head.OgDescription);
-        Set(HomeContentAliases.Home.OgImage, snapshot.Head.OgImage);
-        Set(HomeContentAliases.Home.OgUrl, snapshot.Head.OgUrl);
-        Set(HomeContentAliases.Home.OgLocale, snapshot.Head.OgLocale);
-        Set(HomeContentAliases.Home.OgSiteName, snapshot.Head.OgSiteName);
-        Set(HomeContentAliases.Home.OgType, snapshot.Head.OgType);
-        Set(HomeContentAliases.Home.CanonicalUrl, snapshot.Head.CanonicalUrl);
-        Set(HomeContentAliases.Home.ThemeColor, snapshot.Head.ThemeColor);
-        Set(HomeContentAliases.Home.AppleTitle, snapshot.Head.AppleTitle);
-        Set(HomeContentAliases.Home.Robots, snapshot.Head.Robots);
+        Set(HomePageAliases.PageTitle, snapshot.Head.Title);
+        Set(HomePageAliases.MetaDescription, snapshot.Head.Description);
+        Set(HomePageAliases.OgTitle, snapshot.Head.OgTitle);
+        Set(HomePageAliases.OgDescription, snapshot.Head.OgDescription);
+        Set(HomePageAliases.OgImage, snapshot.Head.OgImage);
+        Set(HomePageAliases.OgUrl, snapshot.Head.OgUrl);
+        Set(HomePageAliases.OgLocale, snapshot.Head.OgLocale);
+        Set(HomePageAliases.OgSiteName, snapshot.Head.OgSiteName);
+        Set(HomePageAliases.OgType, snapshot.Head.OgType);
+        Set(HomePageAliases.CanonicalUrl, snapshot.Head.CanonicalUrl);
+        Set(HomePageAliases.ThemeColor, snapshot.Head.ThemeColor);
+        Set(HomePageAliases.AppleTitle, snapshot.Head.AppleTitle);
+        Set(HomePageAliases.Robots, snapshot.Head.Robots);
 
-        Set(HomeContentAliases.Home.HeaderLogoUrl, snapshot.Header.LogoUrl);
-        Set(HomeContentAliases.Home.HeaderLogoWidth, snapshot.Header.LogoWidth.ToString());
-        Set(HomeContentAliases.Home.HeaderLogoHeight, snapshot.Header.LogoHeight.ToString());
-        Set(HomeContentAliases.Home.HeaderLogoAlt, snapshot.Header.LogoAlt);
-        SetBool(HomeContentAliases.Home.SidebarIsOpen, snapshot.Sidebar.IsOpen);
-        Set(HomeContentAliases.Home.SidebarAdUrl, snapshot.Sidebar.AdUrl);
-        Set(HomeContentAliases.Home.SidebarAdText, snapshot.Sidebar.AdText);
-        Set(HomeContentAliases.Home.SidebarAdTextColor, snapshot.Sidebar.AdTextColor);
-        Set(HomeContentAliases.Home.SidebarAdBackgroundColor, snapshot.Sidebar.AdBackgroundColor);
-        Set(HomeContentAliases.Home.TopBannerMinHeight, snapshot.Main.TopBanner.MinHeight);
+        Set(HomePageAliases.HeaderLogoUrl, snapshot.Header.LogoUrl);
+        Set(HomePageAliases.HeaderLogoWidth, snapshot.Header.LogoWidth.ToString());
+        Set(HomePageAliases.HeaderLogoHeight, snapshot.Header.LogoHeight.ToString());
+        Set(HomePageAliases.HeaderLogoAlt, snapshot.Header.LogoAlt);
+        SetBool(HomePageAliases.SidebarIsOpen, snapshot.Sidebar.IsOpen);
+        Set(HomePageAliases.SidebarAdUrl, snapshot.Sidebar.AdUrl);
+        Set(HomePageAliases.SidebarAdText, snapshot.Sidebar.AdText);
+        Set(HomePageAliases.SidebarAdTextColor, snapshot.Sidebar.AdTextColor);
+        Set(HomePageAliases.SidebarAdBackgroundColor, snapshot.Sidebar.AdBackgroundColor);
+        Set(HomePageAliases.TopBannerMinHeight, snapshot.Main.TopBanner.MinHeight);
 
-        home.SetValue(HomeContentAliases.Home.TopStories, Serialize(Blocks(snapshot.Main.TopStories.Cells.Select(cell =>
+        home.SetValue(HomePageAliases.TopStories, Serialize(Blocks(snapshot.Main.TopStories.Cells.Select(cell =>
         {
             string elementAlias = cell.Kind switch
             {
-                TopStoryCellKind.Hero => HomeContentAliases.TopStory.Hero,
-                TopStoryCellKind.ImageCard => HomeContentAliases.TopStory.ImageCard,
-                TopStoryCellKind.TextCard => HomeContentAliases.TopStory.TextCard,
-                TopStoryCellKind.MoreNews => HomeContentAliases.TopStory.MoreNews,
-                TopStoryCellKind.Advertise => HomeContentAliases.TopStory.Advertise,
+                TopStoryCellKind.Hero => HomeTopStoryAliases.Hero,
+                TopStoryCellKind.ImageCard => HomeTopStoryAliases.ImageCard,
+                TopStoryCellKind.TextCard => HomeTopStoryAliases.TextCard,
+                TopStoryCellKind.MoreNews => HomeTopStoryAliases.MoreNews,
+                TopStoryCellKind.Advertise => HomeTopStoryAliases.Advertise,
                 _ => throw new InvalidOperationException($"Unsupported top story kind '{cell.Kind}'.")
             };
             var values = new List<(string Alias, string Value)>();
@@ -94,10 +94,10 @@ public static class HomeContentWriter
             return (elementAlias, (IEnumerable<(string Alias, string Value)>)values);
         }))));
 
-        Set(HomeContentAliases.Home.CompanyNewsTitle, snapshot.Main.CompanyNews.Title);
-        Set(HomeContentAliases.Home.CompanyNewsTitleUrl, snapshot.Main.CompanyNews.TitleUrl);
-        home.SetValue(HomeContentAliases.Home.CompanyNewsSlides, Serialize(Blocks(snapshot.Main.CompanyNews.Slides.Select(slide =>
-            (HomeContentAliases.CompanyNewsSlide.Alias, (IEnumerable<(string Alias, string Value)>)new[]
+        Set(HomePageAliases.CompanyNewsTitle, snapshot.Main.CompanyNews.Title);
+        Set(HomePageAliases.CompanyNewsTitleUrl, snapshot.Main.CompanyNews.TitleUrl);
+        home.SetValue(HomePageAliases.CompanyNewsSlides, Serialize(Blocks(snapshot.Main.CompanyNews.Slides.Select(slide =>
+            (HomeCompanyNewsSlideAliases.Alias, (IEnumerable<(string Alias, string Value)>)new[]
             {
                 ("companyName", slide.CompanyName),
                 ("title", slide.Title),
@@ -109,18 +109,18 @@ public static class HomeContentWriter
                 ("categoryIsMania", slide.Category?.IsMania == true ? "1" : "0")
             })))));
 
-        Set(HomeContentAliases.Home.ReviewsTitle, snapshot.Main.Reviews.Title);
-        Set(HomeContentAliases.Home.ReviewsTitleUrl, snapshot.Main.Reviews.TitleUrl);
-        home.SetValue(HomeContentAliases.Home.ReviewsSlides, Serialize(Blocks(MapNewsCards(snapshot.Main.Reviews.Slides))));
-        Set(HomeContentAliases.Home.ArticlesTitle, snapshot.Main.Articles.Title);
-        Set(HomeContentAliases.Home.ArticlesTitleUrl, snapshot.Main.Articles.TitleUrl);
-        home.SetValue(HomeContentAliases.Home.ArticlesSlides, Serialize(Blocks(MapNewsCards(snapshot.Main.Articles.Slides))));
+        Set(HomePageAliases.ReviewsTitle, snapshot.Main.Reviews.Title);
+        Set(HomePageAliases.ReviewsTitleUrl, snapshot.Main.Reviews.TitleUrl);
+        home.SetValue(HomePageAliases.ReviewsSlides, Serialize(Blocks(MapNewsCards(snapshot.Main.Reviews.Slides))));
+        Set(HomePageAliases.ArticlesTitle, snapshot.Main.Articles.Title);
+        Set(HomePageAliases.ArticlesTitleUrl, snapshot.Main.Articles.TitleUrl);
+        home.SetValue(HomePageAliases.ArticlesSlides, Serialize(Blocks(MapNewsCards(snapshot.Main.Articles.Slides))));
 
-        Set(HomeContentAliases.Home.VideosTitle, snapshot.Main.Videos.Title);
-        Set(HomeContentAliases.Home.VideosTitleUrl, snapshot.Main.Videos.TitleUrl);
-        Set(HomeContentAliases.Home.VideosTabs, string.Join("\n", snapshot.Main.Videos.Tabs.Select(tab => tab.Text)));
-        home.SetValue(HomeContentAliases.Home.VideosSlides, Serialize(Blocks(snapshot.Main.Videos.Slides.Select(slide =>
-            (HomeContentAliases.VideoSlide.Alias, (IEnumerable<(string Alias, string Value)>)new[]
+        Set(HomePageAliases.VideosTitle, snapshot.Main.Videos.Title);
+        Set(HomePageAliases.VideosTitleUrl, snapshot.Main.Videos.TitleUrl);
+        Set(HomePageAliases.VideosTabs, string.Join("\n", snapshot.Main.Videos.Tabs.Select(tab => tab.Text)));
+        home.SetValue(HomePageAliases.VideosSlides, Serialize(Blocks(snapshot.Main.Videos.Slides.Select(slide =>
+            (HomeVideoSlideAliases.Alias, (IEnumerable<(string Alias, string Value)>)new[]
             {
                 ("title", slide.Title),
                 ("linkUrl", slide.Url),
@@ -131,32 +131,32 @@ public static class HomeContentWriter
                 ("categoryIsMania", slide.Category?.IsMania == true ? "1" : "0")
             })))));
 
-        Set(HomeContentAliases.Home.PlotsVerticalLabel, snapshot.Main.Plots.VerticalLabel);
-        Set(HomeContentAliases.Home.PlotsTitle, snapshot.Main.Plots.Title);
-        Set(HomeContentAliases.Home.PlotsImageUrl, snapshot.Main.Plots.Image?.Url);
-        Set(HomeContentAliases.Home.PlotsImageAlt, snapshot.Main.Plots.Image?.Alt);
-        Set(HomeContentAliases.Home.PlotsImageTitle, snapshot.Main.Plots.Image?.Title);
-        Set(HomeContentAliases.Home.PlotsPartnerUrl, snapshot.Main.Plots.Partner?.Url);
-        Set(HomeContentAliases.Home.PlotsPartnerLogoUrl, snapshot.Main.Plots.Partner?.LogoUrl);
-        Set(HomeContentAliases.Home.PlotsPartnerBackgroundColor, snapshot.Main.Plots.Partner?.BackgroundColor);
-        Set(HomeContentAliases.Home.PlotsFooterText, snapshot.Main.Plots.FooterText);
-        Set(HomeContentAliases.Home.PlotsFooterUrl, snapshot.Main.Plots.FooterUrl);
-        home.SetValue(HomeContentAliases.Home.PlotsLinks, Serialize(Blocks(snapshot.Main.Plots.Links.Select(link =>
-            (HomeContentAliases.PlotLink.Alias, (IEnumerable<(string Alias, string Value)>)new[]
+        Set(HomePageAliases.PlotsVerticalLabel, snapshot.Main.Plots.VerticalLabel);
+        Set(HomePageAliases.PlotsTitle, snapshot.Main.Plots.Title);
+        Set(HomePageAliases.PlotsImageUrl, snapshot.Main.Plots.Image?.Url);
+        Set(HomePageAliases.PlotsImageAlt, snapshot.Main.Plots.Image?.Alt);
+        Set(HomePageAliases.PlotsImageTitle, snapshot.Main.Plots.Image?.Title);
+        Set(HomePageAliases.PlotsPartnerUrl, snapshot.Main.Plots.Partner?.Url);
+        Set(HomePageAliases.PlotsPartnerLogoUrl, snapshot.Main.Plots.Partner?.LogoUrl);
+        Set(HomePageAliases.PlotsPartnerBackgroundColor, snapshot.Main.Plots.Partner?.BackgroundColor);
+        Set(HomePageAliases.PlotsFooterText, snapshot.Main.Plots.FooterText);
+        Set(HomePageAliases.PlotsFooterUrl, snapshot.Main.Plots.FooterUrl);
+        home.SetValue(HomePageAliases.PlotsLinks, Serialize(Blocks(snapshot.Main.Plots.Links.Select(link =>
+            (HomePlotLinkAliases.Alias, (IEnumerable<(string Alias, string Value)>)new[]
             {
                 ("title", link.Title),
                 ("linkUrl", link.Url)
             })))));
 
-        home.SetValue(HomeContentAliases.Home.Tops, Serialize(Blocks(snapshot.Main.Tops.Sections.Select(topSection =>
+        home.SetValue(HomePageAliases.Tops, Serialize(Blocks(snapshot.Main.Tops.Sections.Select(topSection =>
         {
             BlockListValue items = Blocks(topSection.Items.Select(item =>
-                (HomeContentAliases.TopItem.Alias, (IEnumerable<(string Alias, string Value)>)new[]
+                (HomeTopItemAliases.Alias, (IEnumerable<(string Alias, string Value)>)new[]
                 {
                     ("title", item.Title),
                     ("linkUrl", item.Url)
                 })));
-            return (HomeContentAliases.TopSection.Alias, (IEnumerable<(string Alias, string Value)>)new[]
+            return (HomeTopSectionAliases.Alias, (IEnumerable<(string Alias, string Value)>)new[]
             {
                 ("tag", topSection.Tag),
                 ("tagUrl", topSection.TagUrl),
@@ -169,33 +169,33 @@ public static class HomeContentWriter
         FooterLinkGroupViewModel social = snapshot.Footer.Groups.ElementAtOrDefault(0);
         FooterLinkGroupViewModel info = snapshot.Footer.Groups.ElementAtOrDefault(1);
         FooterLinkGroupViewModel contacts = snapshot.Footer.Groups.ElementAtOrDefault(2);
-        Set(HomeContentAliases.Home.FooterSocialLinksTitle, social?.Title);
-        home.SetValue(HomeContentAliases.Home.FooterSocialLinks, Serialize(Blocks(MapFooterLinks(social?.Links))));
-        Set(HomeContentAliases.Home.FooterInfoLinksTitle, info?.Title);
-        SetBool(HomeContentAliases.Home.FooterInfoLinksHideTitle, info?.TitleStyle?.Contains("opacity:0") == true);
-        home.SetValue(HomeContentAliases.Home.FooterInfoLinks, Serialize(Blocks(MapFooterLinks(info?.Links))));
-        Set(HomeContentAliases.Home.FooterContactLinksTitle, contacts?.Title);
-        home.SetValue(HomeContentAliases.Home.FooterContactLinks, Serialize(Blocks(MapFooterLinks(contacts?.Links))));
-        Set(HomeContentAliases.Home.FooterSubscribeTitle, snapshot.Footer.SubscribeTitle);
-        Set(HomeContentAliases.Home.FooterEmailPlaceholder, snapshot.Footer.EmailPlaceholder);
-        Set(HomeContentAliases.Home.FooterAboutText, snapshot.Footer.MiddleTextBlocks.ElementAtOrDefault(0));
-        Set(HomeContentAliases.Home.FooterLegalText, snapshot.Footer.MiddleTextBlocks.ElementAtOrDefault(1));
-        Set(HomeContentAliases.Home.FooterCopyrightStartYear, snapshot.Footer.CopyrightStartYear);
-        Set(HomeContentAliases.Home.FooterCopyrightEndYear, snapshot.Footer.CopyrightEndYear);
-        Set(HomeContentAliases.Home.FooterCopyrightOwner, snapshot.Footer.CopyrightOwner);
-        Set(HomeContentAliases.Home.FooterAdvertiseText, snapshot.Footer.AdvertiseText);
-        Set(HomeContentAliases.Home.FooterAdvertiseUrl, snapshot.Footer.AdvertiseUrl);
-        Set(HomeContentAliases.Home.FooterAgeLabel, snapshot.Footer.AgeLabel);
+        Set(HomePageAliases.FooterSocialLinksTitle, social?.Title);
+        home.SetValue(HomePageAliases.FooterSocialLinks, Serialize(Blocks(MapFooterLinks(social?.Links))));
+        Set(HomePageAliases.FooterInfoLinksTitle, info?.Title);
+        SetBool(HomePageAliases.FooterInfoLinksHideTitle, info?.TitleStyle?.Contains("opacity:0") == true);
+        home.SetValue(HomePageAliases.FooterInfoLinks, Serialize(Blocks(MapFooterLinks(info?.Links))));
+        Set(HomePageAliases.FooterContactLinksTitle, contacts?.Title);
+        home.SetValue(HomePageAliases.FooterContactLinks, Serialize(Blocks(MapFooterLinks(contacts?.Links))));
+        Set(HomePageAliases.FooterSubscribeTitle, snapshot.Footer.SubscribeTitle);
+        Set(HomePageAliases.FooterEmailPlaceholder, snapshot.Footer.EmailPlaceholder);
+        Set(HomePageAliases.FooterAboutText, snapshot.Footer.MiddleTextBlocks.ElementAtOrDefault(0));
+        Set(HomePageAliases.FooterLegalText, snapshot.Footer.MiddleTextBlocks.ElementAtOrDefault(1));
+        Set(HomePageAliases.FooterCopyrightStartYear, snapshot.Footer.CopyrightStartYear);
+        Set(HomePageAliases.FooterCopyrightEndYear, snapshot.Footer.CopyrightEndYear);
+        Set(HomePageAliases.FooterCopyrightOwner, snapshot.Footer.CopyrightOwner);
+        Set(HomePageAliases.FooterAdvertiseText, snapshot.Footer.AdvertiseText);
+        Set(HomePageAliases.FooterAdvertiseUrl, snapshot.Footer.AdvertiseUrl);
+        Set(HomePageAliases.FooterAgeLabel, snapshot.Footer.AgeLabel);
 
-        home.SetValue(HomeContentAliases.Home.MobileNavItems, Serialize(Blocks(snapshot.MobileNavigation.Items.Select(item =>
+        home.SetValue(HomePageAliases.MobileNavItems, Serialize(Blocks(snapshot.MobileNavigation.Items.Select(item =>
         {
             BlockListValue children = Blocks(item.Children.Select(child =>
-                (HomeContentAliases.MobileNavChild.Alias, (IEnumerable<(string Alias, string Value)>)new[]
+                (HomeMobileNavChildAliases.Alias, (IEnumerable<(string Alias, string Value)>)new[]
                 {
                     ("text", child.Text),
                     ("linkUrl", child.Url)
                 })));
-            return (HomeContentAliases.MobileNavItem.Alias, (IEnumerable<(string Alias, string Value)>)new[]
+            return (HomeMobileNavItemAliases.Alias, (IEnumerable<(string Alias, string Value)>)new[]
             {
                 ("text", item.Text),
                 ("linkUrl", item.Url),
@@ -209,7 +209,7 @@ public static class HomeContentWriter
     private static IEnumerable<(string ElementAlias, IEnumerable<(string Alias, string Value)> Values)> MapNewsCards(
         IEnumerable<NewsCardSlideViewModel> slides) =>
         slides.Select(slide =>
-            (HomeContentAliases.NewsCardSlide.Alias, (IEnumerable<(string Alias, string Value)>)new[]
+            (HomeNewsCardSlideAliases.Alias, (IEnumerable<(string Alias, string Value)>)new[]
             {
                 ("title", slide.Title),
                 ("linkUrl", slide.Url),
@@ -225,7 +225,7 @@ public static class HomeContentWriter
     private static IEnumerable<(string ElementAlias, IEnumerable<(string Alias, string Value)> Values)> MapFooterLinks(
         IEnumerable<FooterLinkViewModel> links) =>
         (links ?? Enumerable.Empty<FooterLinkViewModel>()).Select(link =>
-            (HomeContentAliases.FooterLink.Alias, (IEnumerable<(string Alias, string Value)>)new[]
+            (HomeFooterLinkAliases.Alias, (IEnumerable<(string Alias, string Value)>)new[]
             {
                 ("text", link.Text),
                 ("linkUrl", link.Url),

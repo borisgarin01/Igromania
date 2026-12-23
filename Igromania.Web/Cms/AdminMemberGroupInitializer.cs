@@ -12,14 +12,6 @@ using Umbraco.Cms.Core.Services;
 
 namespace Igromania.Web.Cms;
 
-public sealed class AdminMemberGroupComposer : IComposer
-{
-    public void Compose(IUmbracoBuilder builder)
-    {
-        builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, AdminMemberGroupInitializer>();
-    }
-}
-
 public sealed class AdminMemberGroupInitializer : INotificationAsyncHandler<UmbracoApplicationStartedNotification>
 {
     private readonly IServiceScopeFactory _scopeFactory;

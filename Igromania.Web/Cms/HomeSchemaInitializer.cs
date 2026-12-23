@@ -22,14 +22,6 @@ using Umbraco.Extensions;
 
 namespace Igromania.Web.Cms;
 
-public sealed class HomeSchemaComposer : IComposer
-{
-    public void Compose(IUmbracoBuilder builder)
-    {
-        builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, HomeSchemaInitializer>();
-    }
-}
-
 public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApplicationStartedNotification>
 {
     private readonly IServiceScopeFactory _scopeFactory;
@@ -64,13 +56,6 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
         }
     }
 
-    private sealed record SchemaContext(
-        IContentTypeService ContentTypeService,
-        IDataTypeService DataTypeService,
-        PropertyEditorCollection PropertyEditors,
-        IConfigurationEditorJsonSerializer ConfigurationSerializer,
-        IShortStringHelper ShortStringHelper);
-
     private static async Task EnsureSchemaAsync(SchemaContext context)
     {
         IDataType text = await GetBuiltInDataTypeAsync(context, "Textstring", Constants.PropertyEditors.Aliases.TextBox);
@@ -78,7 +63,7 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
         IDataType trueFalse = await GetBuiltInDataTypeAsync(context, "True/false", "Umbraco.TrueFalse");
         IDataType richText = await GetBuiltInDataTypeAsync(context, "Richtext editor", Constants.PropertyEditors.Aliases.RichText);
 
-        IContentType hero = await EnsureElementTypeAsync(context, HomeContentAliases.TopStory.Hero, "Home top story: hero", new[]
+        IContentType hero = await EnsureElementTypeAsync(context, HomeTopStoryAliases.Hero, "Home top story: hero", new[]
         {
             ("title", "Title", text),
             ("linkUrl", "Link URL", text),
@@ -88,7 +73,7 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ("categoryUrl", "Category URL", text),
             ("categoryIsMania", "Category uses isMania class", trueFalse)
         });
-        IContentType imageCard = await EnsureElementTypeAsync(context, HomeContentAliases.TopStory.ImageCard, "Home top story: image card", new[]
+        IContentType imageCard = await EnsureElementTypeAsync(context, HomeTopStoryAliases.ImageCard, "Home top story: image card", new[]
         {
             ("title", "Title", text),
             ("linkUrl", "Link URL", text),
@@ -98,7 +83,7 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ("categoryUrl", "Category URL", text),
             ("categoryIsMania", "Category uses isMania class", trueFalse)
         });
-        IContentType textCard = await EnsureElementTypeAsync(context, HomeContentAliases.TopStory.TextCard, "Home top story: text card", new[]
+        IContentType textCard = await EnsureElementTypeAsync(context, HomeTopStoryAliases.TextCard, "Home top story: text card", new[]
         {
             ("title", "Title", text),
             ("linkUrl", "Link URL", text),
@@ -107,22 +92,22 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ("categoryUrl", "Category URL", text),
             ("categoryIsMania", "Category uses isMania class", trueFalse)
         });
-        IContentType moreNews = await EnsureElementTypeAsync(context, HomeContentAliases.TopStory.MoreNews, "Home top story: more news", new[]
+        IContentType moreNews = await EnsureElementTypeAsync(context, HomeTopStoryAliases.MoreNews, "Home top story: more news", new[]
         {
             ("ageLabel", "Age label", text),
             ("actionText", "Action text", text),
             ("actionUrl", "Action URL", text)
         });
-        IContentType advertise = await EnsureElementTypeAsync(context, HomeContentAliases.TopStory.Advertise, "Home top story: advertise", new[]
+        IContentType advertise = await EnsureElementTypeAsync(context, HomeTopStoryAliases.Advertise, "Home top story: advertise", new[]
         {
             ("actionText", "Action text", text),
             ("actionUrl", "Action URL", text)
         });
 
-        IDataType topStories = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.TopStories,
+        IDataType topStories = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.TopStories,
             new[] { hero, imageCard, textCard, moreNews, advertise });
 
-        IContentType companySlide = await EnsureElementTypeAsync(context, HomeContentAliases.CompanyNewsSlide.Alias, "Home company news slide", new[]
+        IContentType companySlide = await EnsureElementTypeAsync(context, HomeCompanyNewsSlideAliases.Alias, "Home company news slide", new[]
         {
             ("companyName", "Company name", text),
             ("title", "Title", text),
@@ -133,9 +118,9 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ("categoryUrl", "Category URL", text),
             ("categoryIsMania", "Category uses isMania class", trueFalse)
         });
-        IDataType companySlides = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.CompanyNewsSlides, new[] { companySlide });
+        IDataType companySlides = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.CompanyNewsSlides, new[] { companySlide });
 
-        IContentType newsSlide = await EnsureElementTypeAsync(context, HomeContentAliases.NewsCardSlide.Alias, "Home news card slide", new[]
+        IContentType newsSlide = await EnsureElementTypeAsync(context, HomeNewsCardSlideAliases.Alias, "Home news card slide", new[]
         {
             ("title", "Title", text),
             ("linkUrl", "Link URL", text),
@@ -147,9 +132,9 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ("categoryUrl", "Category URL", text),
             ("categoryIsMania", "Category uses isMania class", trueFalse)
         });
-        IDataType newsSlides = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.NewsCardSlides, new[] { newsSlide });
+        IDataType newsSlides = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.NewsCardSlides, new[] { newsSlide });
 
-        IContentType videoSlide = await EnsureElementTypeAsync(context, HomeContentAliases.VideoSlide.Alias, "Home video slide", new[]
+        IContentType videoSlide = await EnsureElementTypeAsync(context, HomeVideoSlideAliases.Alias, "Home video slide", new[]
         {
             ("title", "Title", text),
             ("linkUrl", "Link URL", text),
@@ -159,22 +144,22 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ("categoryUrl", "Category URL", text),
             ("categoryIsMania", "Category uses isMania class", trueFalse)
         });
-        IDataType videoSlides = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.VideoSlides, new[] { videoSlide });
+        IDataType videoSlides = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.VideoSlides, new[] { videoSlide });
 
-        IContentType plotLink = await EnsureElementTypeAsync(context, HomeContentAliases.PlotLink.Alias, "Home plot link", new[]
+        IContentType plotLink = await EnsureElementTypeAsync(context, HomePlotLinkAliases.Alias, "Home plot link", new[]
         {
             ("title", "Title", text),
             ("linkUrl", "Link URL", text)
         });
-        IDataType plotLinks = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.PlotLinks, new[] { plotLink });
+        IDataType plotLinks = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.PlotLinks, new[] { plotLink });
 
-        IContentType topItem = await EnsureElementTypeAsync(context, HomeContentAliases.TopItem.Alias, "Home top item", new[]
+        IContentType topItem = await EnsureElementTypeAsync(context, HomeTopItemAliases.Alias, "Home top item", new[]
         {
             ("title", "Title", text),
             ("linkUrl", "Link URL", text)
         });
-        IDataType topItems = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.TopItems, new[] { topItem });
-        IContentType topSection = await EnsureElementTypeAsync(context, HomeContentAliases.TopSection.Alias, "Home top section", new[]
+        IDataType topItems = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.TopItems, new[] { topItem });
+        IContentType topSection = await EnsureElementTypeAsync(context, HomeTopSectionAliases.Alias, "Home top section", new[]
         {
             ("tag", "Tag", text),
             ("tagUrl", "Tag URL", text),
@@ -182,9 +167,9 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ("footerUrl", "Footer URL", text),
             ("items", "Items", topItems)
         });
-        IDataType topSections = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.TopSections, new[] { topSection });
+        IDataType topSections = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.TopSections, new[] { topSection });
 
-        IContentType footerLink = await EnsureElementTypeAsync(context, HomeContentAliases.FooterLink.Alias, "Home footer link", new[]
+        IContentType footerLink = await EnsureElementTypeAsync(context, HomeFooterLinkAliases.Alias, "Home footer link", new[]
         {
             ("text", "Text", text),
             ("linkUrl", "Link URL", text),
@@ -192,15 +177,15 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ("prefix", "Prefix", text),
             ("isDesktopHidden", "Hidden on desktop", trueFalse)
         });
-        IDataType footerLinks = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.FooterLinks, new[] { footerLink });
+        IDataType footerLinks = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.FooterLinks, new[] { footerLink });
 
-        IContentType mobileNavChild = await EnsureElementTypeAsync(context, HomeContentAliases.MobileNavChild.Alias, "Home mobile navigation child", new[]
+        IContentType mobileNavChild = await EnsureElementTypeAsync(context, HomeMobileNavChildAliases.Alias, "Home mobile navigation child", new[]
         {
             ("text", "Text", text),
             ("linkUrl", "Link URL", text)
         });
-        IDataType mobileNavChildren = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.MobileNavChildren, new[] { mobileNavChild });
-        IContentType mobileNavItem = await EnsureElementTypeAsync(context, HomeContentAliases.MobileNavItem.Alias, "Home mobile navigation item", new[]
+        IDataType mobileNavChildren = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.MobileNavChildren, new[] { mobileNavChild });
+        IContentType mobileNavItem = await EnsureElementTypeAsync(context, HomeMobileNavItemAliases.Alias, "Home mobile navigation item", new[]
         {
             ("text", "Text", text),
             ("linkUrl", "Link URL", text),
@@ -208,7 +193,7 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ("hasChevron", "Show chevron", trueFalse),
             ("children", "Children", mobileNavChildren)
         });
-        IDataType mobileNavItems = await EnsureBlockListDataTypeAsync(context, HomeContentAliases.DataTypes.MobileNavItems, new[] { mobileNavItem });
+        IDataType mobileNavItems = await EnsureBlockListDataTypeAsync(context, HomeDataTypesAliases.MobileNavItems, new[] { mobileNavItem });
 
         IDataType textBox = text;
         IDataType textAreaBox = textArea;
@@ -492,7 +477,6 @@ public sealed class HomeSchemaInitializer : INotificationAsyncHandler<UmbracoApp
             ?? throw new InvalidOperationException($"Could not read '{dataPath}'.");
 
         HomeContentWriter.Apply(snapshot, home, context.ContentTypeService, jsonSerializer);
-
 
         home.SetValue(HomeContentAliases.ComponentsInitialized, "1");
 

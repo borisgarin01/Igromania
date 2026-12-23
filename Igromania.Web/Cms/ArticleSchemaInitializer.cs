@@ -16,14 +16,6 @@ using Umbraco.Cms.Core.Strings;
 
 namespace Igromania.Web.Cms;
 
-public sealed class ArticleSchemaComposer : IComposer
-{
-    public void Compose(IUmbracoBuilder builder)
-    {
-        builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, ArticleSchemaInitializer>();
-    }
-}
-
 public sealed class ArticleSchemaInitializer : INotificationAsyncHandler<UmbracoApplicationStartedNotification>
 {
     private readonly IServiceScopeFactory _scopeFactory;
@@ -125,7 +117,7 @@ public sealed class ArticleSchemaInitializer : INotificationAsyncHandler<Umbraco
                 contentService,
                 contentTypeService,
                 environment,
-                LinkedContentSeeder.ContentKind.Article,
+                ContentKind.Article,
                 _logger);
         }
         catch (Exception exception)

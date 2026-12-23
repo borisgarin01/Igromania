@@ -19,14 +19,6 @@ using Umbraco.Extensions;
 
 namespace Igromania.Web.Cms;
 
-public sealed class NewsSchemaComposer : IComposer
-{
-    public void Compose(IUmbracoBuilder builder)
-    {
-        builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, NewsSchemaInitializer>();
-    }
-}
-
 public sealed class NewsSchemaInitializer : INotificationAsyncHandler<UmbracoApplicationStartedNotification>
 {
     private readonly IServiceScopeFactory _scopeFactory;
@@ -117,7 +109,7 @@ public sealed class NewsSchemaInitializer : INotificationAsyncHandler<UmbracoApp
                 contentService,
                 contentTypeService,
                 environment,
-                LinkedContentSeeder.ContentKind.News,
+                ContentKind.News,
                 _logger);
         }
         catch (Exception exception)

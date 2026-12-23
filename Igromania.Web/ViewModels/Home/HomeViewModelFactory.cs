@@ -115,19 +115,19 @@ public sealed class HomeViewModelFactory
         HeadViewModel fallback = model.Head;
         model.Head = new HeadViewModel
         {
-            Title = Text(content, HomeContentAliases.Home.PageTitle, fallback.Title),
-            Description = Text(content, HomeContentAliases.Home.MetaDescription, fallback.Description),
-            OgTitle = Text(content, HomeContentAliases.Home.OgTitle, fallback.OgTitle),
-            OgDescription = Text(content, HomeContentAliases.Home.OgDescription, fallback.OgDescription),
-            OgImage = Text(content, HomeContentAliases.Home.OgImage, fallback.OgImage),
-            OgUrl = Text(content, HomeContentAliases.Home.OgUrl, fallback.OgUrl),
-            OgLocale = Text(content, HomeContentAliases.Home.OgLocale, fallback.OgLocale),
-            OgSiteName = Text(content, HomeContentAliases.Home.OgSiteName, fallback.OgSiteName),
-            OgType = Text(content, HomeContentAliases.Home.OgType, fallback.OgType),
-            CanonicalUrl = Text(content, HomeContentAliases.Home.CanonicalUrl, fallback.CanonicalUrl),
-            ThemeColor = Text(content, HomeContentAliases.Home.ThemeColor, fallback.ThemeColor),
-            AppleTitle = Text(content, HomeContentAliases.Home.AppleTitle, fallback.AppleTitle),
-            Robots = Text(content, HomeContentAliases.Home.Robots, fallback.Robots)
+            Title = Text(content, HomePageAliases.PageTitle, fallback.Title),
+            Description = Text(content, HomePageAliases.MetaDescription, fallback.Description),
+            OgTitle = Text(content, HomePageAliases.OgTitle, fallback.OgTitle),
+            OgDescription = Text(content, HomePageAliases.OgDescription, fallback.OgDescription),
+            OgImage = Text(content, HomePageAliases.OgImage, fallback.OgImage),
+            OgUrl = Text(content, HomePageAliases.OgUrl, fallback.OgUrl),
+            OgLocale = Text(content, HomePageAliases.OgLocale, fallback.OgLocale),
+            OgSiteName = Text(content, HomePageAliases.OgSiteName, fallback.OgSiteName),
+            OgType = Text(content, HomePageAliases.OgType, fallback.OgType),
+            CanonicalUrl = Text(content, HomePageAliases.CanonicalUrl, fallback.CanonicalUrl),
+            ThemeColor = Text(content, HomePageAliases.ThemeColor, fallback.ThemeColor),
+            AppleTitle = Text(content, HomePageAliases.AppleTitle, fallback.AppleTitle),
+            Robots = Text(content, HomePageAliases.Robots, fallback.Robots)
         };
     }
 
@@ -136,10 +136,10 @@ public sealed class HomeViewModelFactory
         HeaderViewModel fallback = model.Header;
         model.Header = new HeaderViewModel
         {
-            LogoUrl = Text(content, HomeContentAliases.Home.HeaderLogoUrl, fallback.LogoUrl),
-            LogoWidth = Int(content, HomeContentAliases.Home.HeaderLogoWidth, fallback.LogoWidth),
-            LogoHeight = Int(content, HomeContentAliases.Home.HeaderLogoHeight, fallback.LogoHeight),
-            LogoAlt = Text(content, HomeContentAliases.Home.HeaderLogoAlt, fallback.LogoAlt)
+            LogoUrl = Text(content, HomePageAliases.HeaderLogoUrl, fallback.LogoUrl),
+            LogoWidth = Int(content, HomePageAliases.HeaderLogoWidth, fallback.LogoWidth),
+            LogoHeight = Int(content, HomePageAliases.HeaderLogoHeight, fallback.LogoHeight),
+            LogoAlt = Text(content, HomePageAliases.HeaderLogoAlt, fallback.LogoAlt)
         };
     }
 
@@ -148,11 +148,11 @@ public sealed class HomeViewModelFactory
         SidebarViewModel fallback = model.Sidebar;
         model.Sidebar = new SidebarViewModel
         {
-            IsOpen = Bool(content, HomeContentAliases.Home.SidebarIsOpen, fallback.IsOpen),
-            AdUrl = Text(content, HomeContentAliases.Home.SidebarAdUrl, fallback.AdUrl),
-            AdText = Text(content, HomeContentAliases.Home.SidebarAdText, fallback.AdText),
-            AdTextColor = Text(content, HomeContentAliases.Home.SidebarAdTextColor, fallback.AdTextColor),
-            AdBackgroundColor = Text(content, HomeContentAliases.Home.SidebarAdBackgroundColor, fallback.AdBackgroundColor)
+            IsOpen = Bool(content, HomePageAliases.SidebarIsOpen, fallback.IsOpen),
+            AdUrl = Text(content, HomePageAliases.SidebarAdUrl, fallback.AdUrl),
+            AdText = Text(content, HomePageAliases.SidebarAdText, fallback.AdText),
+            AdTextColor = Text(content, HomePageAliases.SidebarAdTextColor, fallback.AdTextColor),
+            AdBackgroundColor = Text(content, HomePageAliases.SidebarAdBackgroundColor, fallback.AdBackgroundColor)
         };
     }
 
@@ -160,13 +160,13 @@ public sealed class HomeViewModelFactory
     {
         model.Main.TopBanner.MinHeight = Text(
             content,
-            HomeContentAliases.Home.TopBannerMinHeight,
+            HomePageAliases.TopBannerMinHeight,
             model.Main.TopBanner.MinHeight);
     }
 
     private void MapTopStories(HomeViewModel model, IPublishedElement content)
     {
-        var blocks = Blocks(content, HomeContentAliases.Home.TopStories).ToList();
+        var blocks = Blocks(content, HomePageAliases.TopStories).ToList();
         if (blocks.Count == 0)
         {
             return;
@@ -188,48 +188,48 @@ public sealed class HomeViewModelFactory
     private TopStoryCellViewModel MapTopStoryCell(IPublishedElement content)
     {
         string alias = content.ContentType.Alias;
-        if (alias is HomeContentAliases.TopStory.Hero or HomeContentAliases.TopStory.ImageCard)
+        if (alias is HomeTopStoryAliases.Hero or HomeTopStoryAliases.ImageCard)
         {
             return new TopStoryCellViewModel
             {
-                Kind = alias == HomeContentAliases.TopStory.Hero ? TopStoryCellKind.Hero : TopStoryCellKind.ImageCard,
-                Url = Text(content, HomeContentAliases.TopStory.LinkUrl, null),
-                Title = Text(content, HomeContentAliases.TopStory.Title, null),
-                Image = Image(content, HomeContentAliases.TopStory.ImageUrl, HomeContentAliases.TopStory.ImageAlt),
-                Category = Category(content, HomeContentAliases.TopStory.CategoryText, HomeContentAliases.TopStory.CategoryUrl, HomeContentAliases.TopStory.CategoryIsMania)
+                Kind = alias == HomeTopStoryAliases.Hero ? TopStoryCellKind.Hero : TopStoryCellKind.ImageCard,
+                Url = Text(content, HomeTopStoryAliases.LinkUrl, null),
+                Title = Text(content, HomeTopStoryAliases.Title, null),
+                Image = Image(content, HomeTopStoryAliases.ImageUrl, HomeTopStoryAliases.ImageAlt),
+                Category = Category(content, HomeTopStoryAliases.CategoryText, HomeTopStoryAliases.CategoryUrl, HomeTopStoryAliases.CategoryIsMania)
             };
         }
 
-        if (alias == HomeContentAliases.TopStory.TextCard)
+        if (alias == HomeTopStoryAliases.TextCard)
         {
             return new TopStoryCellViewModel
             {
                 Kind = TopStoryCellKind.TextCard,
-                Url = Text(content, HomeContentAliases.TopStory.LinkUrl, null),
-                Title = Text(content, HomeContentAliases.TopStory.Title, null),
-                Excerpt = Text(content, HomeContentAliases.TopStory.Excerpt, null),
-                Category = Category(content, HomeContentAliases.TopStory.CategoryText, HomeContentAliases.TopStory.CategoryUrl, HomeContentAliases.TopStory.CategoryIsMania)
+                Url = Text(content, HomeTopStoryAliases.LinkUrl, null),
+                Title = Text(content, HomeTopStoryAliases.Title, null),
+                Excerpt = Text(content, HomeTopStoryAliases.Excerpt, null),
+                Category = Category(content, HomeTopStoryAliases.CategoryText, HomeTopStoryAliases.CategoryUrl, HomeTopStoryAliases.CategoryIsMania)
             };
         }
 
-        if (alias == HomeContentAliases.TopStory.MoreNews)
+        if (alias == HomeTopStoryAliases.MoreNews)
         {
             return new TopStoryCellViewModel
             {
                 Kind = TopStoryCellKind.MoreNews,
-                AgeLabel = Text(content, HomeContentAliases.TopStory.AgeLabel, null),
-                ActionText = Text(content, HomeContentAliases.TopStory.ActionText, null),
-                ActionUrl = Text(content, HomeContentAliases.TopStory.ActionUrl, null)
+                AgeLabel = Text(content, HomeTopStoryAliases.AgeLabel, null),
+                ActionText = Text(content, HomeTopStoryAliases.ActionText, null),
+                ActionUrl = Text(content, HomeTopStoryAliases.ActionUrl, null)
             };
         }
 
-        if (alias == HomeContentAliases.TopStory.Advertise)
+        if (alias == HomeTopStoryAliases.Advertise)
         {
             return new TopStoryCellViewModel
             {
                 Kind = TopStoryCellKind.Advertise,
-                ActionText = Text(content, HomeContentAliases.TopStory.ActionText, null),
-                ActionUrl = Text(content, HomeContentAliases.TopStory.ActionUrl, null)
+                ActionText = Text(content, HomeTopStoryAliases.ActionText, null),
+                ActionUrl = Text(content, HomeTopStoryAliases.ActionUrl, null)
             };
         }
 
@@ -238,9 +238,9 @@ public sealed class HomeViewModelFactory
 
     private void MapCarousels(HomeViewModel model, IPublishedElement content)
     {
-        model.Main.CompanyNews.Title = Text(content, HomeContentAliases.Home.CompanyNewsTitle, model.Main.CompanyNews.Title);
-        model.Main.CompanyNews.TitleUrl = Text(content, HomeContentAliases.Home.CompanyNewsTitleUrl, model.Main.CompanyNews.TitleUrl);
-        var companySlides = Blocks(content, HomeContentAliases.Home.CompanyNewsSlides).ToList();
+        model.Main.CompanyNews.Title = Text(content, HomePageAliases.CompanyNewsTitle, model.Main.CompanyNews.Title);
+        model.Main.CompanyNews.TitleUrl = Text(content, HomePageAliases.CompanyNewsTitleUrl, model.Main.CompanyNews.TitleUrl);
+        var companySlides = Blocks(content, HomePageAliases.CompanyNewsSlides).ToList();
         if (companySlides.Count > 0)
         {
             model.Main.CompanyNews.Slides = companySlides.Select(block =>
@@ -248,34 +248,34 @@ public sealed class HomeViewModelFactory
                 IPublishedElement item = block.Content;
                 return new CompanyNewsSlideViewModel
                 {
-                    CompanyName = Text(item, HomeContentAliases.CompanyNewsSlide.CompanyName, null),
-                    Title = Text(item, HomeContentAliases.CompanyNewsSlide.Title, null),
-                    Url = Text(item, HomeContentAliases.CompanyNewsSlide.LinkUrl, null),
-                    Image = Image(item, HomeContentAliases.CompanyNewsSlide.ImageUrl, HomeContentAliases.CompanyNewsSlide.ImageAlt),
-                    Category = Category(item, HomeContentAliases.CompanyNewsSlide.CategoryText, HomeContentAliases.CompanyNewsSlide.CategoryUrl, HomeContentAliases.CompanyNewsSlide.CategoryIsMania)
+                    CompanyName = Text(item, HomeCompanyNewsSlideAliases.CompanyName, null),
+                    Title = Text(item, HomeCompanyNewsSlideAliases.Title, null),
+                    Url = Text(item, HomeCompanyNewsSlideAliases.LinkUrl, null),
+                    Image = Image(item, HomeCompanyNewsSlideAliases.ImageUrl, HomeCompanyNewsSlideAliases.ImageAlt),
+                    Category = Category(item, HomeCompanyNewsSlideAliases.CategoryText, HomeCompanyNewsSlideAliases.CategoryUrl, HomeCompanyNewsSlideAliases.CategoryIsMania)
                 };
             }).ToList();
         }
 
-        model.Main.Reviews.Title = Text(content, HomeContentAliases.Home.ReviewsTitle, model.Main.Reviews.Title);
-        model.Main.Reviews.TitleUrl = Text(content, HomeContentAliases.Home.ReviewsTitleUrl, model.Main.Reviews.TitleUrl);
-        var reviewSlides = Blocks(content, HomeContentAliases.Home.ReviewsSlides).ToList();
+        model.Main.Reviews.Title = Text(content, HomePageAliases.ReviewsTitle, model.Main.Reviews.Title);
+        model.Main.Reviews.TitleUrl = Text(content, HomePageAliases.ReviewsTitleUrl, model.Main.Reviews.TitleUrl);
+        var reviewSlides = Blocks(content, HomePageAliases.ReviewsSlides).ToList();
         if (reviewSlides.Count > 0)
         {
             model.Main.Reviews.Slides = reviewSlides.Select(block => MapNewsCard(block.Content)).ToList();
         }
 
-        model.Main.Articles.Title = Text(content, HomeContentAliases.Home.ArticlesTitle, model.Main.Articles.Title);
-        model.Main.Articles.TitleUrl = Text(content, HomeContentAliases.Home.ArticlesTitleUrl, model.Main.Articles.TitleUrl);
-        var articleSlides = Blocks(content, HomeContentAliases.Home.ArticlesSlides).ToList();
+        model.Main.Articles.Title = Text(content, HomePageAliases.ArticlesTitle, model.Main.Articles.Title);
+        model.Main.Articles.TitleUrl = Text(content, HomePageAliases.ArticlesTitleUrl, model.Main.Articles.TitleUrl);
+        var articleSlides = Blocks(content, HomePageAliases.ArticlesSlides).ToList();
         if (articleSlides.Count > 0)
         {
             model.Main.Articles.Slides = articleSlides.Select(block => MapNewsCard(block.Content)).ToList();
         }
 
-        model.Main.Videos.Title = Text(content, HomeContentAliases.Home.VideosTitle, model.Main.Videos.Title);
-        model.Main.Videos.TitleUrl = Text(content, HomeContentAliases.Home.VideosTitleUrl, model.Main.Videos.TitleUrl);
-        string tabs = Text(content, HomeContentAliases.Home.VideosTabs, null);
+        model.Main.Videos.Title = Text(content, HomePageAliases.VideosTitle, model.Main.Videos.Title);
+        model.Main.Videos.TitleUrl = Text(content, HomePageAliases.VideosTitleUrl, model.Main.Videos.TitleUrl);
+        string tabs = Text(content, HomePageAliases.VideosTabs, null);
         if (string.IsNullOrWhiteSpace(tabs) is false)
         {
             model.Main.Videos.Tabs = tabs
@@ -284,7 +284,7 @@ public sealed class HomeViewModelFactory
                 .ToList();
         }
 
-        var videoSlides = Blocks(content, HomeContentAliases.Home.VideosSlides).ToList();
+        var videoSlides = Blocks(content, HomePageAliases.VideosSlides).ToList();
         if (videoSlides.Count > 0)
         {
             model.Main.Videos.Slides = videoSlides.Select(block =>
@@ -292,10 +292,10 @@ public sealed class HomeViewModelFactory
                 IPublishedElement item = block.Content;
                 return new VideoSlideViewModel
                 {
-                    Title = Text(item, HomeContentAliases.VideoSlide.Title, null),
-                    Url = Text(item, HomeContentAliases.VideoSlide.LinkUrl, null),
-                    Image = Image(item, HomeContentAliases.VideoSlide.ImageUrl, HomeContentAliases.VideoSlide.ImageAlt),
-                    Category = Category(item, HomeContentAliases.VideoSlide.CategoryText, HomeContentAliases.VideoSlide.CategoryUrl, HomeContentAliases.VideoSlide.CategoryIsMania),
+                    Title = Text(item, HomeVideoSlideAliases.Title, null),
+                    Url = Text(item, HomeVideoSlideAliases.LinkUrl, null),
+                    Image = Image(item, HomeVideoSlideAliases.ImageUrl, HomeVideoSlideAliases.ImageAlt),
+                    Category = Category(item, HomeVideoSlideAliases.CategoryText, HomeVideoSlideAliases.CategoryUrl, HomeVideoSlideAliases.CategoryIsMania),
                     SlideCssClass = "swiper-slide knb-widget--rotate-item HomePageSections_videoCard__LmhT8 knb-widget--rotate-item--auto"
                 };
             }).ToList();
@@ -304,29 +304,29 @@ public sealed class HomeViewModelFactory
 
     private NewsCardSlideViewModel MapNewsCard(IPublishedElement content) => new()
     {
-        Title = Text(content, HomeContentAliases.NewsCardSlide.Title, null),
-        Url = Text(content, HomeContentAliases.NewsCardSlide.LinkUrl, null),
-        Image = Image(content, HomeContentAliases.NewsCardSlide.ImageUrl, HomeContentAliases.NewsCardSlide.ImageAlt),
-        Rating = Text(content, HomeContentAliases.NewsCardSlide.Rating, null),
-        RatingBackgroundColor = Text(content, HomeContentAliases.NewsCardSlide.RatingColor, null),
-        Category = Category(content, HomeContentAliases.NewsCardSlide.CategoryText, HomeContentAliases.NewsCardSlide.CategoryUrl, HomeContentAliases.NewsCardSlide.CategoryIsMania)
+        Title = Text(content, HomeNewsCardSlideAliases.Title, null),
+        Url = Text(content, HomeNewsCardSlideAliases.LinkUrl, null),
+        Image = Image(content, HomeNewsCardSlideAliases.ImageUrl, HomeNewsCardSlideAliases.ImageAlt),
+        Rating = Text(content, HomeNewsCardSlideAliases.Rating, null),
+        RatingBackgroundColor = Text(content, HomeNewsCardSlideAliases.RatingColor, null),
+        Category = Category(content, HomeNewsCardSlideAliases.CategoryText, HomeNewsCardSlideAliases.CategoryUrl, HomeNewsCardSlideAliases.CategoryIsMania)
     };
 
     private void MapPlots(HomeViewModel model, IPublishedElement content)
     {
         PlotsViewModel fallback = model.Main.Plots;
-        string partnerUrl = Text(content, HomeContentAliases.Home.PlotsPartnerUrl, fallback.Partner?.Url);
-        string partnerLogoUrl = Text(content, HomeContentAliases.Home.PlotsPartnerLogoUrl, fallback.Partner?.LogoUrl);
-        string partnerBackgroundColor = Text(content, HomeContentAliases.Home.PlotsPartnerBackgroundColor, fallback.Partner?.BackgroundColor);
+        string partnerUrl = Text(content, HomePageAliases.PlotsPartnerUrl, fallback.Partner?.Url);
+        string partnerLogoUrl = Text(content, HomePageAliases.PlotsPartnerLogoUrl, fallback.Partner?.LogoUrl);
+        string partnerBackgroundColor = Text(content, HomePageAliases.PlotsPartnerBackgroundColor, fallback.Partner?.BackgroundColor);
         model.Main.Plots = new PlotsViewModel
         {
-            VerticalLabel = Text(content, HomeContentAliases.Home.PlotsVerticalLabel, fallback.VerticalLabel),
-            Title = Text(content, HomeContentAliases.Home.PlotsTitle, fallback.Title),
+            VerticalLabel = Text(content, HomePageAliases.PlotsVerticalLabel, fallback.VerticalLabel),
+            Title = Text(content, HomePageAliases.PlotsTitle, fallback.Title),
             Image = new ImageViewModel
             {
-                Url = Text(content, HomeContentAliases.Home.PlotsImageUrl, fallback.Image?.Url),
-                Alt = Text(content, HomeContentAliases.Home.PlotsImageAlt, fallback.Image?.Alt),
-                Title = Text(content, HomeContentAliases.Home.PlotsImageTitle, fallback.Image?.Title)
+                Url = Text(content, HomePageAliases.PlotsImageUrl, fallback.Image?.Url),
+                Alt = Text(content, HomePageAliases.PlotsImageAlt, fallback.Image?.Alt),
+                Title = Text(content, HomePageAliases.PlotsImageTitle, fallback.Image?.Title)
             },
             Partner = string.IsNullOrWhiteSpace(partnerUrl) && string.IsNullOrWhiteSpace(partnerLogoUrl)
                 ? null
@@ -336,25 +336,25 @@ public sealed class HomeViewModelFactory
                     LogoUrl = partnerLogoUrl,
                     BackgroundColor = partnerBackgroundColor
                 },
-            FooterText = Text(content, HomeContentAliases.Home.PlotsFooterText, fallback.FooterText),
-            FooterUrl = Text(content, HomeContentAliases.Home.PlotsFooterUrl, fallback.FooterUrl),
+            FooterText = Text(content, HomePageAliases.PlotsFooterText, fallback.FooterText),
+            FooterUrl = Text(content, HomePageAliases.PlotsFooterUrl, fallback.FooterUrl),
             Links = fallback.Links
         };
 
-        var links = Blocks(content, HomeContentAliases.Home.PlotsLinks).ToList();
+        var links = Blocks(content, HomePageAliases.PlotsLinks).ToList();
         if (links.Count > 0)
         {
             model.Main.Plots.Links = links.Select(block => new PlotLinkViewModel
             {
-                Title = Text(block.Content, HomeContentAliases.PlotLink.Title, null),
-                Url = Text(block.Content, HomeContentAliases.PlotLink.LinkUrl, null)
+                Title = Text(block.Content, HomePlotLinkAliases.Title, null),
+                Url = Text(block.Content, HomePlotLinkAliases.LinkUrl, null)
             }).ToList();
         }
     }
 
     private void MapTops(HomeViewModel model, IPublishedElement content)
     {
-        var sections = Blocks(content, HomeContentAliases.Home.Tops).ToList();
+        var sections = Blocks(content, HomePageAliases.Tops).ToList();
         if (sections.Count == 0)
         {
             return;
@@ -367,14 +367,14 @@ public sealed class HomeViewModelFactory
                 IPublishedElement item = block.Content;
                 return new TopSectionViewModel
                 {
-                    Tag = Text(item, HomeContentAliases.TopSection.Tag, null),
-                    TagUrl = Text(item, HomeContentAliases.TopSection.TagUrl, null),
-                    FooterText = Text(item, HomeContentAliases.TopSection.FooterText, null),
-                    FooterUrl = Text(item, HomeContentAliases.TopSection.FooterUrl, null),
-                    Items = Blocks(item, HomeContentAliases.TopSection.Items).Select(child => new TopItemViewModel
+                    Tag = Text(item, HomeTopSectionAliases.Tag, null),
+                    TagUrl = Text(item, HomeTopSectionAliases.TagUrl, null),
+                    FooterText = Text(item, HomeTopSectionAliases.FooterText, null),
+                    FooterUrl = Text(item, HomeTopSectionAliases.FooterUrl, null),
+                    Items = Blocks(item, HomeTopSectionAliases.Items).Select(child => new TopItemViewModel
                     {
-                        Title = Text(child.Content, HomeContentAliases.TopItem.Title, null),
-                        Url = Text(child.Content, HomeContentAliases.TopItem.LinkUrl, null)
+                        Title = Text(child.Content, HomeTopItemAliases.Title, null),
+                        Url = Text(child.Content, HomeTopItemAliases.LinkUrl, null)
                     }).ToList()
                 };
             }).ToList()
@@ -393,37 +393,37 @@ public sealed class HomeViewModelFactory
             new()
             {
                 CssClass = social.CssClass,
-                Title = Text(content, HomeContentAliases.Home.FooterSocialLinksTitle, social.Title),
+                Title = Text(content, HomePageAliases.FooterSocialLinksTitle, social.Title),
                 TitleStyle = social.TitleStyle,
-                Links = MapFooterLinks(content, HomeContentAliases.Home.FooterSocialLinks, social.Links)
+                Links = MapFooterLinks(content, HomePageAliases.FooterSocialLinks, social.Links)
             },
             new()
             {
                 CssClass = info.CssClass,
-                Title = Text(content, HomeContentAliases.Home.FooterInfoLinksTitle, info.Title),
-                TitleStyle = Bool(content, HomeContentAliases.Home.FooterInfoLinksHideTitle, false) ? "opacity:0" : null,
-                Links = MapFooterLinks(content, HomeContentAliases.Home.FooterInfoLinks, info.Links)
+                Title = Text(content, HomePageAliases.FooterInfoLinksTitle, info.Title),
+                TitleStyle = Bool(content, HomePageAliases.FooterInfoLinksHideTitle, false) ? "opacity:0" : null,
+                Links = MapFooterLinks(content, HomePageAliases.FooterInfoLinks, info.Links)
             },
             new()
             {
                 CssClass = contacts.CssClass,
-                Title = Text(content, HomeContentAliases.Home.FooterContactLinksTitle, contacts.Title),
+                Title = Text(content, HomePageAliases.FooterContactLinksTitle, contacts.Title),
                 TitleStyle = contacts.TitleStyle,
-                Links = MapFooterLinks(content, HomeContentAliases.Home.FooterContactLinks, contacts.Links)
+                Links = MapFooterLinks(content, HomePageAliases.FooterContactLinks, contacts.Links)
             }
         };
 
-        model.Footer.SubscribeTitle = Text(content, HomeContentAliases.Home.FooterSubscribeTitle, fallback.SubscribeTitle);
-        model.Footer.EmailPlaceholder = Text(content, HomeContentAliases.Home.FooterEmailPlaceholder, fallback.EmailPlaceholder);
-        model.Footer.CopyrightStartYear = Text(content, HomeContentAliases.Home.FooterCopyrightStartYear, fallback.CopyrightStartYear);
-        model.Footer.CopyrightEndYear = Text(content, HomeContentAliases.Home.FooterCopyrightEndYear, fallback.CopyrightEndYear);
-        model.Footer.CopyrightOwner = Text(content, HomeContentAliases.Home.FooterCopyrightOwner, fallback.CopyrightOwner);
-        model.Footer.AdvertiseText = Text(content, HomeContentAliases.Home.FooterAdvertiseText, fallback.AdvertiseText);
-        model.Footer.AdvertiseUrl = Text(content, HomeContentAliases.Home.FooterAdvertiseUrl, fallback.AdvertiseUrl);
-        model.Footer.AgeLabel = Text(content, HomeContentAliases.Home.FooterAgeLabel, fallback.AgeLabel);
+        model.Footer.SubscribeTitle = Text(content, HomePageAliases.FooterSubscribeTitle, fallback.SubscribeTitle);
+        model.Footer.EmailPlaceholder = Text(content, HomePageAliases.FooterEmailPlaceholder, fallback.EmailPlaceholder);
+        model.Footer.CopyrightStartYear = Text(content, HomePageAliases.FooterCopyrightStartYear, fallback.CopyrightStartYear);
+        model.Footer.CopyrightEndYear = Text(content, HomePageAliases.FooterCopyrightEndYear, fallback.CopyrightEndYear);
+        model.Footer.CopyrightOwner = Text(content, HomePageAliases.FooterCopyrightOwner, fallback.CopyrightOwner);
+        model.Footer.AdvertiseText = Text(content, HomePageAliases.FooterAdvertiseText, fallback.AdvertiseText);
+        model.Footer.AdvertiseUrl = Text(content, HomePageAliases.FooterAdvertiseUrl, fallback.AdvertiseUrl);
+        model.Footer.AgeLabel = Text(content, HomePageAliases.FooterAgeLabel, fallback.AgeLabel);
 
-        string about = Html(content, HomeContentAliases.Home.FooterAboutText, fallback.MiddleTextBlocks.ElementAtOrDefault(0));
-        string legal = Html(content, HomeContentAliases.Home.FooterLegalText, fallback.MiddleTextBlocks.ElementAtOrDefault(1));
+        string about = Html(content, HomePageAliases.FooterAboutText, fallback.MiddleTextBlocks.ElementAtOrDefault(0));
+        string legal = Html(content, HomePageAliases.FooterLegalText, fallback.MiddleTextBlocks.ElementAtOrDefault(1));
         model.Footer.MiddleTextBlocks = new List<string> { about, legal }.Where(block => block is not null).ToList();
     }
 
@@ -437,17 +437,17 @@ public sealed class HomeViewModelFactory
 
         return blocks.Select(block => new FooterLinkViewModel
         {
-            Text = Text(block.Content, HomeContentAliases.FooterLink.Text, null),
-            Url = Text(block.Content, HomeContentAliases.FooterLink.LinkUrl, null),
-            Target = Text(block.Content, HomeContentAliases.FooterLink.Target, null),
-            Prefix = Text(block.Content, HomeContentAliases.FooterLink.Prefix, null),
-            IsDesktopHidden = Bool(block.Content, HomeContentAliases.FooterLink.IsDesktopHidden, false)
+            Text = Text(block.Content, HomeFooterLinkAliases.Text, null),
+            Url = Text(block.Content, HomeFooterLinkAliases.LinkUrl, null),
+            Target = Text(block.Content, HomeFooterLinkAliases.Target, null),
+            Prefix = Text(block.Content, HomeFooterLinkAliases.Prefix, null),
+            IsDesktopHidden = Bool(block.Content, HomeFooterLinkAliases.IsDesktopHidden, false)
         }).ToList();
     }
 
     private void MapMobileNavigation(HomeViewModel model, IPublishedElement content)
     {
-        var items = Blocks(content, HomeContentAliases.Home.MobileNavItems).ToList();
+        var items = Blocks(content, HomePageAliases.MobileNavItems).ToList();
         if (items.Count == 0)
         {
             return;
@@ -460,14 +460,14 @@ public sealed class HomeViewModelFactory
                 IPublishedElement item = block.Content;
                 return new MobileNavigationItemViewModel
                 {
-                    Text = Text(item, HomeContentAliases.MobileNavItem.Text, null),
-                    Url = Text(item, HomeContentAliases.MobileNavItem.LinkUrl, null),
-                    IsActive = Bool(item, HomeContentAliases.MobileNavItem.IsActive, false),
-                    HasChevron = Bool(item, HomeContentAliases.MobileNavItem.HasChevron, false),
-                    Children = Blocks(item, HomeContentAliases.MobileNavItem.Children).Select(child => new MobileNavigationChildViewModel
+                    Text = Text(item, HomeMobileNavItemAliases.Text, null),
+                    Url = Text(item, HomeMobileNavItemAliases.LinkUrl, null),
+                    IsActive = Bool(item, HomeMobileNavItemAliases.IsActive, false),
+                    HasChevron = Bool(item, HomeMobileNavItemAliases.HasChevron, false),
+                    Children = Blocks(item, HomeMobileNavItemAliases.Children).Select(child => new MobileNavigationChildViewModel
                     {
-                        Text = Text(child.Content, HomeContentAliases.MobileNavChild.Text, null),
-                        Url = Text(child.Content, HomeContentAliases.MobileNavChild.LinkUrl, null)
+                        Text = Text(child.Content, HomeMobileNavChildAliases.Text, null),
+                        Url = Text(child.Content, HomeMobileNavChildAliases.LinkUrl, null)
                     }).ToList()
                 };
             }).ToList()

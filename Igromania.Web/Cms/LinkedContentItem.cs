@@ -36,9 +36,3 @@ public sealed class LinkedContentItem
     public List<string> HowWePlayed { get; set; } = new();
     public string Localization { get; set; }
 }
-
-public sealed class LinkedContentLink
-{
-    public string Title { get; set; }
-    public string Url { get; set; }
-}
