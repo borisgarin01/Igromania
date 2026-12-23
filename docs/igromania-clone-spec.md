@@ -278,9 +278,10 @@
 - FR-API-02 (P0). Списки возвращают envelope `items,page,pageSize,totalItems,totalPages,hasNextPage,hasPreviousPage` и заголовок `X-Total-Count`. `pageSize` по умолчанию 20, максимум 100.
 - FR-API-03 (P0). Валидация: `page < 1` или `pageSize > 100` или неизвестный `sort` → 400 с `message`; неизвестный ресурс/id/slug → 404; неопубликованное не выдаётся.
 - FR-API-04 (P0). Summary не содержит `bodyHtml` (лёгкий список), detail содержит `bodyHtml`, `related`, `relatedAllUrl` и review-поля. Тип чужого контента в detail → 404.
-- FR-API-05 (P1). CORS-политика для `/api/headless/v1` (только GET/HEAD/OPTIONS, без credentials), rate limit на IP, опционально ETag/`Cache-Control` и output cache с инвалидацией по публикации.
+- FR-API-05 (P1). CORS-политика для `/api/headless/v1` (только GET/OPTIONS, без credentials), rate limit на IP, опционально ETag/`Cache-Control` и output cache с инвалидацией по публикации.
 - FR-API-06 (P0). Административные write-API: `/api/admin/news` (GET list, GET id, POST, PUT id, DELETE id), `/api/admin/reviews` — аналогично; `/api/admin/content/{contentType}` для article/game и других разрешённых типов. Создание возвращает 201 + `Location`, удаление — 204.
 - FR-API-07 (P0). Старые `/api/content/{type}` и `/api/home` сохраняют обратную совместимость, пока не объявлено иное.
+- FR-API-08 (P1). Публичное описание API: OpenAPI 3.0.3 доступна по `/api/headless/v1/openapi.json`, ссылка `openApi` и параметры CORS отдаются в discovery. CORS ограничен путями `/api/headless/v1/*`, разрешены GET/OPTIONS без credentials; раскрывается `X-Total-Count`.
 - FR-IMP-01 (P0). Импорт из igromania.ru API: по списку id/URL скачивать детальный JSON, преобразовывать блоки в HTML, заполнять модель и идемпотентно обновлять запись по `(contentType, materialId)`; повторный запуск не создаёт дублей.
 - FR-IMP-02 (P0). При открытии отсутствующего локально материала/игры — fallback в live API: 200, если объект найден; 404, если нет; таймаут ≤ 15 с; ошибка сети не должна ронять сайт. Результат кешируется в памяти (материалы/игры 30 минут, 404 — 5 минут).
 - FR-IMP-03 (P0). Импорт/fallback уважает `robots.txt` и лимиты: паузы между запросами, обработка 429/403 с backoff, никаких десятков параллельных HTML-запросов. Для данных используется JSON API, не HTML-скрейпинг.
@@ -415,6 +416,7 @@
 | Метод | Путь | Описание |
 | --- | --- | --- |
 | GET | `/api/headless/v1` | Discovery: имя, версия, `readOnly: true`, счётчики и ссылки на ресурсы |
+| GET | `/api/headless/v1/openapi.json` | OpenAPI 3.0.3: 18 путей, схемы request/response, CORS-политика |
 | GET | `/api/headless/v1/{news\|reviews\|articles}` | Список: `page`, `pageSize`, `q`, `category`, `tag`, `authorId`, `sort` |
 | GET | `/api/headless/v1/{resource}/{materialId}` | Деталь по `materialId` (или внутреннему id) |
 | GET | `/api/headless/v1/{resource}/slug/{slug}` | Деталь по slug (case-insensitive) |
@@ -546,6 +548,7 @@ docs/                 ТЗ и сопутствующие документы
 - Слой представления не читает БД и не вызывает `IContentService`; только `IPublishedContentQuery`/сервисы/фабрики.
 - Запись контента — только через сервисы и единые writer-ы, чтобы инварианты и уведомления Umbraco соблюдались.
 - Публичные DTO не зависят от `IPublishedContent`/Umbraco-типов; маппинг в одном месте.
+- В C# действует соглашение «один тип — один файл»: имя файла совпадает с именем типа; вложенные helper-типы выносятся в отдельные `internal`-типы.
 - Любой новый маршрут регистрируется в контроллере атрибутом и попадает в раздел 5 и в тесты; неизвестные маршруты не должны перехватываться catch-all.
 - Для HTML-тела используем один санитайзер/whitelist на весь проект, а не регулярки в каждом шаблоне.
 - Любые изменения контрактов (routes, DTO, aliases) — только через ответственного за контракт (поток W0) и с обновлением раздела 7.
