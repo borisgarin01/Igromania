@@ -1,5 +1,11 @@
 @using Igromania.Web.ViewModels.Review
+@using Igromania.Web.Seo
 @model ReviewViewModel
+@{
+    string absoluteUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{(string.IsNullOrWhiteSpace(Model.Url) ? Context.Request.Path.Value : Model.Url)}";
+    string jsonLd = JsonLdBuilder.ForReview(Model.Title, Model.Head.Description, absoluteUrl, Model.CoverImageUrl, Model.ReviewDate, Model.Author, Model.AuthorUrl, Model.GameTitle, Model.GameCoverUrl, Model.Rating, Model.Verdict);
+}
+@Html.Raw($"<script type=\"application/ld+json\">{jsonLd}</script>")
 <main>
     <div class="MaterialsManufacturerPage_infiniteWrap__gPE0J">
         <div class="InfiniteScrollWrap_content__7x55W">

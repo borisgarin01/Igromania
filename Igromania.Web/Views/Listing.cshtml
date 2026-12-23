@@ -13,10 +13,86 @@
                         @await Html.PartialAsync("~/Views/Home/_Sidebar.cshtml", Model.Sidebar)
                         <main>
                             <div class="app-container listing-page">
-                                <h1 class="listing-page__title">@Model.Title</h1>
+                                <div class="listing-page__top">
+                                    <h1 class="listing-page__title">@Model.Title</h1>
+                                    @if (Model.IsGamesListing is false)
+                                    {
+                                        <form class="listing-search" method="get" action="/search/">
+                                            <label class="visually-hidden" for="listing-search-q">Поиск по сайту</label>
+                                            <input id="listing-search-q" name="q" type="search" value="@Model.SearchQuery" placeholder="Поиск по сайту" />
+                                            <button type="submit">Найти</button>
+                                        </form>
+                                    }
+                                </div>
+
+                                @if (Model.ShowRatingFilter)
+                                {
+                                    <nav class="listing-filters" aria-label="Фильтр обзоров">
+                                        <a class="listing-filter@(string.IsNullOrWhiteSpace(Model.RatingFilter) ? " is-active" : "")" href="@Model.FilterByRating(null)">Все</a>
+                                        <a class="listing-filter@(string.Equals(Model.RatingFilter, "high", StringComparison.OrdinalIgnoreCase) ? " is-active" : "")" href="@Model.FilterByRating("high")">Высокие оценки</a>
+                                    </nav>
+                                }
+
+                                @if (Model.IsGamesListing)
+                                {
+                                    <form class="listing-filters listing-filters--games" method="get" action="@Model.BasePath">
+                                        <label>
+                                            <span>Поиск</span>
+                                            <input name="q" type="search" value="@Model.SearchQuery" placeholder="Название игры" />
+                                        </label>
+                                        <label>
+                                            <span>Жанр</span>
+                                            <select name="genre">
+                                                <option value="">Все жанры</option>
+                                                @foreach (string genre in Model.Genres)
+                                                {
+                                                    <option value="@genre" selected="@(string.Equals(genre, Model.Genre, StringComparison.OrdinalIgnoreCase))">@genre</option>
+                                                }
+                                            </select>
+                                        </label>
+                                        <label>
+                                            <span>Платформа</span>
+                                            <select name="platform">
+                                                <option value="">Все платформы</option>
+                                                @foreach (string platform in Model.Platforms)
+                                                {
+                                                    <option value="@platform" selected="@(string.Equals(platform, Model.Platform, StringComparison.OrdinalIgnoreCase))">@platform</option>
+                                                }
+                                            </select>
+                                        </label>
+                                        <button type="submit">Применить</button>
+                                        @if (string.IsNullOrWhiteSpace(Model.SearchQuery) is false || string.IsNullOrWhiteSpace(Model.Genre) is false || string.IsNullOrWhiteSpace(Model.Platform) is false)
+                                        {
+                                            <a href="@Model.BasePath">Сбросить</a>
+                                        }
+                                    </form>
+                                }
+
+                                @if (Model.IsSearch || Model.TotalItems > 0)
+                                {
+                                    <p class="listing-page__summary">Найдено материалов: @Model.TotalItems</p>
+                                }
+
                                 @if (Model.Items.Count == 0)
                                 {
-                                    <p class="listing-page__empty">Материалов пока нет.</p>
+                                    <p class="listing-page__empty">
+                                        @if (Model.IsSearch && string.IsNullOrWhiteSpace(Model.SearchQuery))
+                                        {
+                                            <text>Введите поисковый запрос.</text>
+                                        }
+                                        else if (Model.IsSearch)
+                                        {
+                                            <text>Ничего не найдено по запросу «@Model.SearchQuery».</text>
+                                        }
+                                        else if (Model.Page > 1)
+                                        {
+                                            <text>На этой странице материалов нет.</text>
+                                        }
+                                        else
+                                        {
+                                            <text>Материалов пока нет.</text>
+                                        }
+                                    </p>
                                 }
                                 else
                                 {
@@ -39,6 +115,31 @@
                                             </a>
                                         }
                                     </div>
+                                }
+
+                                @if (Model.TotalPages > 1)
+                                {
+                                    <nav class="listing-pagination" aria-label="Страницы списка">
+                                        @if (Model.HasPreviousPage)
+                                        {
+                                            <a class="listing-pagination__arrow" href="@Model.PageUrl(Model.Page - 1)" rel="prev">← Назад</a>
+                                        }
+                                        @for (int pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+                                        {
+                                            if (pageNumber == Model.Page)
+                                            {
+                                                <span class="listing-pagination__current" aria-current="page">@pageNumber</span>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Model.PageUrl(pageNumber)">@pageNumber</a>
+                                            }
+                                        }
+                                        @if (Model.HasNextPage)
+                                        {
+                                            <a class="listing-pagination__arrow" href="@Model.PageUrl(Model.Page + 1)" rel="next">Вперёд →</a>
+                                        }
+                                    </nav>
                                 }
                             </div>
                         </main>

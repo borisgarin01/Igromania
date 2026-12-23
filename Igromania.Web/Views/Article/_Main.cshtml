@@ -1,5 +1,11 @@
 @using Igromania.Web.ViewModels.Article
+@using Igromania.Web.Seo
 @model ArticleViewModel
+@{
+    string absoluteUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{(string.IsNullOrWhiteSpace(Model.Url) ? Context.Request.Path.Value : Model.Url)}";
+    string jsonLd = JsonLdBuilder.ForArticle(Model.Title, Model.Description, absoluteUrl, Model.CoverImageUrl, Model.ArticleDate, Model.Author, Model.AuthorUrl, Model.Category);
+}
+@Html.Raw($"<script type=\"application/ld+json\">{jsonLd}</script>")
 <main>
     <div class="MaterialsManufacturerPage_infiniteWrap__gPE0J">
         <div class="InfiniteScrollWrap_content__7x55W">

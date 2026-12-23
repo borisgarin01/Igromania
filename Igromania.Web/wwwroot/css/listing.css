@@ -8,6 +8,98 @@
     font-size: 2rem;
 }
 
+.listing-page__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.listing-page__top .listing-page__title {
+    margin-bottom: 0;
+}
+
+.listing-search {
+    display: flex;
+    gap: 8px;
+    width: min(100%, 390px);
+}
+
+.listing-search input,
+.listing-filters input,
+.listing-filters select {
+    min-height: 38px;
+    border: 1px solid #34303f;
+    border-radius: 6px;
+    background: #1b1921;
+    color: #fff;
+    padding: 0 10px;
+}
+
+.listing-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+.listing-search button,
+.listing-filters button {
+    min-height: 38px;
+    border: 0;
+    border-radius: 6px;
+    padding: 0 14px;
+    background: #ff4d5a;
+    color: #fff;
+    cursor: pointer;
+}
+
+.listing-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.listing-filter {
+    border: 1px solid #34303f;
+    border-radius: 999px;
+    padding: 7px 14px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.listing-filter:hover,
+.listing-filter.is-active {
+    border-color: #ff4d5a;
+    color: #fff;
+    text-decoration: none;
+}
+
+.listing-filters--games {
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.listing-filters--games label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #aaa;
+    font-size: 0.8rem;
+}
+
+.listing-filters--games input,
+.listing-filters--games select {
+    min-width: 160px;
+}
+
+.listing-page__summary {
+    color: #999;
+    margin: 0 0 14px;
+}
+
 .listing-page__empty {
     color: #b5b5b5;
 }
@@ -61,4 +153,46 @@
 .listing-card__meta {
     color: #999;
     font-size: 0.8rem;
+}
+
+.listing-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.listing-pagination a,
+.listing-pagination__current {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    border: 1px solid #34303f;
+    border-radius: 6px;
+    padding: 0 10px;
+    color: #ddd;
+    text-decoration: none;
+}
+
+.listing-pagination a:hover,
+.listing-pagination__current {
+    border-color: #ff4d5a;
+    background: #ff4d5a;
+    color: #fff;
+}
+
+@media (max-width: 767px) {
+    .listing-page__top {
+        flex-direction: column;
+    }
+
+    .listing-filters--games label,
+    .listing-filters--games input,
+    .listing-filters--games select {
+        width: 100%;
+        min-width: 0;
+    }
 }

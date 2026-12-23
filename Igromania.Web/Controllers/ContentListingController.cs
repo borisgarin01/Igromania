@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Igromania.Web.Cms;
 using Igromania.Web.Games;
+using Igromania.Web.Headless;
+using Igromania.Web.ViewModels.Game;
 using Igromania.Web.ViewModels.Home;
 using Igromania.Web.ViewModels.Listing;
 using Microsoft.AspNetCore.Mvc;
@@ -14,6 +17,8 @@ namespace Igromania.Web.Controllers;
 
 public class ContentListingController : Controller
 {
+    private const int ListingPageSize = 18;
+
     private static readonly Dictionary<string, string> CategoryTitles = new(StringComparer.OrdinalIgnoreCase)
     {
         ["igrovyie-novosti"] = "Игровые новости",
@@ -31,6 +36,8 @@ public class ContentListingController : Controller
         ["kompyuternye-kluby"] = "Компьютерные клубы",
         ["luchshie-igry-i-itogi-2026"] = "Лучшие игры и итоги 2026"
     };
+
+    public static IReadOnlyCollection<string> RubricSlugs => CategoryTitles.Keys;
 
     private static readonly Dictionary<string, string> TagNames = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -65,12 +72,56 @@ public class ContentListingController : Controller
     public IActionResult Articles() => Build("Статьи", ContentType("article"));
 
     [HttpGet("reviews")]
-    public IActionResult Reviews() => Build("Обзоры", ContentType("review"));
+    public IActionResult Reviews()
+    {
+        IEnumerable<IPublishedContent> items = ContentType("review");
+        bool highRated = string.Equals(
+            Request.Query["rating"].ToString(),
+            "high",
+            StringComparison.OrdinalIgnoreCase);
+        if (highRated)
+        {
+            items = items.Where(content =>
+                decimal.TryParse(
+                    content.Value<string>("rating"),
+                    NumberStyles.Number,
+                    CultureInfo.InvariantCulture,
+                    out decimal rating) && rating >= 8m);
+        }
+
+        return Build("Обзоры", items, showRatingFilter: true, ratingFilter: highRated ? "high" : null);
+    }
 
     [HttpGet("games")]
-    public IActionResult Games()
+    public IActionResult Games(
+        [FromQuery] string q = null,
+        [FromQuery] string genre = null,
+        [FromQuery] string platform = null)
     {
-        List<ContentListingItemViewModel> items = _gameCatalog.All
+        IEnumerable<GameEntry> games = _gameCatalog.All;
+        if (string.IsNullOrWhiteSpace(q) is false)
+        {
+            string search = q.Trim();
+            games = games.Where(game =>
+                Contains(game.Name, search)
+                || Contains(game.Description, search)
+                || game.Genres.Any(value => Contains(value, search))
+                || game.Platforms.Any(value => Contains(value, search)));
+        }
+
+        if (string.IsNullOrWhiteSpace(genre) is false)
+        {
+            games = games.Where(game =>
+                game.Genres.Any(value => string.Equals(value, genre.Trim(), StringComparison.OrdinalIgnoreCase)));
+        }
+
+        if (string.IsNullOrWhiteSpace(platform) is false)
+        {
+            games = games.Where(game =>
+                game.Platforms.Any(value => string.Equals(value, platform.Trim(), StringComparison.OrdinalIgnoreCase)));
+        }
+
+        List<ContentListingItemViewModel> items = games
             .OrderByDescending(game => game.ReleaseYear)
             .ThenBy(game => game.Name)
             .Select(game => new ContentListingItemViewModel
@@ -84,7 +135,39 @@ public class ContentListingController : Controller
                 Author = string.Join(", ", game.Developers)
             })
             .ToList();
-        return BuildFromItems("Игры", items);
+        List<string> genres = _gameCatalog.All
+            .SelectMany(game => game.Genres)
+            .Where(value => string.IsNullOrWhiteSpace(value) is false)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(value => value, StringComparer.Create(new CultureInfo("ru-RU"), true))
+            .ToList();
+        List<string> platforms = _gameCatalog.All
+            .SelectMany(game => game.Platforms)
+            .Where(value => string.IsNullOrWhiteSpace(value) is false)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(value => value, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        return BuildFromItems("Игры", items, isGamesListing: true, genres: genres, platforms: platforms);
+    }
+
+    [HttpGet("search")]
+    public IActionResult Search([FromQuery] string q = null)
+    {
+        string search = q?.Trim() ?? string.Empty;
+        IEnumerable<IPublishedContent> contents = Enumerable.Empty<IPublishedContent>();
+        if (search.Length > 0)
+        {
+            contents = AllContent()
+                .Where(content => content.ContentType.Alias is "new" or "review" or "article")
+                .Where(content =>
+                    Contains(content.Value<string>("title") ?? content.Name, search)
+                    || Contains(content.Value<string>("description"), search)
+                    || Contains(content.Value<string>("author"), search)
+                    || (content.Value<IEnumerable<string>>("tags") ?? Enumerable.Empty<string>())
+                        .Any(value => Contains(value, search)));
+        }
+
+        return Build(search.Length > 0 ? $"Поиск: {search}" : "Поиск", contents);
     }
 
     [HttpGet("igrovyie-novosti")]
@@ -177,10 +260,15 @@ public class ContentListingController : Controller
         _contentQuery.ContentAtRoot()
             .SelectMany(root => root.DescendantsOrSelf());
 
-    private IActionResult Build(string title, IEnumerable<IPublishedContent> contents)
+    private IActionResult Build(
+        string title,
+        IEnumerable<IPublishedContent> contents,
+        bool showRatingFilter = false,
+        string ratingFilter = null)
     {
         List<ContentListingItemViewModel> items = contents
-            .OrderByDescending(content => content.UpdateDate)
+            .OrderByDescending(HeadlessContentService.GetSortDate)
+            .ThenByDescending(content => content.Id)
             .Select(content => new ContentListingItemViewModel
             {
                 Id = content.Id,
@@ -195,11 +283,40 @@ public class ContentListingController : Controller
             })
             .ToList();
 
-        return BuildFromItems(title, items);
+        return BuildFromItems(title, items, showRatingFilter, ratingFilter);
     }
 
-    private IActionResult BuildFromItems(string title, IReadOnlyList<ContentListingItemViewModel> items)
+    private IActionResult BuildFromItems(
+        string title,
+        IReadOnlyList<ContentListingItemViewModel> allItems,
+        bool showRatingFilter = false,
+        string ratingFilter = null,
+        bool isGamesListing = false,
+        IReadOnlyList<string> genres = null,
+        IReadOnlyList<string> platforms = null)
     {
+        string rawPage = Request.Query["page"].ToString();
+        if (string.IsNullOrWhiteSpace(rawPage) is false
+            && (int.TryParse(rawPage, NumberStyles.None, CultureInfo.InvariantCulture, out int parsedPage) is false
+                || parsedPage < 1))
+        {
+            return BadRequest(new { message = "Некорректный номер страницы." });
+        }
+
+        int page = int.TryParse(rawPage, NumberStyles.None, CultureInfo.InvariantCulture, out int requestedPage)
+            ? requestedPage
+            : 1;
+        int totalItems = allItems.Count;
+        int totalPages = totalItems == 0
+            ? 0
+            : (int)Math.Ceiling(totalItems / (double)ListingPageSize);
+        List<ContentListingItemViewModel> items = totalItems == 0 || page > totalPages
+            ? new List<ContentListingItemViewModel>()
+            : allItems
+                .Skip((page - 1) * ListingPageSize)
+                .Take(ListingPageSize)
+                .ToList();
+
         IPublishedContent home = _contentQuery.ContentAtRoot()
             .FirstOrDefault(item => item.ContentType.Alias == HomeContentAliases.HomePageContentType);
         HomeViewModel site = home is null
@@ -209,7 +326,9 @@ public class ContentListingController : Controller
         HeadViewModel head = site.Head;
         head.Title = $"{title} — Игромания";
         head.OgTitle = title;
-        head.CanonicalUrl = Request.Path.Value;
+        head.CanonicalUrl = page > 1
+            ? $"{Request.Path.Value}?page={page}"
+            : Request.Path.Value;
 
         return View("~/Views/Listing.cshtml", new ContentListingViewModel
         {
@@ -219,7 +338,28 @@ public class ContentListingController : Controller
             Footer = site.Footer,
             MobileNavigation = site.MobileNavigation,
             Title = title,
-            Items = items
+            Items = items,
+            BasePath = Request.Path.Value ?? "/",
+            Page = page,
+            PageSize = ListingPageSize,
+            TotalItems = totalItems,
+            TotalPages = totalPages,
+            ShowRatingFilter = showRatingFilter,
+            RatingFilter = ratingFilter,
+            IsGamesListing = isGamesListing,
+            SearchQuery = Request.Query["q"].ToString(),
+            IsSearch = string.Equals(
+                Request.Path.Value?.TrimEnd('/'),
+                "/search",
+                StringComparison.OrdinalIgnoreCase),
+            Genre = Request.Query["genre"].ToString(),
+            Platform = Request.Query["platform"].ToString(),
+            Genres = genres ?? Array.Empty<string>(),
+            Platforms = platforms ?? Array.Empty<string>()
         });
     }
+
+    private static bool Contains(string value, string search) =>
+        string.IsNullOrEmpty(value) is false
+        && value.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
 }
