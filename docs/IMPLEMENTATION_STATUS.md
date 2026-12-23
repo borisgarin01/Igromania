@@ -62,6 +62,8 @@
 - Для локального запуска добавлен шаблон `appsettings.Development.example.json`; реальный файл `appsettings.Development.json` внесён в `.gitignore`.
 - Docker Compose требует значения из `.env`; Ansible получает `IGROMANIA_DB_PASSWORD`, `IGROMANIA_VK_CLIENT_SECRET`, `IGROMANIA_UMBRACO_HMAC_SECRET_KEY` из окружения, GitHub Actions передаёт их из secrets среды `production`.
 - Добавлен [README](../README.md).
+- Добавлена подборка [видео, документации и текстовых уроков](../LEARNING_RESOURCES.md) по технологиям проекта; ссылки проверены на HTTP 200.
+- Код разложен по правилу «один C#-тип — один файл»: 193 типа в 193 файлах с совпадающими именами; вложенные helper-типы (`SchemaContext`, `CommentRow`, `SitemapEntry`, `ContentKind`, Home*-aliases) вынесены в отдельные файлы.
 - ⚠️ Секреты уже существовали в предыдущих коммитах. Их следует перевыпустить: сменить пароль SQL, VK client secret и HMAC-ключ. Удаление из текущих файлов не отзывает старые значения; переписывание истории не выполнялось.
 
 ## Что остаётся

@@ -88,6 +88,7 @@ Ansible берёт значения из окружения: `IGROMANIA_DB_PASSW
 | `Igromania.Web/Controllers/` | публичные маршруты, поиск, SEO, ленты, админка, аккаунт, комментарии |
 | `Igromania.Web/Controllers/Api/` | Headless API, admin API, comments/account API |
 | `Igromania.Web/Headless/` | DTO, пагинация, сервис публичного API |
+| `Igromania.Web/Seo/` | JSON-LD builder для материалов |
 | `Igromania.Web/Live/` | клиент JSON API igromania.ru, рендер блоков, fallback |
 | `Igromania.Web/Cms/` | content types, writers, seed, роли, VK authentication |
 | `Igromania.Web/ViewModels/`, `Views/` | view-модели и Razor-шаблоны |
@@ -96,11 +97,14 @@ Ansible берёт значения из окружения: `IGROMANIA_DB_PASSW
 | `scripts/smoke_test.py` | HTTP-smoke и проверка всех URL из sitemap |
 | `docs/` | ТЗ, статус реализации, DOCX-версия ТЗ |
 
+Соглашения по коду: каждый C#-тип (`class`, `record`, `struct`, `interface`, `enum`) живёт в отдельном файле с тем же именем; вложенные helper-типы выносятся в самостоятельные `internal`-типы. Публичные контракты API и маршруты меняются вместе с документацией в `HEADLESS_API.md` и `docs/igromania-clone-spec.md`.
+
 ## Полезные маршруты
 
 | Маршрут | Что отдаёт |
 | --- | --- |
 | `/api/headless/v1` | discovery и ссылки на ресурсы |
+| `/api/headless/v1/openapi.json` | OpenAPI 3.0.3 со схемами публичного API |
 | `/api/headless/v1/news?page=1&pageSize=5` | пагинированный список |
 | `/api/headless/v1/news/{materialId}` | деталь материала с `bodyHtml` |
 | `/api/headless/v1/games` | каталог игр (фильтры `q`, `genre`, `platform`) |
