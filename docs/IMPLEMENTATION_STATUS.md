@@ -15,7 +15,7 @@
 | W4 — Игры | Done | `/games/` с `q`, `genre`, `platform`; карточка `/game/{id}/{slug}/`, 113 игр в каталоге |
 | W5 — Ленты и таксономия | Done | Пагинация по 18, `?page=N`, `?rating=high`, рубрики, теги, авторы, поиск `/search/` |
 | W6 — Админка, роли, auth | Partial | CRUD и формы news/reviews, write-API, роли, antiforgery, вход/VK, комментарии. UI для article/game/plot/info/home и избранное — нет |
-| W7 — Headless API v1 | Done | Списки, детали, фильтры, сортировки, пагинация, коды 400/404 и `HEADLESS_API.md` |
+| W7 — Headless API v1 | Done | Списки, детали, фильтры, сортировки, пагинация, коды 400/404, `HEADLESS_API.md`, OpenAPI `/api/headless/v1/openapi.json`, CORS для внешних клиентов |
 | W8 — Импорт и live fallback | Done | Ленивая загрузка материалов/игр из `/api/v3/*`, кеш 30/5 минут, HTML-санитизация, рекурсивные ссылки |
 | W9 — SEO, инфраструктура, наблюдаемость | Partial | Sitemap/robots/RSS/JSON-LD и конфигурация секретов готовы; метрик/health-check/автоматического CI-тестирования пока нет |
 | W10 — QA и автоматизация | Partial | Добавлен HTTP smoke + обход sitemap (455 URL, 0 ошибок); xUnit/Playwright-набор ещё не заведён |
@@ -42,10 +42,17 @@
 - JSON-LD `NewsArticle`, `Article`, `Review`: headline, description, url, image, datePublished, author (Person), publisher, articleSection; у Review — `itemReviewed` (`VideoGame`), `reviewRating`, `reviewBody`.
 - Кодирование JSON-LD безопасно для вставки в `<script>` (`JavaScriptEncoder.Default` экранирует `<`, `>`, `&`).
 
+### W7: API для сторонних программ
+
+- Discovery `GET /api/headless/v1` теперь сообщает ссылку `openApi` и параметры `cors`.
+- Добавлена машиночитаемая OpenAPI 3.0.3 спецификация: `GET /api/headless/v1/openapi.json` (18 путей, 13 схем, исходник `Igromania.Web/App_Data/headless-openapi.json`).
+- Включён CORS только для `/api/headless/v1/*`: любой origin, методы `GET`/`OPTIONS`, раскрывается `X-Total-Count`; остальные маршруты без CORS.
+- API остаётся публичным read-only без ключей; rate limit не настроен.
+
 ### W10: проверка
 
 - Добавлен `scripts/smoke_test.py` (только стандартная библиотека Python): проверяет главную, ленты, пагинацию, фильтры, поиск, Headless API, sitemap, robots, RSS.
-- С `--crawl` скрипт читает `sitemap.xml`, все 8 дочерних sitemap и проверяет каждый URL; на дату среза — 41 проверка, 455 уникальных URL, 0 ошибок.
+- С `--crawl` скрипт читает `sitemap.xml`, все 8 дочерних sitemap и проверяет каждый URL; на дату среза — 47 проверок, 455 уникальных URL, 0 ошибок.
 - Локальная сборка: `dotnet build Igromania.Web -c Debug -o .tmp/build-check --no-restore` — 0 ошибок; остаётся одно известное NuGet-предупреждение `NU1903` для `Microsoft.Bcl.Cryptography 10.0.2`.
 - Сайт проверен по HTTP на локальном IIS (`https://igromania.local`).
 

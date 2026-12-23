@@ -6,6 +6,33 @@
 - Формат: `application/json; charset=utf-8`, поля в `camelCase`
 - Аутентификация не требуется
 - Discovery: `GET /api/headless/v1`
+- Машиночитаемая спецификация: `GET /api/headless/v1/openapi.json` (OpenAPI 3.0.3)
+- CORS: чтение с любого origin (`GET`, `OPTIONS`), раскрывается заголовок `X-Total-Count`
+
+## Для сторонних программ
+
+API можно использовать из внешних сервисов, CLI-утилит, ботов и браузерных приложений:
+
+- ключ или регистрация не нужны — API публичный и read-only;
+- discovery-ответ `GET /api/headless/v1` содержит ссылку `openApi` и параметры `cors`;
+- OpenAPI-спецификация лежит в `Igromania.Web/App_Data/headless-openapi.json`
+  и отдаётся по `/api/headless/v1/openapi.json` — её можно загрузить в Swagger UI,
+  Postman, Insomnia или генератор клиентов;
+- в OpenAPI описаны 18 маршрутов: материалы, игры, страницы, спецпроекты и discovery;
+- браузерный пример:
+
+  ```javascript
+  const response = await fetch(
+    "https://igromania.local/api/headless/v1/news?page=1&pageSize=5&sort=date_desc"
+  );
+  const page = await response.json();
+  console.log(page.items);
+  ```
+
+Ответы дополнительно содержат `X-Total-Count`. CORS применяется только к путям
+`/api/headless/v1/*`; административные и служебные маршруты остаются без CORS.
+Rate limit и API-ключи пока не настроены: API следует вызывать умеренно и
+кешировать данные на стороне клиента.
 
 ## Контент
 

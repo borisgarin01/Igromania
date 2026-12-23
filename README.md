@@ -23,7 +23,7 @@
 - Поиск: `/search/?q=…` по заголовку, описанию, автору и тегам.
 - База игр: `/games/` с поиском, фильтрами `genre` и `platform`; `/game/{id}/{slug}/`.
 - Спецпроект `/plots/{slug}/` и информационные страницы (`/ad/`, `/privacy/`, `/agreement/`, `/recommendations/`, технические требования).
-- Headless API `/api/headless/v1` и [его документация](HEADLESS_API.md); административные write-API для news/reviews и общего контента.
+- Headless API `/api/headless/v1` и [его документация](HEADLESS_API.md); для внешних программ — OpenAPI `/api/headless/v1/openapi.json` и CORS на чтение; административные write-API для news/reviews и общего контента.
 - Админка news/reviews: формы создания, редактирования и публикации; Member-роли Editors/Admins; antiforgery; вход по email и VK ID; комментарии.
 - Live fallback: отсутствующие локально материалы и игры подтягиваются из публичного JSON API igromania.ru и кешируются.
 - SEO: title/description/canonical/Open Graph, JSON-LD (`NewsArticle`, `Article`, `Review`), динамические `/sitemap.xml` и `/sitemap-*.xml`, `/robots.txt`, `/rss/yandex.rss`.
