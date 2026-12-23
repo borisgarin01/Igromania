@@ -77,7 +77,9 @@ docker compose up -d --build
 - `Umbraco:CMS:Imaging:HMACSecretKey`;
 - значения Ansible-переменных `db_password`, `vk_client_secret`, `umbraco_hmac_secret_key`.
 
-Ansible берёт значения из окружения: `IGROMANIA_DB_PASSWORD`, `IGROMANIA_VK_CLIENT_SECRET`, `IGROMANIA_UMBRACO_HMAC_SECRET_KEY`. В GitHub Actions они должны быть добавлены в секреты GitHub Environment `production` под теми же именами. Для локального запуска используйте игнорируемый `appsettings.Development.json`.
+Ansible берёт значения из окружения: `IGROMANIA_DB_PASSWORD`, `IGROMANIA_VK_CLIENT_SECRET`, `IGROMANIA_UMBRACO_HMAC_SECRET_KEY`, `IGROMANIA_UMBRACO_ADMIN_PASSWORD`. В GitHub Actions они должны быть добавлены в Environment secrets окружения `production` под теми же именами (вместе с `SSH_PRIVATE_KEY` и `SSH_KNOWN_HOSTS`). `IGROMANIA_UMBRACO_ADMIN_PASSWORD` — пароль администратора для Unattended Install при первом запуске на пустой БД.
+
+Текущий production-адрес: [rankings-meta.ru](https://rankings-meta.ru). После восстановления рабочей БД для администратора из неё используется новый пароль из локального игнорируемого файла `.tmp/umbraco-admin-password.txt`; логин — email администратора.
 
 > **Важно:** ранее эти значения уже попадали в историю git. Их нужно перевыпустить у правообладателей: сменить пароль SQL-пользователя, перевыпустить client secret приложения VK ID и сгенерировать новый HMAC-ключ изображений. Простое удаление из текущих файлов не отзывает скомпрометированные значения; старые коммиты истории автоматически не переписываются.
 
