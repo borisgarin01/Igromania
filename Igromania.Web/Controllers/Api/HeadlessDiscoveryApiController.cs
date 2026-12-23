@@ -3,6 +3,7 @@ using Igromania.Web.Games;
 using Igromania.Web.Headless;
 using Igromania.Web.Info;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Hosting;
 
 namespace Igromania.Web.Controllers.Api;
 
@@ -13,15 +14,27 @@ public sealed class HeadlessDiscoveryApiController : ControllerBase
     private readonly HeadlessContentService _contentService;
     private readonly GameCatalog _gameCatalog;
     private readonly InfoPageCatalog _pageCatalog;
+    private readonly IWebHostEnvironment _environment;
 
     public HeadlessDiscoveryApiController(
         HeadlessContentService contentService,
         GameCatalog gameCatalog,
-        InfoPageCatalog pageCatalog)
+        InfoPageCatalog pageCatalog,
+        IWebHostEnvironment environment)
     {
         _contentService = contentService;
         _gameCatalog = gameCatalog;
         _pageCatalog = pageCatalog;
+        _environment = environment;
+    }
+
+    [HttpGet("openapi.json")]
+    public IActionResult GetOpenApi()
+    {
+        string path = System.IO.Path.Combine(_environment.ContentRootPath, "App_Data", "headless-openapi.json");
+        return System.IO.File.Exists(path)
+            ? PhysicalFile(path, "application/json; charset=utf-8")
+            : NotFound(new { message = "OpenAPI-спецификация не найдена." });
     }
 
     [HttpGet("")]
@@ -36,6 +49,13 @@ public sealed class HeadlessDiscoveryApiController : ControllerBase
             version = "v1",
             readOnly = true,
             baseUrl = "/api/headless/v1",
+            openApi = "/api/headless/v1/openapi.json",
+            cors = new
+            {
+                allowedOrigins = "*",
+                allowedMethods = "GET, OPTIONS",
+                exposedHeaders = "X-Total-Count"
+            },
             contentTypes = new object[]
             {
                 new { type = "news", count = news, list = "/api/headless/v1/news", detail = "/api/headless/v1/news/{materialId}", slugDetail = "/api/headless/v1/news/slug/{slug}" },
