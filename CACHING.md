@@ -61,11 +61,6 @@
 
 Пример с тегами и сбросом по публикации: [Working with Caching](https://docs.umbraco.com/umbraco-cms/18.latest/extend-your-project/server-side-extensions/cache/examples/tags).
 
-## Дополнительные материалы
+## Материалы для изучения
 
-- [Caching primer — Umbraco Community](https://community.umbraco.com/docs/primers/caching/)
-- [Cache Settings](https://docs.umbraco.com/umbraco-cms/18.latest/develop-with-umbraco/configuration/cache-settings)
-- [Hybrid Cache changes everything — вебинар Umbraco](https://umbraco.com/webinars/hybrid-cache-changes-everything/)
-- [Caching in ASP.NET Core](https://learn.microsoft.com/aspnet/core/performance/caching/overview)
-- [Output Caching middleware в ASP.NET Core](https://learn.microsoft.com/aspnet/core/performance/caching/output)
-- [HybridCache в ASP.NET Core](https://learn.microsoft.com/aspnet/core/performance/caching/hybrid)
+Подборка уроков, документации и видео с рекомендуемым порядком изучения вынесена в отдельный файл: [LEARNING.md](./LEARNING.md).
