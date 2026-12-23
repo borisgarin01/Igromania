@@ -1,0 +1,1607 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Igromania Headless API",
+    "version": "1.0.0",
+    "description": "Публичный read-only JSON API копии igromania.ru: новости, статьи, обзоры, игры, информационные страницы и спецпроекты. Аутентификация не требуется. CORS разрешён для чтения с любого origin (GET/OPTIONS)."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Текущий хост"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Discovery"
+    },
+    {
+      "name": "Новости"
+    },
+    {
+      "name": "Статьи"
+    },
+    {
+      "name": "Обзоры"
+    },
+    {
+      "name": "Игры"
+    },
+    {
+      "name": "Страницы и спецпроекты"
+    }
+  ],
+  "paths": {
+    "/api/headless/v1": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Точка входа и счётчики",
+        "description": "Возвращает имя API, версию, количество материалов и ссылки на ресурсы.",
+        "responses": {
+          "200": {
+            "description": "Информация об API"
+          }
+        }
+      }
+    },
+    "/api/headless/v1/openapi.json": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Эта OpenAPI-спецификация",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.0 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/news": {
+      "get": {
+        "tags": [
+          "Новости"
+        ],
+        "summary": "Список: новости",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Страница, начиная с 1",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Размер страницы, 1..100",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Подстрока поиска по заголовку, описанию, автору и тегам",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Название категории или её URL-slug, например `igrovyie-novosti`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "Название тега без `#`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorId",
+            "in": "query",
+            "required": false,
+            "description": "Числовой id автора из `authorUrl`",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Сортировка",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "date_desc",
+                "date_asc",
+                "title_asc",
+                "title_desc"
+              ],
+              "default": "date_desc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Постраничный список",
+            "headers": {
+              "X-Total-Count": {
+                "description": "Общее количество элементов до пагинации",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PagedResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HeadlessContentSummary"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/news/{materialId}": {
+      "get": {
+        "tags": [
+          "Новости"
+        ],
+        "summary": "Материал по materialId",
+        "parameters": [
+          {
+            "name": "materialId",
+            "in": "path",
+            "required": true,
+            "description": "Идентификатор материала из URL или внутренний id",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessContentDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/news/slug/{slug}": {
+      "get": {
+        "tags": [
+          "Новости"
+        ],
+        "summary": "Материал по slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Slug материала без завершающего `/`",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessContentDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/articles": {
+      "get": {
+        "tags": [
+          "Статьи"
+        ],
+        "summary": "Список: статьи",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Страница, начиная с 1",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Размер страницы, 1..100",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Подстрока поиска по заголовку, описанию, автору и тегам",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Название категории или её URL-slug, например `igrovyie-novosti`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "Название тега без `#`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorId",
+            "in": "query",
+            "required": false,
+            "description": "Числовой id автора из `authorUrl`",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Сортировка",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "date_desc",
+                "date_asc",
+                "title_asc",
+                "title_desc"
+              ],
+              "default": "date_desc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Постраничный список",
+            "headers": {
+              "X-Total-Count": {
+                "description": "Общее количество элементов до пагинации",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PagedResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HeadlessContentSummary"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/articles/{materialId}": {
+      "get": {
+        "tags": [
+          "Статьи"
+        ],
+        "summary": "Материал по materialId",
+        "parameters": [
+          {
+            "name": "materialId",
+            "in": "path",
+            "required": true,
+            "description": "Идентификатор материала из URL или внутренний id",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessContentDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/articles/slug/{slug}": {
+      "get": {
+        "tags": [
+          "Статьи"
+        ],
+        "summary": "Материал по slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Slug материала без завершающего `/`",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessContentDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/reviews": {
+      "get": {
+        "tags": [
+          "Обзоры"
+        ],
+        "summary": "Список: обзоры",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Страница, начиная с 1",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Размер страницы, 1..100",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Подстрока поиска по заголовку, описанию, автору и тегам",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Название категории или её URL-slug, например `igrovyie-novosti`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "Название тега без `#`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorId",
+            "in": "query",
+            "required": false,
+            "description": "Числовой id автора из `authorUrl`",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Сортировка",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "date_desc",
+                "date_asc",
+                "title_asc",
+                "title_desc"
+              ],
+              "default": "date_desc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Постраничный список",
+            "headers": {
+              "X-Total-Count": {
+                "description": "Общее количество элементов до пагинации",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PagedResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HeadlessContentSummary"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/reviews/{materialId}": {
+      "get": {
+        "tags": [
+          "Обзоры"
+        ],
+        "summary": "Материал по materialId",
+        "parameters": [
+          {
+            "name": "materialId",
+            "in": "path",
+            "required": true,
+            "description": "Идентификатор материала из URL или внутренний id",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessContentDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/reviews/slug/{slug}": {
+      "get": {
+        "tags": [
+          "Обзоры"
+        ],
+        "summary": "Материал по slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Slug материала без завершающего `/`",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessContentDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/games": {
+      "get": {
+        "tags": [
+          "Игры"
+        ],
+        "summary": "Каталог игр",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Страница, начиная с 1",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Размер страницы, 1..100",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Подстрока по названию, описанию, жанрам и платформам",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "genre",
+            "in": "query",
+            "required": false,
+            "description": "Название жанра",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "description": "Название платформы",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Сортировка",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "name_asc",
+                "name_desc",
+                "rating_desc",
+                "rating_asc"
+              ],
+              "default": "name_asc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Постраничный список",
+            "headers": {
+              "X-Total-Count": {
+                "description": "Общее количество элементов до пагинации",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PagedResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HeadlessGameSummary"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/games/{id}": {
+      "get": {
+        "tags": [
+          "Игры"
+        ],
+        "summary": "Игра по id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id игры",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessGameDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/games/slug/{slug}": {
+      "get": {
+        "tags": [
+          "Игры"
+        ],
+        "summary": "Игра по slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "slug игры",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessGameDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/pages": {
+      "get": {
+        "tags": [
+          "Страницы и спецпроекты"
+        ],
+        "summary": "Информационные страницы",
+        "responses": {
+          "200": {
+            "description": "Список страниц",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HeadlessInfoPageSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/pages/{path}": {
+      "get": {
+        "tags": [
+          "Страницы и спецпроекты"
+        ],
+        "summary": "Информационная страница",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "description": "Путь страницы, например `privacy` или `technical-requirements/igromania/en`",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessInfoPageDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/plots": {
+      "get": {
+        "tags": [
+          "Страницы и спецпроекты"
+        ],
+        "summary": "Спецпроекты",
+        "responses": {
+          "200": {
+            "description": "Список спецпроектов",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HeadlessPlotSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/headless/v1/plots/{slug}": {
+      "get": {
+        "tags": [
+          "Страницы и спецпроекты"
+        ],
+        "summary": "Спецпроект с материалами",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "slug спецпроекта",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlessPlotDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный параметр запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "PagedResponse": {
+        "type": "object",
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalItems",
+          "totalPages",
+          "hasNextPage",
+          "hasPreviousPage"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {}
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalItems": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          }
+        }
+      },
+      "HeadlessLink": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "HeadlessContentSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "key",
+          "contentType",
+          "materialId",
+          "slug",
+          "title",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "key": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "materialId": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "coverImageUrl": {
+            "type": "string"
+          },
+          "coverImageAlt": {
+            "type": "string"
+          },
+          "coverCaption": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "categoryUrl": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "authorUrl": {
+            "type": "string"
+          },
+          "authorId": {
+            "type": "integer",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "HeadlessContentDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/HeadlessContentSummary"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "bodyHtml": {
+                "type": "string"
+              },
+              "related": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/HeadlessLink"
+                }
+              },
+              "relatedAllUrl": {
+                "type": "string"
+              },
+              "rating": {
+                "type": "string"
+              },
+              "ratingColor": {
+                "type": "string"
+              },
+              "userRating": {
+                "type": "string"
+              },
+              "userRatingColor": {
+                "type": "string"
+              },
+              "gameTitle": {
+                "type": "string"
+              },
+              "gameCoverUrl": {
+                "type": "string"
+              },
+              "gameCoverAlt": {
+                "type": "string"
+              },
+              "verdict": {
+                "type": "string"
+              },
+              "pros": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "howWePlayed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "localization": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "HeadlessGameSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "releaseDate": {
+            "type": "string"
+          },
+          "releaseYear": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "developers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "publishers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HeadlessGameReview": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true
+          }
+        }
+      },
+      "HeadlessGameDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/HeadlessGameSummary"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "reviews": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/HeadlessGameReview"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "HeadlessInfoPageSummary": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "HeadlessInfoPageDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/HeadlessInfoPageSummary"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "html": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "HeadlessPlotSummary": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "pubdate": {
+            "type": "string"
+          },
+          "partnerName": {
+            "type": "string"
+          },
+          "materialCount": {
+            "type": "integer"
+          }
+        }
+      },
+      "HeadlessPlotMaterial": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          }
+        }
+      },
+      "HeadlessPlotDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/HeadlessPlotSummary"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "partnerLink": {
+                "type": "string"
+              },
+              "partnerLogo": {
+                "type": "string"
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/HeadlessPlotMaterial"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
