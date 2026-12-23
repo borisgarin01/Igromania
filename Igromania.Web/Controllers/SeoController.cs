@@ -229,5 +229,4 @@ public sealed class SeoController : Controller
     private ContentResult Xml(XDocument document) =>
         Content(document.ToString(SaveOptions.None), "application/xml", Encoding.UTF8);
 
-    private sealed record SitemapEntry(string Path, DateTime? LastModified);
 }
