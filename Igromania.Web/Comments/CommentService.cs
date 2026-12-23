@@ -90,14 +90,4 @@ public sealed class CommentService : ICommentService
         CreatedAt = row.CreatedAt
     };
 
-    private sealed class CommentRow
-    {
-        public int Id { get; set; }
-        public int ContentId { get; set; }
-        public string MemberId { get; set; }
-        public string MemberName { get; set; }
-        public string MemberEmail { get; set; }
-        public string Body { get; set; }
-        public DateTime CreatedAt { get; set; }
-    }
 }

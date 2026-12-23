@@ -11,14 +11,6 @@ using Umbraco.Cms.Infrastructure.Persistence;
 
 namespace Igromania.Web.Comments;
 
-public sealed class CommentsSchemaComposer : IComposer
-{
-    public void Compose(IUmbracoBuilder builder)
-    {
-        builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, CommentsSchemaInitializer>();
-    }
-}
-
 public sealed class CommentsSchemaInitializer : INotificationAsyncHandler<UmbracoApplicationStartedNotification>
 {
     private readonly IServiceScopeFactory _scopeFactory;
