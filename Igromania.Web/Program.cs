@@ -40,7 +40,6 @@ public partial class Program
         builder.Services.AddScoped<INewsContentService, NewsContentService>();
         builder.Services.AddSingleton<GameCatalog>();
         builder.Services.AddSingleton<InfoPageCatalog>();
-        builder.Services.AddMemoryCache();
         builder.Services.AddCors(options =>
         {
             options.AddPolicy("PublicHeadlessApi", policy =>

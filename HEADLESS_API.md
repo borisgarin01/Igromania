@@ -142,10 +142,11 @@ curl "https://igromania.local/api/headless/v1/pages/privacy"
 
 ## Кеширование
 
-- Ответы `/api/headless/v1/*` сейчас формируются на каждый запрос: output cache, `ETag` и `Cache-Control` для них не настроены.
+- HTTP-ответы `/api/headless/v1/*` не кешируются на уровне HTTP: output cache, `ETag` и `Cache-Control` для них не настроены.
 - Списки и детали читают опубликованный контент через `IPublishedContentQuery`, то есть используется штатный published cache Umbraco.
+- Список материалов по типу кешируется в `AppCaches.RuntimeCache` (Umbraco): `HeadlessContentService.All(alias)` — ключ `headless-content-{alias}`, 1 минута; сбрасывается по уведомлениям публикации, снятия с публикации, удаления и перемещения контента, а также по `ContentCacheRefresherNotification`.
 - `GET`-ответы с телом материала собираются из актуального published cache; после публикации в Umbraco контент обновится без отдельного сброса.
-- Fallback-материалы и игры с igromania.ru кешируются в `IMemoryCache` на 30 минут (отрицательный ответ `404` — на 5 минут), но этот кеш локален для процесса.
+- Fallback-материалы и игры с igromania.ru кешируются в `AppCaches.RuntimeCache` (Umbraco) на 30 минут (отрицательный ответ `404` — на 5 минут); кеш локален для процесса.
 - Каталоги игр и страниц (`games.json`, `info-pages.json`, `plots.json`) загружаются один раз при первом обращении (singleton-сервисы).
 
 Подробная карта кешей, что не включено и как инвалидировать кеш при публикации: [CACHING.md](./CACHING.md).

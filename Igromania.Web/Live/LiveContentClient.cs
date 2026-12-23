@@ -2,8 +2,8 @@ using System;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
+using Umbraco.Cms.Core.Cache;
 
 namespace Igromania.Web.Live;
 
@@ -17,12 +17,17 @@ public sealed class LiveContentClient
 
     private static readonly HttpClient Http = CreateHttpClient();
 
-    private readonly IMemoryCache _cache;
+    /// <summary>
+    /// Sentinel stored in the runtime cache to remember a 404 from the upstream API.
+    /// </summary>
+    private static readonly object NotFoundMarker = new();
+
+    private readonly IAppPolicyCache _cache;
     private readonly ILogger<LiveContentClient> _logger;
 
-    public LiveContentClient(IMemoryCache cache, ILogger<LiveContentClient> logger)
+    public LiveContentClient(AppCaches appCaches, ILogger<LiveContentClient> logger)
     {
-        _cache = cache;
+        _cache = appCaches.RuntimeCache;
         _logger = logger;
     }
 
@@ -49,9 +54,15 @@ public sealed class LiveContentClient
     private async Task<T> GetAsync<T>(string url, string cacheKey, int expectedId, Func<T, int> getId)
         where T : class
     {
-        if (_cache.TryGetValue(cacheKey, out T cached))
+        object cached = _cache.Get(cacheKey);
+        if (cached is T cachedItem)
         {
-            return cached;
+            return cachedItem;
+        }
+
+        if (ReferenceEquals(cached, NotFoundMarker))
+        {
+            return null;
         }
 
         try
@@ -59,7 +70,7 @@ public sealed class LiveContentClient
             using HttpResponseMessage response = await Http.GetAsync(url);
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {
-                _cache.Set(cacheKey, (T)null, TimeSpan.FromMinutes(5));
+                _cache.Insert(cacheKey, () => NotFoundMarker, TimeSpan.FromMinutes(5));
                 return null;
             }
 
@@ -79,7 +90,7 @@ public sealed class LiveContentClient
                 return null;
             }
 
-            _cache.Set(cacheKey, item, TimeSpan.FromMinutes(30));
+            _cache.Insert(cacheKey, () => item, TimeSpan.FromMinutes(30));
             return item;
         }
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or JsonException)

@@ -4,6 +4,7 @@ using System.Linq;
 using Igromania.Web.Cms;
 using Igromania.Web.ViewModels.Headless;
 using Umbraco.Cms.Core;
+using Umbraco.Cms.Core.Cache;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Strings;
 using Umbraco.Extensions;
@@ -16,11 +17,20 @@ public sealed class HeadlessContentService
     public const string ReviewAlias = "review";
     public const string ArticleAlias = "article";
 
-    private readonly IPublishedContentQuery _contentQuery;
+    /// <summary>
+    /// Prefix for cached per-alias content lists. The invalidation handler removes all keys with this prefix.
+    /// </summary>
+    public const string CacheKeyPrefix = "headless-content-";
 
-    public HeadlessContentService(IPublishedContentQuery contentQuery)
+    private static readonly TimeSpan CacheDuration = TimeSpan.FromMinutes(1);
+
+    private readonly IPublishedContentQuery _contentQuery;
+    private readonly AppCaches _appCaches;
+
+    public HeadlessContentService(IPublishedContentQuery contentQuery, AppCaches appCaches)
     {
         _contentQuery = contentQuery;
+        _appCaches = appCaches;
     }
 
     public static string GetAliasForResource(string resource) => resource?.ToLowerInvariant() switch
@@ -40,10 +50,13 @@ public sealed class HeadlessContentService
     };
 
     public IReadOnlyList<IPublishedContent> All(string alias) =>
-        _contentQuery.ContentAtRoot()
-            .SelectMany(root => root.DescendantsOrSelf())
-            .Where(content => content.ContentType.Alias == alias)
-            .ToList();
+        _appCaches.RuntimeCache.GetCacheItem<IReadOnlyList<IPublishedContent>>(
+            CacheKeyPrefix + alias,
+            () => _contentQuery.ContentAtRoot()
+                .SelectMany(root => root.DescendantsOrSelf())
+                .Where(content => content.ContentType.Alias == alias)
+                .ToList(),
+            CacheDuration);
 
     public HeadlessContentSummary ToSummary(IPublishedContent content) =>
         Fill(new HeadlessContentSummary(), content);
