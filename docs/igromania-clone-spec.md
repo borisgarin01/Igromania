@@ -611,6 +611,20 @@ docs/                 ТЗ и сопутствующие документы
 Definition of Done: <критерии из раздела 11>
 ```
 
+### 10.5 GitHub-трекер
+
+Стадии заведены как GitHub Milestones, потоки W0–W10 — как issues с назначенным milestone. Общий план и чек-лист — в [трекере проекта #14](https://github.com/borisgarin01/Igromania/issues/14).
+
+| Стадия | Milestone |
+| --- | --- |
+| M0 — Контракты и подготовка | [milestone 1](https://github.com/borisgarin01/Igromania/milestone/1) |
+| M1 — Публичное ядро | [milestone 2](https://github.com/borisgarin01/Igromania/milestone/2) |
+| M2 — Разделы и API | [milestone 3](https://github.com/borisgarin01/Igromania/milestone/3) |
+| M3 — Редакция и запуск | [milestone 4](https://github.com/borisgarin01/Igromania/milestone/4) |
+| M4 — Стабилизация и приёмка | [milestone 5](https://github.com/borisgarin01/Igromania/milestone/5) |
+
+Потоки: [W0 #3](https://github.com/borisgarin01/Igromania/issues/3), [W1 #4](https://github.com/borisgarin01/Igromania/issues/4), [W2 #5](https://github.com/borisgarin01/Igromania/issues/5), [W3 #6](https://github.com/borisgarin01/Igromania/issues/6), [W4 #7](https://github.com/borisgarin01/Igromania/issues/7), [W5 #8](https://github.com/borisgarin01/Igromania/issues/8), [W6 #9](https://github.com/borisgarin01/Igromania/issues/9), [W7 #10](https://github.com/borisgarin01/Igromania/issues/10), [W8 #11](https://github.com/borisgarin01/Igromania/issues/11), [W9 #12](https://github.com/borisgarin01/Igromania/issues/12), [W10 #13](https://github.com/borisgarin01/Igromania/issues/13).
+
 ---
 
 ## 11. Тестирование и приёмка
