@@ -22,8 +22,6 @@
 
   roles:
     - role: borisgarin01.docker
-      vars:
-        docker_users: "{{ docker_users }}"
 
   post_tasks:
     - name: Create igromania network
