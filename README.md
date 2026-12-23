@@ -12,6 +12,7 @@
 - [Headless API](HEADLESS_API.md)
 - [Кеширование](CACHING.md)
 - [Материалы для изучения Umbraco и кеширования](LEARNING.md)
+- [Подборка видео, документации и уроков по стеку проекта](LEARNING_RESOURCES.md)
 
 План работ и стадии: [GitHub Projects #3](https://github.com/users/borisgarin01/projects/3), [трекер проекта #14](https://github.com/borisgarin01/Igromania/issues/14). Milestones `M0–M4` и поле `Stage` у потоков `W0–W10` также доступны в GitHub.
 
