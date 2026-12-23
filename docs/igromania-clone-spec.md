@@ -613,7 +613,7 @@ Definition of Done: <критерии из раздела 11>
 
 ### 10.5 GitHub-трекер
 
-Стадии заведены как GitHub Milestones, потоки W0–W10 — как issues с назначенным milestone. Общий план и чек-лист — в [трекере проекта #14](https://github.com/borisgarin01/Igromania/issues/14).
+Стадии заведены как GitHub Milestones, потоки W0–W10 — как issues с назначенным milestone. Общий план и чек-лист — в [трекере проекта #14](https://github.com/borisgarin01/Igromania/issues/14). Доска: [Igromania · Projects #3](https://github.com/users/borisgarin01/projects/3), поле `Stage` содержит стадию потока (`M0`–`M4`), `Status` — состояние работы.
 
 | Стадия | Milestone |
 | --- | --- |
