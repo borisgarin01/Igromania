@@ -39,9 +39,3 @@ public sealed class ReviewViewModel
     public string RelatedAllUrl { get; set; }
     public string Url { get; set; }
 }
-
-public sealed class ReviewRelatedLinkViewModel
-{
-    public string Title { get; set; }
-    public string Url { get; set; }
-}

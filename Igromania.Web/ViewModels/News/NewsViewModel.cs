@@ -30,9 +30,3 @@ public sealed class NewsViewModel
     public string RelatedAllUrl { get; set; }
     public string Url { get; set; }
 }
-
-public sealed class NewsRelatedLinkViewModel
-{
-    public string Title { get; set; }
-    public string Url { get; set; }
-}

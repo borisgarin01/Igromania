@@ -69,14 +69,3 @@ public sealed class ContentListingViewModel
         return query.Count == 0 ? path : path + "?" + string.Join("&", query);
     }
 }
-
-public sealed class ContentListingItemViewModel
-{
-    public int Id { get; set; }
-    public string Title { get; set; }
-    public string Url { get; set; }
-    public string ImageUrl { get; set; }
-    public string Category { get; set; }
-    public string Date { get; set; }
-    public string Author { get; set; }
-}
