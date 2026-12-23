@@ -2,7 +2,7 @@
 
 Веб-портал о видеоиграх, кино, железе и индустрии: новости, статьи, обзоры, база игр, рубрики, теги, авторы и спецпроекты. Проект повторяет публичную структуру и сценарии [igromania.ru](https://www.igromania.ru), но использует собственные шаблоны, модель контента и API.
 
-Стек: ASP.NET Core / .NET 11, Umbraco CMS 18.x, Razor, SQL Server, Docker + nginx + Ansible.
+Стек: ASP.NET Core / .NET 11, Umbraco CMS 18.x, Razor, SQL Server 2025 Express, Docker + nginx + Ansible.
 
 ## Документация
 

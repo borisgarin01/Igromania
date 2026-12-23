@@ -46,7 +46,7 @@
     - name: Run SQL Server
       community.docker.docker_container:
         name: "{{ mssql_container }}"
-        image: mcr.microsoft.com/mssql/server:2022-latest
+        image: mcr.microsoft.com/mssql/server:2025-latest
         state: started
         restart_policy: unless-stopped
         networks:
